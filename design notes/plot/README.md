@@ -9,3 +9,5 @@ April Fools dating-sim material lives only in:
 `/home/workdir/artifacts/april-fools-dating-sim/`
 
 Do not merge those files into the campaign spine. The live ending is the Athena slugfest and “too fun to waste.” The couch, bite-as-kiss, and officer-college sim are drawer / secret-ending only.
+
+Draft universe history rework: `history.md` (companion audit and open decisions in `REWORK_NOTES.md`).
