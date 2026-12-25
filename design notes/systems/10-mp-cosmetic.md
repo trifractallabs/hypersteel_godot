@@ -89,12 +89,13 @@ Same rows for all three. Human is the 100% column except your set numbers.
 
 Same UI filter as race. Not a perk. Machines skip this table.
 
-| Plan | Masc | Andro / enby | Fem |
-|---|---|---|---|
-| Cat | +4% HP, −2% spd, −2% agi | +5% faster ability CD, +5% agi, −1% spd | −5% HP, +3% spd, +3% faster ability CD, +2% heat buildup |
-| Human | +8% HP, −6% agi, +4% spd, +5% worse heat buildup | +4% agi, +2% spd, +8% faster ability CD | +10% agi, +2% spd, **−5% HP** |
+One table for Human and Cat. Species already carries the big biological differences. Body base only writes **Strength** and **Agility**. Masc is the baseline.
 
-`agi` and `spd` do not alias.
+| Body base | Strength | Agility |
+|---|---|---|
+| Masc | 0% | 0% |
+| Andro / enby | −7% | +3% |
+| Fem | −15% | +5% |
 
 ## Character attributes (sheet fields)
 
