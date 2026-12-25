@@ -19,19 +19,46 @@ W-offsets are also described as rotations on a phase circle. Positions are **met
 
 Light stays at the W-coordinate where it was emitted, and stars emit less than half a percent of their light along W, so light falls off exponentially with W-offset. Gravity, by contrast, stays coupled out to about π/8.
 
+### How far each force reaches along W
+
+| Force | Reach along W | Effect |
+| --- | --- | --- |
+| Light | Purely axial | Stars emit less than half a percent of their light along W. |
+| Charge / electromagnetism | Only to **π / 2¹⁶** | Effectively axial, so everyday chemistry and electronics do not suffer runaway W-tunneling. |
+| Strong / non-electronic forces | To **π / 512** | The quantum noise floor. |
+| Gravity | To **π / 8** | The longest reach of any force along W. |
+
+**Diluted fundamental gravity.** Fundamental \(G\) is technically slightly stronger than in real life, but it is spread slightly into W. Only a small fraction of gravity propagates off-axis, so gravity still spreads properly on three-dimensional scales and normal 3D orbits hold.
+
+**Cross-W chemical bonding.** Chemical bonding across W is only barely possible, and only inside the **π / 2¹⁶** reach of charge. Even there it yields weak, unstable bonds at room temperature rather than normal chemistry.
+
 ## 2. W-axis propagation and nuclear physics
 
-Uncertainty lets matter wobble slightly onto the W-axis, on the order of the **cube root of 3 parts per billion**, because of zero-point spacetime vibration. At the **femtometer scale** of the nucleus, that wobble lets the **strong nuclear force** propagate slightly further along W. Electrostatic charge and light do not follow it, because both are purely three-dimensional.
+Uncertainty lets matter wobble slightly onto the W-axis, on the order of the **cube root of 3 parts per billion**, because of zero-point spacetime vibration. At the **femtometer scale** of the nucleus, that wobble lets the **strong nuclear force** propagate slightly further along W. Electrostatic charge and light do not follow it in any meaningful way, because charge reaches only to π / 2¹⁶ and light is purely axial.
 
 The result is a strong force that is slightly stronger and reaches slightly further, and a modest shift in nuclear binding energy. Consequences already in canon:
 
 - Radioactive elements often have longer half-lives. Uranium's half-life is roughly tripled.
 - Some reactor fuels are fully stable. Thorium is fissile and 100% stable.
-- The periodic table runs to **168 elements**, with stable ranges around **121–126** and **150–165**.
+- The periodic table runs to **168 elements**, with stable ranges around **121–126** and **150–165**. The full element-by-element reference, including the stability holes, is in [`periodic-table.md`](periodic-table.md).
 
-**Element 164** sits in that second stable range. It is the densest element in the universe, at about **50 g/cm³**, mostly because of relativistic shell contraction and only mildly because of its stable outer shell. It is an almost-noble metal that still corrodes slowly. Formed into **nanotubes at the right micro-geometry**, it acts as an extremely potent **diamagnetic** material, which lets magnetic fields be shaped carefully when the lattice is tuned to avoid resonant heating. Element 164 packed into the manifold is the core material of the fractal drive.
+**Element 164** sits in that second stable range (see [`periodic-table.md`](periodic-table.md)). It is the densest element in the universe, at about **50 g/cm³**, mostly because of relativistic shell contraction and only mildly because of its stable outer shell. It is an almost-noble metal that still corrodes slowly. Formed into **nanotubes at the right micro-geometry**, it acts as an extremely potent **diamagnetic** material, which lets magnetic fields be shaped carefully when the lattice is tuned to avoid resonant heating. Element 164 packed into the manifold is the core material of the fractal drive.
 
 Everyday life barely notices. Biology and chemistry are about **99.999% identical** to our universe, and an ordinary person or electronic device is unaffected. The difference shows up in nuclear physics and in W-axis hardware. A fractal drive dropped into a strictly three-dimensional universe would fail catastrophically: its element 164 manifold would go off like a neutron bomb, and even if it ran, with no fourth dimension to work in it would shred itself.
+
+### Pauli exclusion and the off-axis danger zone
+
+Pauli exclusion operates slightly in four dimensions because charge is mediated out to π / 2¹⁶ along W. That matters for anything pushed off-axis near ordinary three-dimensional matter:
+
+- **Danger zone: below π / 16.** Electron clouds of off-axis matter overlap the "shadows" of three-dimensional atoms, and Pauli exclusion makes that overlap lethal. Safe clearance needs roughly double the maximum electron extension.
+- **Safe: π / 8.** At π / 8 the overlap is cleared. π / 8 is also a metastable well, so matter can sit there.
+
+### Shadow worlds
+
+Three-dimensional gravity wells pool off-axis matter into smaller bodies, the **"shadows"**, at about **3.9–8% of the parent body's mass**:
+
+- **Shadow Sun:** a brown dwarf, glowing dimly and mostly in infrared and thermal rather than visible light.
+- **Shadow Earth:** a weird icy planetoid.
 
 ## 3. How the fractal drive uses it
 
