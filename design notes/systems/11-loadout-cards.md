@@ -36,7 +36,7 @@ UI: Race **Human**, body-base **masc**. Shop greys cat-only and machine-fused he
 
 | Slot | Equipped | What it actually is |
 |---|---|---|
-| Plan / head | Human [masc] | Species EMS-proof-ish. Body-base: **+8% HP, −6% agi, +4% spd, +5% worse heat**. Machines have no gender row. |
+| Plan / head | Human [masc] | Species EMS-proof-ish. Body-base: **0% Strength, 0% Agility** (masc baseline). Machines have no gender row. |
 | Torso / core | **Bronze brawns** Heavy | Plate attrs: **SolidMetal + Mirror + ShearThickPadded**. Legal three; third is half. Baked minors: none required. This chest *is* the tank numbers. |
 | Arms | **Heavy hitter** | Baked: melee packet +40%, melee windup +20%. |
 | Legs | (unset in your list — default heavy to match the chest or mix) | If unset, Human.Normal.Legs. Do not silently inherit Bronze brawns onto legs. |
@@ -74,6 +74,6 @@ Internally every piece still has `plans` + `body` + baked perks + crumbs + plate
 - Ryko perk count is a campaign exception. Do not let MP buy three.
 - Packing heavy taxes **base** speed so lean legs still matter.
 - Composite + nanotube + foam on her chest: two full, third half. Document which is half on the piece.
-- Male +5% HP / −8% speed is a **body-base crumb**, not a perk. If nb/andro exist to reuse the chest sculpt, give them their own tiny crumb or zero, not “secret female tax.”
+- Masc **0% Strength, 0% Agility** is a **body-base crumb**, not a perk. Andro / enby sits between masc and fem on Strength and Agility only, not a “secret female tax.”
 - Crusher needs explicit legs or the card is lying about being a full heavy.
 - Extra-limbs pack is the only pack that changes the *rig*. Treat it as a pack with extra sockets, not a fourth species.
