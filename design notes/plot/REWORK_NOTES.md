@@ -1,0 +1,132 @@
+# Rework notes — Hypersteel history draft
+
+Companion to `history.md`. Line numbers refer to the files as supplied.
+
+## Sources inspected
+
+**Zip (`campaign/`, 15 files, all read):** `bossfight_enduring_1.md`, `bossfight_general_1.md`, `bossfight_pyro_1.md`, `bossfight_redline_1.md`, `bossfight_valkarie_1.md`, `bossfight_valkarie_2.md`, `ch0-japan.md`, `ch1-dark-arm.md`, `ch2-lost75.md`, `ch3-redline-general.md`, `ch4-long-march.md`, `ch5-iris-climb.md`, `ch6-station.md`, `ch7-athena.md`, `characters.md`.
+
+**Gemini chat (243 KB, 82 user turns, all user turns read, history section from line ~2182 to the end read in full).** The chat never mentions Lost 75, smog apocalypse, megastructures, the undercity, ozone or solar flares. Its history content is the nineteenth- and twentieth-century political rework.
+
+**Extra local lore, read-only, not in the zip:** `design notes/plot/` (`00-principles.md`, `01-campaign-spine.md`, `02-characters.md`, `03-catgirl-biology-culture.md`, `04-world-athena.md`, `06-optional-gags.md`). These hold most of the actual Lost 75 and world background, so the draft draws on them and they are listed below for updates.
+
+## Where each part came from
+
+**From the zip campaign docs**
+- Lost 75 undercity: wet, poorly lit, "remnant of the decades that were memory-holed," "still occupied by civilians who never left," "wet industrial decay, not horror" (`ch2-lost75.md` 3–5, 16).
+- Solar farm lid above the undercity, open sky, then the desert (`ch2-lost75.md` 10, 23–26).
+- Climate-control tower / "Clouds" spear, desalination plant, mirror array (`ch0-japan.md` 5, 10, 49).
+- Tokyo megastructure, X-Seed-scale lattice with blockier horizontal segments (`ch0-japan.md` 142, 151); subway (`ch0-japan.md` 140).
+- Superstructure with ventilation shafts, stadium, plaza (`bossfight_general_1.md` 3–5).
+- Artificial geology and underground cavern signatures in the desert (`ch3-redline-general.md` 7).
+- Layered, overbuilt, partly vertical hive / mid-industrial China (`ch4-long-march.md` 5).
+- Space elevator climb through layered infrastructure (`ch5-iris-climb.md` 5–6).
+- Athena as optional sting, fast-prints, utility company (`ch7-athena.md`).
+
+**From the Godot plot notes (outside the zip)**
+- "Geoengineering leftovers, Lost 75 years memory-holed"; fractal drive blacksite; Sino-Japanese near-future war (`04-world-athena.md` 4).
+- Athena population ~0.5B, "Lost 75 + ~50 years settlement," Titan vs Athena postings (`04-world-athena.md` 17).
+- Cat-people origin "during the Lost-75 genetic panic/crash-fix era," Yakub, Iran non-aligned history (`03-catgirl-biology-culture.md` 3).
+- "Lost 75 undercity is a lived place, not a sewer hat" (`00-principles.md` 29). This already supports the non-grimdark rework.
+
+**From the user's own Gemini turns**
+- Britain renamed Victoria after cultural destruction by Americans, Irish and India; 1812 grudge; betrayal and use of Canada as proxy (lines 2278–2293).
+- Victoria as early fascist, purging limits, absorbing colonial companies, religion as tool (2325, 2445–2448).
+- Opiate dosing of foreign leaders, Bismarck, cocaine, Sherman's March weapons leak via Canada (2366–2369).
+- Timeline coherence question and "split it off of great war and say acw1 era" (2403–2405).
+- Allies: Dutch East India Company absorbed by the state, Dixie, Canada, Congo (2483).
+- Great War from anti-Victorian alliances tangling; no WW2, instead a WW2-like war over authoritarian communism (2516–2518).
+- Lincoln skips the play, Reconstruction; kleptocracy from the Reagan era through the 2030s; "Dixie's Revenge"; ACW2 (2548–2551). Mask-off moment (2586). Reconstruction had teeth; "day of glory" (2646–2648).
+- ACW2 improves things; India survives better; no segregation; climate change from the late industrial age; smog cut hard; CO2 ignored; brief collapse; equatorial GM kudzu up to 30 m; no leaded fuel; space race because Mars orbits a habitable, uninhabited Uranus (2612–2616).
+- Social norms: Ottoman decriminalization stuck, secularization after the great wars, no Victorian morality (2251). *Homo novimus felinis* is 100+ years old (2219).
+- Mercury absent; Uranus atmosphere-stripped, habitable binary with Mars (2115).
+- Americium in two of three nukes of the "second great war," third a large plutonium bomb (1021).
+- 2135 appears only as a joke citation in the E-164 fake Wikipedia entry (953). Not used as a setting date.
+
+**From the user's later messages (Dec 24)**
+- Lost 75 reworked as megastructure populations being ignored, more realistic than the world nearly ending from smog.
+- Global warming is the major issue; smog is medium and local to dense industrial zones; microclimates are ambiance, not harmful.
+- Not grimdark: complex, like our world, with different historical context.
+- "maybe just the ozone failed," without a smogpocalypse.
+- Ozone failure is realistic and "gives reason for going down for people and not up."
+- "especially because flares."
+- "or like, ideology." (Followed up referencing "colectivist thought" as a natural urbanism lens for shared shelter/transit/infrastructure — kept unnamed in `history.md`.)
+- "germany never had hitler and remained prussia, the big bad was largely shifted to brittain and historical countries in era that had insane amounts of slavery and genocide; not sure if the ottomans should still be around."
+- Ottoman Empire survives the Great War slugfest, pressured to reform, severely weakened and dependent on a bruised state-heavy war economy (far smaller than the postwar US).
+- Africa: France (plus Belgium, potentially Spain/Portugal) still presses hard, but Britain's collapse gives African states room to push back and recover.
+- Prussia stays active in Eastern Europe and the Middle East.
+- Karl Marx relocates to America (since Victoria's Britain would have executed him); Midwest farmer co-ops / municipal socialism + Marx influence an FDR-like figure (`[Proposal]`). Tsarist collapse and Bolshevik-style revolution remain possible.
+- Confederacy/antebellum South locked as **Dixie** (not Columbia). British smuggling through Canada exposed in year 5 (1865) of ACW1; Britain collapses late in Victoria's reign when she is old and weak (1890s).
+- China & Imperial Japan: Japan begins as an occupational force seizing **Taiwan** and one coastal section as colony states while civilian democracy holds roughly through the 1920s; ultranationalists seize power on a similar timeline to our world (late 1920s–1930s), launching the **Taiwanese genocide** and pushing inland from the existing colony into the **Second Great War** (authcom vs. Imperial Japanese fascism/militarism). Expansion slows over time into an inland slog. **Guangdong** and **authcom** anchor the industrial wartime alliance (`[Proposal]` resolution to the paused line) that crushes weak neo-Taiping and rump Qing rebel states; the Christian enclave, Yunnan, and **Manchuria** (hardest fight of the three) are crushed. The **Yangtze Merchant Syndicate** loses territory and becomes a double-dealing river/coastal pirate-mercenary fleet running trade routes into the present. Surviving Chinese factions form a loose **Republic with heavy infighting**. Removed `"that China has not matched"` from the plasma-weapons sentence in `history.md` to match `campaign/ch0-japan.md`.
+- ACW2: religious right vs. broad secular coalition + libertarian-ish and anti-authoritarian allies, leaving the US in a far better place before later climate/ozone erosion.
+
+**Trimmed or not canonized (Gemini additions the user did not endorse)**
+- "Victoria dose" slang; Victoria as a shipping or quarantine tag; *damnatio memoriae* framing.
+- Softening Victoria into "part history, part propaganda." The user later doubled down on Victoria being genuinely extreme, so the draft keeps her as described.
+- "Red/Vanguard War (or Second Global)" as a name for the communism war.
+- Gemini's mapping of the "1929 attempted montdale coup" onto the 1933 Business Plot.
+- Gemini's two-layer date table (1860s–1880s reckoning).
+- Kudzu side effects (constant clearing rigs, cheap biocomposite economy).
+- "Mars moon-base" and land-grab framing of the space race.
+- Post-ACW2 orbital boom "fueled by surplus and spite."
+- Cybernetics and "sleeves" as the reason for trans norms.
+
+## Lost 75, smog and grimdark wording still in the docs
+
+**In the zip**
+- `campaign/ch2-lost75.md:1` — title "Chapter 2 — Lost 75 + Solar Farm" (name can stay).
+- `campaign/ch2-lost75.md:3` — "MEMORY-HOLED DECADES".
+- `campaign/ch2-lost75.md:5` — "The undercity is the remnant of the decades that were memory-holed."
+- `campaign/ch2-lost75.md:16` — "wet industrial decay, not horror" (compatible with the rework; keep).
+- `campaign/characters.md:7` — "Undercity + Redline" (neutral).
+
+No zip file mentions smog or a smog apocalypse. The old smog framing is not written down in the supplied docs.
+
+**Outside the zip (Godot design notes)**
+- `design notes/plot/01-campaign-spine.md:3` — "Ch2 Lost 75 then solar farm".
+- `design notes/plot/01-campaign-spine.md:33-34` — "Chapter 2 — Lost 75 + solar farm"; "Wet undercity from the memory-holed decades."
+- `design notes/plot/04-world-athena.md:4` — "Geoengineering leftovers, Lost 75 years memory-holed."
+- `design notes/plot/04-world-athena.md:17` — "(Lost 75 + ~50 years settlement)".
+- `design notes/plot/03-catgirl-biology-culture.md:3` — "Lost-75 genetic panic/crash-fix era". "Panic/crash" leans harder than the rework; decide whether the genetic panic stays.
+- `design notes/plot/02-characters.md:13` — "Lost 75 + Redline" (neutral).
+- `design notes/plot/00-principles.md:29` — "lived place, not a sewer hat" (supports the rework).
+- `design notes/plot/06-optional-gags.md:4` — "Ch0/Ch2 slums" (mild; optional).
+- `design notes/visuals/18-weather-ambiance.md:27` and `Scripts/WeatherManager/Gameplay/WeatherStatusPaint.cs:14` — gameplay maps the Smog weather row to the **Toxic** status. If smog is meant to be a medium, mostly unpleasant local condition, consider whether Smog should stay a Toxic gameplay hazard or become a visibility/ambiance row.
+
+## Ozone, flares and building downward: science check
+
+- **Ozone depletion** raises surface UV-B. Real effects: more skin cancer, cataracts and eye damage, immune effects, reduced crop yields, stress on phytoplankton, faster degradation of polymers, paints and wood. Ozone is itself a greenhouse gas, so changes to it have small indirect climate effects. It does **not** melt the planet, strip the atmosphere, or make the surface unsurvivable. Chronic exposure management (shade, clothing, glazing, scheduling) is the realistic consequence.
+- **Cause.** In our history CFCs and other halocarbons drove depletion, and the 1987 Montreal Protocol largely stopped it; recovery is slow, over decades. A failed or weakened agreement is a plausible divergence. The user's fuel note ("they never put fucking lead in theirs") is unrelated to ozone.
+- **Going down, not up.** Plausible. Earth, concrete and water are good UV and particle shielding, and underground space has stable temperatures, which helps with heat. But UV is easy to block with ordinary glass and coatings, so UV alone is a modest driver. Heat plus UV plus solar-event hardening together make a stronger case, and ideology explains why the pattern persisted. Upper surfaces staying useful for solar, industry and infrastructure matches the "solar farm lid."
+- **Flares, kept separate:**
+  - *Flares* (X-ray and extreme UV) hit the upper atmosphere within minutes and cause radio blackouts on the sunlit side.
+  - *Solar proton events* send energetic particles along magnetic field lines toward the poles, where they produce nitrogen oxides that destroy ozone, mostly in the upper stratosphere and mesosphere. Large events cause measurable, temporary ozone dips lasting weeks to months, strongest at high latitudes and in polar winter. They add radiation dose for high-altitude flight and space crews.
+  - *Coronal mass ejections* cause geomagnetic storms, which induce currents in long conductors: grid transformer damage, pipeline corrosion, satellite drag. The 1989 Quebec blackout is the standard example.
+  - None of these scorches the surface. On the ground they are periodic engineering and forecasting problems.
+- **Source check.** No zip, Gemini or design-note file mentions ozone, CFCs, the Montreal Protocol, UV exposure, domes, or solar flares. "Ozone" appears in the Gemini chat only as the smell from a railgun discharge (line 204) and a superconductor note (line 500). "UV" appears only in the E-164 chemistry joke (904). "Flares" in the design notes means handheld signal flares or lens flare. So the ozone, flare and downward-building material is entirely new and marked `[Proposal]`.
+
+## Layout compatibility
+
+- Consistent: the undercity below a solar farm lid (`ch2-lost75.md`), subways (`ch0-japan.md` 140), ventilation shafts in a superstructure (`bossfight_general_1.md` 5), underground cavern signatures (`ch3-redline-general.md` 7).
+- Tension to watch: the megastructures are also described as vertical and upward. Tokyo is an X-Seed-scale lattice (`ch0-japan.md` 142), China has "overbuilt and vertical" hive sections (`ch4-long-march.md` 5), and Chapter 5 is an extremely vertical climb up the space elevator (`ch5-iris-climb.md` 5). The draft handles this by saying habitation moved down and inward while height stayed in use for structure, infrastructure and transit. If "down, not up" is meant literally, those vertical chapters need a look.
+- The undercity is "wet" and "dripping." That suits lower levels, but it is decay, and the draft keeps it as neglect rather than design.
+
+## Contradictions and open questions
+
+1. **When Britain fell (resolved).** British weapon smuggling to Dixie exposed in year 5 (1865) of ACW1 lights the fuse; Britain collapses late in Victoria's reign when she is old and slipping (1890s, Victoria reigned 1837–1901).
+2. **War names.** "first great war" (2278), "great war" (2516), "second great war" (1021), and "a ww2 like war ... about authoritarian comunism" (2518). It is unclear whether the second great war is the communism war.
+3. **Great War trigger.** Victorian betrayal during ACW1 vs. "anti Victorian intended alliances getting wrapped up into themselves" (2516). These can coexist if the betrayal is the cause and the alliance tangle is the trigger, but that is an interpretation.
+4. **"1929 attempted montdale coup"** (2550). Unclear reference. The real Business Plot was 1933–34. Left as `[TBD]`.
+5. **"Lost 75 years"** (`04-world-athena.md` 4) reads as a span of 75 years, but no dates are given anywhere. Athena's "Lost 75 + ~50 years settlement" suggests the setting is at least about fifty years after the Lost 75.
+6. **Genetic panic.** The cat-people origin is tied to a "genetic panic/crash-fix era." If the Lost 75 becomes plain neglect, decide whether a "panic" still fits, or what the panic was about.
+7. **Climate collapse.** "a brief collapse happens and is averted rapidly" (2612). Date and severity unknown. Keep it brief so it does not drift back toward apocalypse.
+8. **Ideology.** No source names an ideology tied to megastructure living. The draft describes competing readings (progress and resilience vs. retreat and indifference) without naming movements.
+9. **Setting year.** Fashion notes say "~2040s+" (`03-catgirl-biology-culture.md`), and the 2135 citation is a joke. Present year is not fixed.
+
+## Optional framings for the reworked Lost 75
+
+1. **Deferred maintenance.** The lower tiers were built during the downward expansion and then handed to agencies that never got the budget to keep them up. The Lost 75 is the stretch of underfunding, and the wet decay is what deferred maintenance looks like after decades.
+2. **Jurisdictional orphan.** Lower districts ended up split across city, corporate and utility jurisdictions, each assuming another was responsible. Nobody memory-holed them on purpose; they fell between ledgers.
+3. **Out of sight, out of the statistics.** As prestige and investment moved to shielded upper tiers and off-world projects, lower-tier residents dropped out of planning priorities and official counts. They kept living there, and the period is "lost" only from the official record.
+
+All three are proposals. Each keeps the civilians who never left and the "lived place, not a sewer hat" principle.
