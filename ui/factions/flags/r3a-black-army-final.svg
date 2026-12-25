@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+  <title>Black Army Flag — Romanov Autocrat (Hypersteel)</title>
+  <defs><clipPath id="b"><rect width="900" height="560"/></clipPath></defs>
+  <g clip-path="url(#b)">
+    <rect width="900" height="560" fill="#0F0F12"/>
+    <rect x="0" y="215" width="900" height="180" fill="#E8B417"/>
+    <rect x="0" y="395" width="900" height="47" fill="#EFECE4"/>
+    <polygon points="450.00,92.00 578.00,224.00 546.00,368.00 450.00,462.00 354.00,368.00 322.00,224.00" fill="#E8B417"/>
+    <polygon points="450.00,112.00 560.00,232.00 531.00,358.00 450.00,440.00 369.00,358.00 340.00,232.00" fill="#0F0F12"/>
+    <polygon points="406.32,273.00 394.00,216.76 426.48,238.96 450.00,194.56 473.52,238.96 506.00,216.76 493.68,273.00" fill="#E8B417"/>
+    <rect x="404.08" y="277.44" width="91.84" height="10.36" fill="#E8B417"/>
+    <polygon points="450.00,314.00 472.00,344.00 450.00,408.00 428.00,344.00" fill="#EFECE4"/>
+  </g>
+</svg>
