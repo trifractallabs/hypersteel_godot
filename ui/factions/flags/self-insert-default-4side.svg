@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <title>Self-Insert Flag Default (4 per side)</title>
+  <defs>
+    <clipPath id="bounds"><rect width="960" height="480"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="960" height="480" fill="#0A0A12"/>
+    <polygon points="0.00,97.00 246.00,97.00 218.00,119.00 0.00,119.00" fill="#E01B24"/>
+    <polygon points="960.00,97.00 714.00,97.00 742.00,119.00 960.00,119.00" fill="#E01B24"/>
+    <polygon points="0.00,183.00 188.00,183.00 160.00,205.00 0.00,205.00" fill="#E01B24"/>
+    <polygon points="960.00,183.00 772.00,183.00 800.00,205.00 960.00,205.00" fill="#E01B24"/>
+    <polygon points="0.00,275.00 160.00,275.00 188.00,297.00 0.00,297.00" fill="#E01B24"/>
+    <polygon points="960.00,275.00 800.00,275.00 772.00,297.00 960.00,297.00" fill="#E01B24"/>
+    <polygon points="0.00,361.00 218.00,361.00 246.00,383.00 0.00,383.00" fill="#E01B24"/>
+    <polygon points="960.00,361.00 742.00,361.00 714.00,383.00 960.00,383.00" fill="#E01B24"/>
+    <polyline points="0.00,0.00 334.00,92.00 434.00,240.00 334.00,388.00 0.00,480.00" fill="none" stroke="#E01B24" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="960.00,0.00 626.00,92.00 526.00,240.00 626.00,388.00 960.00,480.00" fill="none" stroke="#E01B24" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="480.00,154.00 536.00,216.00 670.00,240.00 536.00,264.00 480.00,326.00 424.00,264.00 290.00,240.00 424.00,216.00" fill="#9B3DFF"/>
+    <polygon points="480.00,171.20 528.16,220.80 643.40,240.00 528.16,259.20 480.00,308.80 431.84,259.20 316.60,240.00 431.84,220.80" fill="#0A0A12"/>
+    <polygon points="480.00,167.92 528.76,240.00 480.00,312.08 431.24,240.00" fill="#E01B24"/>
+    <polygon points="480.00,184.24 517.72,240.00 480.00,295.76 442.28,240.00" fill="#EEF4FF"/>
+    <polygon points="480.00,185.92 493.80,240.00 480.00,294.08 466.20,240.00" fill="#9B3DFF"/>
+    <polygon points="480.00,218.00 486.00,240.00 480.00,262.00 474.00,240.00" fill="#0A0A12"/>
+  </g>
+</svg>

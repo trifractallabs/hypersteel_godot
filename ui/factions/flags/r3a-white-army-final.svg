@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+  <title>White Army Flag — Committee Tricolor (Hypersteel)</title>
+  <defs><clipPath id="b"><rect width="900" height="560"/></clipPath></defs>
+  <g clip-path="url(#b)">
+    <rect width="900" height="560" fill="#EEECE5"/>
+    <line x1="0" y1="0" x2="900" y2="560" stroke="#1B3B73" stroke-width="64"/>
+    <line x1="0" y1="560" x2="900" y2="0" stroke="#1B3B73" stroke-width="64"/>
+    <rect x="0" y="0" width="900" height="40" fill="#B82626"/>
+    <rect x="0" y="520" width="900" height="40" fill="#B82626"/>
+    <circle cx="450.0" cy="280.0" r="108" fill="#1B3B73"/>
+    <circle cx="450.0" cy="280.0" r="92" fill="#EEECE5"/>
+    <polygon points="450.00,208.00 458.42,259.67 500.91,229.09 470.33,271.58 522.00,280.00 470.33,288.42 500.91,330.91 458.42,300.33 450.00,352.00 441.58,300.33 399.09,330.91 429.67,288.42 378.00,280.00 429.67,271.58 399.09,229.09 441.58,259.67" fill="#C89B2B"/>
+    <circle cx="450.0" cy="280.0" r="24" fill="#1B3B73"/>
+    <circle cx="450.0" cy="280.0" r="12" fill="#EEECE5"/>
+  </g>
+</svg>

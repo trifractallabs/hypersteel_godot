@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <title>Japan Three Suns Flag (Hypersteel)</title>
+  <defs>
+    <clipPath id="flag-bounds">
+      <rect width="900" height="600"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#flag-bounds)">
+    <rect width="900" height="600" fill="#F2F1EC"/>
+    <polygon points="617.31,284.77 617.31,315.23 1206.87,368.88 1206.87,231.12" fill="#BC002D"/>
+    <polygon points="610.40,349.96 598.75,378.09 1122.90,653.28 1175.62,526.00" fill="#BC002D"/>
+    <polygon points="579.07,407.54 557.54,429.07 936.48,883.90 1033.90,786.48" fill="#BC002D"/>
+    <polygon points="528.09,448.75 499.96,460.40 676.00,1025.62 803.28,972.90" fill="#BC002D"/>
+    <polygon points="465.23,467.31 434.77,467.31 381.12,1056.87 518.88,1056.87" fill="#BC002D"/>
+    <polygon points="400.04,460.40 371.91,448.75 96.72,972.90 224.00,1025.62" fill="#BC002D"/>
+    <polygon points="342.46,429.07 320.93,407.54 -133.90,786.48 -36.48,883.90" fill="#BC002D"/>
+    <polygon points="301.25,378.09 289.60,349.96 -275.62,526.00 -222.90,653.28" fill="#BC002D"/>
+    <polygon points="282.69,315.23 282.69,284.77 -306.87,231.12 -306.87,368.88" fill="#BC002D"/>
+    <polygon points="289.60,250.04 301.25,221.91 -222.90,-53.28 -275.62,74.00" fill="#BC002D"/>
+    <polygon points="320.93,192.46 342.46,170.93 -36.48,-283.90 -133.90,-186.48" fill="#BC002D"/>
+    <polygon points="371.91,151.25 400.04,139.60 224.00,-425.62 96.72,-372.90" fill="#BC002D"/>
+    <polygon points="434.77,132.69 465.23,132.69 518.88,-456.87 381.12,-456.87" fill="#BC002D"/>
+    <polygon points="499.96,139.60 528.09,151.25 803.28,-372.90 676.00,-425.62" fill="#BC002D"/>
+    <polygon points="557.54,170.93 579.07,192.46 1033.90,-186.48 936.48,-283.90" fill="#BC002D"/>
+    <polygon points="598.75,221.91 610.40,250.04 1175.62,74.00 1122.90,-53.28" fill="#BC002D"/>
+    <circle cx="450" cy="300" r="168" fill="#F2F1EC"/>
+    <circle cx="450" cy="300" r="136.50" fill="none" stroke="#BC002D" stroke-width="15"/>
+    <circle cx="450.00" cy="242.00" r="46" fill="#BC002D"/>
+    <circle cx="500.23" cy="329.00" r="46" fill="#BC002D"/>
+    <circle cx="399.77" cy="329.00" r="46" fill="#BC002D"/>
+  </g>
+</svg>
