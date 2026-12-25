@@ -17,6 +17,7 @@ Finalized faction flags (vector SVG + 2× PNG exports) and parked concepts for *
 | Revolution of 3 Armies — Red Army | `r3a-red-army-final.{svg,png}` | Vanguard authcom faction (`#A81018`, `#161418`, `#F2BC1B`). |
 | Prussia (pre-/wartime) | `prussia-flag-final.{svg,png}` | 5:3, 1:4:1 black/off-white/black horizontal bars, hoist-offset eagle (no tongue) with scepter/orb/crown, and 8-pointed order star on the fly (`#111216`, `#EFECE3`, `#0B2F52`, `#1D4A9A`, `#D4A62A`, `#A81C24`). |
 | Germany (post-GW2) | `germany-postgw2-flag-final.{svg,png}` | Black field, crimson/gold belt, flush 8-pointed sunburst behind a gold-rimmed black circle, uncrowned crimson eagle without tongue (`#101114`, `#C82028`, `#F0BC1E`). |
+| Victoria (Queen Victoria's Britain) — "Arsenic Widow" (G2-B) | `victoria-flag-final.{svg,png}` | High-Victorian mourning silk: jet-black widow field, slender gilt-brass filigree saltire (St. Patrick's red saltire omitted) with an arsenic-green core, double-bordered crimson St. George cross, gilt flame-and-spike sunburst, Gothic vault corners, deep Scheele's-green Gothic vesica stained glass, and a bone-ivory veiled queen silhouette pierced by a gold-and-ivory sword-cross with arsenic-green gems (`#0D0B10`, `#6B0917`, `#D8AC32`, `#F2EDE0`, `#0E4C2C`, `#35B36A`). |
 
 ## Concepts (`concepts/`)
 
