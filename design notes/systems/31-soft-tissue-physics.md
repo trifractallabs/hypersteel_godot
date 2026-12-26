@@ -10,9 +10,9 @@ Size slider tops out at a standard realistic "big" that still sits under a plate
 
 ## Why not naive spring bones / neural sim
 
-- **Spring bones** (1 bone, symmetric `k`, fixed `c`): read as weightless water balloons. They ignore the downward stiffness jump from Cooper's ligaments and ignore garment compression, so every outfit bounces the same.
+- **Spring bones** (1 bone, symmetric `k`, fixed `c`): read as weightless water balloons. They ignore the downward stiffness jump from Cooper's ligaments and ignore garment compression, lending to the typical jittery or strangely floaty physics. trash code. 
 - **Neural / FEA mesh sims**: per-vertex solves, training data, nondeterministic across clients. Heavy overkill for a cosmetic on MP operators.
-- **This**: one lumped mass per side, 3 DOF, chest-local. Piecewise stiffness, garment tiers, friction. A few dozen FLOPs per side per physics tick. Deterministic, zero alloc.
+- **This**: one lumped mass per side, 3 DOF, chest-local. Piecewise stiffness(with smooth shading on edges so we don't get triangle corners), garment tiers, friction. A few dozen FLOPs per side per physics tick. Deterministic.
 
 ---
 
@@ -29,15 +29,16 @@ Per side (L / R), independent:
 | `m` | Effective mass (kg), from body-size slider |
 | `r_free` | Free travel half-extents `(r_x, r_y, r_z)` (m), from body-size slider |
 
-- `m` scales with the body-size slider, clamped to **0.15–0.80 kg**. `r_free` scales with it too. Slider max is the armor-compatible cap above.
+- `m` scales with the body-size slider, clamped to **3kg-4kg**(2m tall people have more mass; but this is scaled and different. cat girls are a bit flatter than humans. on androids this is largely irrelevant ). `r_free` scales with it too. Slider max is the armor-compatible cap above.
 - Rest-pose gravity is baked in: `g_delta = g - g_rest`. Standing still gives `a_drive = 0`, so `u` stays at rest instead of sagging every frame. `g_rest` is the gravity vector expressed in chest-local space in the rest pose.
 - `R_chest` = chest bone world rotation (basis). `R_chest^T` takes world vectors into chest-local.
 
 ---
 
-## 3-tier garment restraint
+## undersuit
 
-`ChestRestraint` enum on the torso armor / clothing Resource. Three tiers, not per-outfit tuning.
+`ChestRestraint` enum on the torso armor / clothing Resource. Three tiers, no per-outfit tuning.
+
 
 | Tier | Worn | `s` | `F_grip` | `α_vest` | Solver |
 |---|---|---|---|---|---|
