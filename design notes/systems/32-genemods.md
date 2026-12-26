@@ -133,6 +133,23 @@ Other edge cases in `09-entity-perks.md` that only work as "nobody knows how thi
 
 ---
 
+## Cat-people (*Homo novimus felinis*)
+
+*Homo novimus felinis* is a separate fork, not a modded branch of the human genome (see `design notes/plot/03-catgirl-biology-culture.md`). Organ timing and developmental layout are incompatible with humans, and Yakub's paired `IZUMO1` / `JUNO` edit locks out Human × Cat fertilization in both directions. Human gene packages are not drop-in compatible and have to be ported to the Cat chassis.
+
+Several traits that humans buy as genemods are already part of the Cat baseline:
+
+- **Dual circulation:** larger sequenced heart plus a secondary pseudo-heart on the leg return path (covers most of `Spare heart`).
+- **Four-lobe kidneys and ~2 cm lactic-clearing gland:** built-in heavy filtration and lactate clearing (`Filter` and `SLC16A1` territory).
+- **O2-saturating lung bank and higher RBC count:** small built-in oxygen reserve (`Iron lung` / `EPAS1` territory).
+- **Fast-twitch dense muscle and segmented tendons:** burst output and footing are already baked in (`ACTN3` / `All-terrain`), paired with their baseline stamina penalty and high density (sinkers, cannot swim).
+- **Vault cells and ~10 cm³ chest recycle organ:** metalized-wall stem and cleaning templates that dump on a life schedule and at near-death (`Quick fix` / `Second wind` / `Clean` territory).
+- **~100°F core with ear and tail heat dump:** different thermal baseline than humans. `Sweaty` and `UCP1` mods behave differently because heat vents through ears and tail.
+
+Same rule as humans for combat shells: Cat brain traits (brain-artery glucose gland, expanded cerebellum and frontal lobe, sentry brainstem) do not apply once the head is swapped for a cyborg head.
+
+---
+
 ## What is not a genemod
 
 These stay in `09-entity-perks.md` as armor, cybernetics, HUD, or tactics.
