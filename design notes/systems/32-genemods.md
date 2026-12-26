@@ -146,6 +146,20 @@ Several traits that humans buy as genemods are already part of the Cat baseline:
 - **Vault cells and ~10 cm³ chest recycle organ:** metalized-wall stem and cleaning templates that dump on a life schedule and at near-death (`Quick fix` / `Second wind` / `Clean` territory).
 - **~100°F core with ear and tail heat dump:** different thermal baseline than humans. `Sweaty` and `UCP1` mods behave differently because heat vents through ears and tail.
 
+### Cat-specific and Cat-buffed packages
+
+Because Cat anatomy is a separate genetic fork built around upright digitigrade-like legs (human-length femur and patella, elongated metatarsal lever, leopard-style forefoot pads) and a heavy counterbalance tail for sprinting and air control, several genemods either only exist for Cats or scale further on a Cat chassis:
+
+| Package | Target / mechanism | What it does | Tier / notes |
+|---|---|---|---|
+| Reinforced connective tissue | Segmented tendon collagen/elastin cross-linking beyond human norms | Handles higher jump torque, landing shock, and sprint recoil on the elevated ankle lever without tendon tears. | Common / Iffy. Pairs well with `All-terrain` and high-mobility builds. |
+| Larger secondary pseudo-heart | Enlarged leg-return cardiac pump | Stronger venous return up the elongated lower leg under standing load and sprint bursts. Better lower-body recovery and bleed-band stability. | Iffy but approved. Takes extra lower-torso/pelvic blood budget. |
+| Distal bone and joint reinforcement | High trabecular bone density (`LRP5` port) + reinforced metatarsal, ankle, and patella cartilage | Stops forefoot stress fractures under a 20%-denser body and lets Cat operators carry heavier gear, absorb harder landings, and push higher leg force. | Common / Iffy. Directly buffs strength and landing durability. |
+| Endurance and lactate-buffer stack | `PPARGC1A`, `SLC16A1` (`MCT1`), diving-mammal `MB` myoglobin, or oversized lactic-clearing gland | Patches the main Cat biochemical bottleneck (fast phosphocreatine burn and bad sustained stamina). Higher relative payoff on Cats than on humans. | Common / Iffy. |
+| Tail-control neuromuscular tuning | Fast-twitch tail-base and spinal stabilizer tuning | Sharper mid-air counterbalance, faster turn-in, and stronger knockdown resistance. | Common / Iffy. Cat-only. |
+
+Stacking extra raw fast-twitch or myostatin knockouts (`MSTN` / `ACTN3`) on top of an already fast-twitch Cat chassis has diminishing returns and raises tendon-tear and lactate-lock risk unless paired with the connective tissue and endurance packages above.
+
 Same rule as humans for combat shells: Cat brain traits (brain-artery glucose gland, expanded cerebellum and frontal lobe, sentry brainstem) do not apply once the head is swapped for a cyborg head.
 
 ---

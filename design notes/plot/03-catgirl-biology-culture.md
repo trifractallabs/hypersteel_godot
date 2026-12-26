@@ -10,10 +10,9 @@ The figure later remembered as **Yakub** did not create them. He is Iranian (Mid
 - **~20% heavier** than a human of the same height. Dense build. Tissues **can't swim** (sinkers).
 - Tendons are segmented — multiple densities along one line, not one rubber band.
 - Six fingers: **mirrored second thumb** (thumb, pointer, middle, middle-2, index, thumb). Hands slot already exists for this.
-- Pawlike feet; more burst.
-- Pawlike feet; more burst.
+- Upright digitigrade-like legs: human-length femur and human patella for upright counterbalance, elongated metatarsals (elevated ankle) for burst, and thick big-leopard-style paw pads on the weight-bearing forefoot (still wear shoes/boots shaped for the foot).
 - Wider hips. Pelvis: **tail continues through and replaces the coccyx.** A dorsal **spike** at the junction. Two legs + one axial tail, not a bolted-on extra.
-- Tail ~width of a human spine (heat dump + some prehensile: poke, scratch upper back, wrap a **leg** if injured; cannot belt the waist).
+- Tail ~width of a human spine (heat dump, sprint counterbalance, and strong air control via mid-air angular momentum; some prehensile use: poke, scratch upper back, wrap a **leg** if injured; cannot belt the waist).
 - Ears on top; flatter skull. Hair = **cat-fur color** (orange/copper common).
 - Eyes: slit **cancer-yellow** default in the scribble; also grey/green/blue.
 - Fangs are long enough that a lip-bite hangs them **over** the lip. Resting face does **not**. Closed mouth = person. Fangs are a use, not a muzzle.
@@ -32,7 +31,7 @@ The figure later remembered as **Yakub** did not create them. He is Iranian (Mid
 - Low sexual dimorphism vs humans.
 - Hair: long-fur analog, cat color range, waves/patterns. No male-pattern as default; age grey/bald possible. Orange/copper/brass more common; not called “redhead.”
 - Peach fuzz only besides head/tail fur. No facial hair culture like human males.
-- **Not a furry.** Human face and human skin on arms, hands, torso, legs. Fur = head hair (not on the face) + tail. Top ears. Feet wear boots or sneakers. No paw pads, no arm pelt.
+- **Not a furry.** Human face and human skin on arms, hands, torso, legs. Fur = head hair (not on the face) + tail. Top ears. Thick leopard-style paw pads on the feet, worn inside boots or sneakers. No arm pelt.
 - Eyes in humans (in-universe) show grey/green more than IRL.
 
 Unaugmented striking force: Tyson-class *burst* (speed + density), not a lift number. **Upper-body strength below human. Legs match human.** Sheet rank: Machine → Human → Cat-upper. Contrast with Ryko is the Strength attribute.
