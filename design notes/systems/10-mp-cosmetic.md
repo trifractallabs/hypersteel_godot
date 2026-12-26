@@ -49,6 +49,7 @@ Percents vs human meat baseline. Sheet multipliers / Status durations, not Resol
 - Recoil **−40%**
 - Heat tolerance **+15%**
 - Move **+33%** vs human
+- Jump height **+30%**
 - Hand speed **+30%** (melee + use-item)
 - HP **−10%** (smaller)
 - Stamina **−40%**
@@ -56,6 +57,8 @@ Percents vs human meat baseline. Sheet multipliers / Status durations, not Resol
 - Deafen taken **+15%** (loud / explosives)
 - Explosive taken **+5%**
 - **Bleeds.** Blown limbs bleed out like humans
+
+Cat operators generally have wider hips / stronger thighs (explosive feline hindlimbs), matching the +30% jump height and +33% move speed.
 
 Same rows for all three. Human is the 100% column except your set numbers.
 
@@ -69,6 +72,7 @@ Same rows for all three. Human is the 100% column except your set numbers.
 | Recoil | −40% | 0% | −20% (mounts) |
 | Heat tolerance | +15% | 0% | +10% chassis; heat-dump chest replaces this row |
 | Move vs human (Speed) | +33% | 0% | −12% |
+| Jump height | +30% | 0% | 0% |
 | Agility (was hand speed) | +30% | 0% | +10% (servos) |
 | **Use time** | **−25%** (six-finger anim) | 0% | −10% (servos) |
 | **Grip** | **+20%** (sixth finger / extra thumb) | 0% | +25% (clamp) |
