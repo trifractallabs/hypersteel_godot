@@ -29,7 +29,7 @@ Per side (L / R), independent:
 | `m` | Effective mass (kg), from body-size slider |
 | `r_free` | Free travel half-extents `(r_x, r_y, r_z)` (m), from body-size slider |
 
-- `m` scales with the body-size slider, clamped to **3kg-4kg**(2m tall people have more mass; but this is scaled and different. cat girls are a bit flatter than humans. on androids this is largely irrelevant ). `r_free` scales with it too. Slider max is the armor-compatible cap above.
+- `m` is **per side**. It scales with the body-size slider, clamped to **0.25–1.5 kg per side** (~0.5–3 kg total across both sides, scaled for ~2 m tall operators; 2m tall people have more mass, but this is scaled and different. cat girls are a bit flatter than humans. on androids this is largely irrelevant ). `r_free` scales with it too. Slider max is the armor-compatible cap above.
 - Rest-pose gravity is baked in: `g_delta = g - g_rest`. Standing still gives `a_drive = 0`, so `u` stays at rest instead of sagging every frame. `g_rest` is the gravity vector expressed in chest-local space in the rest pose.
 - `R_chest` = chest bone world rotation (basis). `R_chest^T` takes world vectors into chest-local.
 
@@ -42,11 +42,13 @@ Per side (L / R), independent:
 
 | Tier | Worn | `s` | `F_grip` | `α_vest` | Solver |
 |---|---|---|---|---|---|
-| `Free` | Normal clothes, form-fitting pilot undersuit, open tac harness | 0.0–0.25 | ~0 (skip friction) | 0 | Full asymmetric spring-damper |
-| `Constrained` | Kevlar soft armor / tactical vest. Sandwiched between chest wall and semi-rigid fabric | 0.5–0.7 | Active | 0.4–0.6 | Stiffer, stick/slip, compressed ellipsoid, partial vest coupling |
+| `Free` | Normal clothes, form-fitting pilot undersuit, open tac harness. Undersuit is tailored individual-cup encapsulation: behaves like a high-tech sports bra, solid parallel stiffness support | 0.0–0.25 | ~1–3 N per side (undersuit); ~0 loose clothes | 0 | Full asymmetric spring-damper |
+| `Constrained` | Kevlar soft armor / tactical vest. Sandwiched between chest wall and semi-rigid fabric | 0.5–0.7 | 10–15 N per side | 0.4–0.6 | Stiffer, stick/slip, compressed ellipsoid, partial vest coupling |
 | `Rigid` | Hard plate carrier / heavy armor | — | — | — | **Early-out. Skip solver. 0 CPU.** Bone stays at rest (or follows vest only) |
 
 Undersuit = `Free`. Undersuit + soft vest = `Constrained`. Plate carrier over either = `Rigid`. Resolve the tier from the outermost torso piece.
+
+`Constrained` grip is **10–15 N per side**: normal walking stays pinned to the vest; hard sprinting, melee hits, or jumpkit landings break static friction and slip. `Free` undersuit grip is light, **~1–3 N per side**.
 
 ---
 
@@ -65,7 +67,7 @@ Undersuit = `Free`. Undersuit + soft vest = `Constrained`. Plate carrier over ei
 | `k_garment` | Garment stiffness added in parallel (per axis) | (250, 350, 250) N/m |
 | `s` | Compression / support from tier | see tiers |
 | `ζ` | Damping ratio | 0.48–0.58 |
-| `F_grip` | Static friction threshold | 0 Free, ~1.5 N Constrained |
+| `F_grip` | Static friction threshold | ~1–3 N per side Free (undersuit), 10–15 N per side Constrained |
 | `F_kin` | Kinetic friction | 0.7 · `F_grip` |
 | `v_eps` | Stick speed threshold | 0.01 m/s |
 | `u_vest` | Vest's own secondary displacement, chest-local | 0 if vest has none |
@@ -120,7 +122,7 @@ F_total = F_net - F_kin * v_hat          (v_hat = v / |v|; if |v| ≈ 0 use F_ne
 ```
 
 If kinetic friction would reverse `v` within the tick, clamp `v` to 0 instead.
-`Free` has `F_grip ≈ 0`: skip this block.
+`Free` undersuit has light `F_grip` (~1–3 N per side), so this block still runs weakly. Loose clothes with `F_grip ≈ 0`: skip this block.
 
 ### 5. Semi-implicit Euler + ellipsoid clamp
 
@@ -188,7 +190,7 @@ public partial class SoftTissueProfile : Resource
 
 | Param | Default | Notes |
 |---|---|---|
-| `m` | 0.15–0.80 kg | From size slider, clamped |
+| `m` | 0.25–1.5 kg per side | From size slider, clamped. ~0.5–3 kg total both sides, scaled for ~2 m operators |
 | `r_free` | (0.025, 0.045, 0.030) m | Mid size. Scale with slider |
 | `k_up` / `k_down` | 75 / 650 N/m | Cai et al. 2018: 73.5 / 658 |
 | `k_x` / `k_z` | 180 / 220 N/m | Tune by eye |
@@ -201,8 +203,8 @@ public partial class SoftTissueProfile : Resource
 
 | Tier | `s` | `F_grip` | `α_vest` |
 |---|---|---|---|
-| `Free` | 0.0–0.25 | 0 | 0 |
-| `Constrained` | 0.5–0.7 | ~1.5 N | 0.4–0.6 |
+| `Free` | 0.0–0.25 | ~1–3 N per side (undersuit) | 0 |
+| `Constrained` | 0.5–0.7 | 10–15 N per side | 0.4–0.6 |
 | `Rigid` | — | — | — (solver skipped) |
 
 Open: exact `F_grip`, `k_garment`, and `r_free` per size are eyeball values until there's a test scene.
