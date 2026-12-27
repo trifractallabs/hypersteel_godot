@@ -16,6 +16,8 @@ Mars is a close companion: still a suit world (~1.8% Earth pressure if using the
 
 Pop ~0.5B in interlocking cities (settled ~2110s, ~50+ years of settlement by the ~2167 campaign). Titan is the posting everyone hates. Athena is the posting people extend.
 
+Settlement politics were messier than the Moon's clean treaty split: continents ended up divided between countries. A Euro-Med EU-like treaty bloc (Germany/Prussia, France, Spain, Portugal, Morocco, Poland, and potentially the Ottomans) took one continent, while North China tried to claim the same continent America and South China wanted. Bioprinters matured around ~2100, just ahead of settlement, and fed Athena's public reprint infrastructure.
+
 Do not smash this planet for aura. Ryko/Valkarie become fire-code insurance after the sting: retired-not-retired. A city gets flattened only if someone tries to recall one of them into the old war.
 
 ## Death tech

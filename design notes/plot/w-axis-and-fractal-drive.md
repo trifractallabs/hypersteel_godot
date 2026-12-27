@@ -60,6 +60,10 @@ Three-dimensional gravity wells pool off-axis matter into smaller bodies, the **
 - **Shadow Sun:** a brown dwarf, glowing dimly and mostly in infrared and thermal rather than visible light.
 - **Shadow Earth:** a weird icy planetoid.
 
+### Discovery and the lost partial-rotation work
+
+In the **2020s**, a CERN-like collider agency discovered four-dimensional space by noticing **particle W-jittering**. Public science used it to build **Alcubierre-style drives** and stalled there: everyone reasonably assumed that rotating atoms along W without shearing them would take impossible energy, because nobody knew that **partial rotations** work. In secret, the **US military**, and potentially **South China** as a retaining ally, made real progress on partial rotations. That compartmentalized project was lost and buried when the **ozone layer failed completely** and a **major ice shelf broke off** shortly afterward. The later **McMurdo blacksite** fractal drive picks up that thread more than a century on.
+
 ## 3. How the fractal drive uses it
 
 The fractal drive forces **fusion plasma carrying self-sustaining currents** slightly off-axis along W. Only tens of grams of hydrogen and lithium, or possibly boron, are pushed off-axis. Sitting off-axis, that plasma exerts a magnetic field that helps pull the rest of the ship off-axis with it, avoiding the huge energy well of moving the whole ship directly. The math works in this universe because of its slightly different physics, and the mechanism is fully explained in game.
