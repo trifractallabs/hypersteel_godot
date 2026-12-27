@@ -2,6 +2,8 @@
 
 Ch0 Japan → Ch1 McMurdo Dark Arm + Valkarie headshot → Ch2 Lost 75 then solar farm → Ch3 Redline / General / rail undershoot → Ch4 Long March Enduring end → Ch5 Iris climb → Ch6 orbit upload + mutual nuke → Ch7 Athena hook optional.
 
+**Campaign context (2167).** North China and South China are de facto two separate states, locked in a hostile mutual cold-war standoff in which both sides effectively want nothing to do with each other. Neither side wants to use strategic nuclear weapons, because that would end the world, so everything short of that—proxy strikes, black-ops raids, and conventional or mech clashes—is treated as fair game. **Valkarie singlehandedly sets the 2167 war off**, shattering that standoff for her own power grab and kicking off the shooting war, which escalates into the ~2169 full war of multiplayer.
+
 ## Chapter 0 — Japan
 Attack on a Japanese city. Terrorist **Pyro** in fireproof strength armor. Chinese forces mixed in; the attacking Chinese forces are from the **North China–Russia alliance**.
 
