@@ -44,29 +44,11 @@ Housecats: odd cousin, not a chimp-uncanny. After a week a cat-person just reads
 - Feelings also via ear/tail posture; can suppress or exaggerate. Ears track noise / twitch.
 - Cognitive style is people-with-differences, not pet.
 
-## Fashion / etiquette (in-universe, ~2040s+ vs 2020 casual)
-- Jumpsuits ≈ jeans+hoodie (sometimes bright; not only blue). Hoodies/jeans still exist.
-- Unzipped jumpsuit over t-shirt / spaghetti / “venter” (not “wifebeater”) = good-looking messy.
-- No shirt = hot climate or showing off.
-- White = high status / pompous. Black = serious.
-- Pastels: baby / pompous / clown depending on pairing. Neon on plain can “go hard.” Rave = clownish.
-- Two-color blocking common (blue+red, green+brown+gold, purple+copper).
-- Nails: any gender. Makeup: usually women.
-- No ear piercing (much worse than human). Painting ears is **weird**.
-- Humans tattoo and dye more (less natural variety).
-- Warpaint on the face in style since ~2044: alt / rockstar, not war. Blue or contrast to hair/skin.
-- Headsets: not human-shaped; bone conduction or odd headbands; hats need ear holes.
-- Pants: universal tail port; humans leave it closed.
-- Shoes different.
 
-## Taboos
+## Taboos and msc
 - Touching ears ≈ face-grab / sexual harassment / insult (petting included).
 - “Cat” = odd. “Kitty” = mild slur, worse if teasing (monkey-for-humans energy).
 - Pulling the tail ≈ yanking the waist; worse on elderly.
 - Wiggling ears at humans = immature gag (fake extra thumb energy).
 - Tail wrap around someone = hug or flirt.
 
-## Vs Nekopara / typical neko
-Nekopara: GMO pets, cat-speed growth to adult body in ~1 year, owned, bell-test citizenship, heat, deficit-as-cute. Fridge horror.
-
-Hypersteel: woman chose the chassis. Citizens. Jobs. One jackass (Valkarie). Redline clocks in.
