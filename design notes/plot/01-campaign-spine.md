@@ -51,6 +51,8 @@ Vertical. Space elevator ribbon. Leave as-is: climb into orbit infrastructure.
 ## Chapter 6 — Station
 Upload. Valkarie space fight (aircraft strafe + IQ split-attention). Grapple, tail yank “WRONG DIRECTION,” rail vs bubble. Ryko: **"WELCOME THE FOURTH SUN"** (callback to Japan's Three Suns). Mutual nuke. Both snap. Hand-to-hand-adjacent nuke beat is allowed as stupid-bright, not violin.
 
+Once Ryko learns Valkarie’s origin, Ryko—sapient for all of three days—flatly calls her an idiot and taunts her with the three huge mistakes she made: thinking she could gain great power and keep it instead of just being used as a tool; not understanding she’s little more than a warlord; and trying to fight Ryko.
+
 ## Chapter 7 — Athena (optional sting)
 Spare Earth. Fast-prints, reduced complexity. Feedstock scarce. Slugfest 8–12 reprints max with mandated gags if you play it, then the utility company yells.
 
