@@ -48,6 +48,8 @@ Hive / mid-industrial, Japan intel, Enduring for good. Do not let this chapter b
 ## Chapter 5 — Iris / Empire climb
 Vertical. Space elevator ribbon. Leave as-is: climb into orbit infrastructure.
 
+**Iris** is the **North China–Russia alliance's** own later-built **equatorial sea-platform megastructure**, moored in international waters. It is not in South China: South China is a separate, US/Japan-aligned state, and a passive space elevator tether needs the equator. North China–Russia's space industry was behind, it held no equatorial territory, and it was shut out of the ~2030 African elevator built with South China and the US, so during the megastructure boom it built a harsher, heavily armored, industrial sea-rig anchor at sea.
+
 ## Chapter 6 — Station
 Upload. Valkarie space fight (aircraft strafe + IQ split-attention). Grapple, tail yank “WRONG DIRECTION,” rail vs bubble. Ryko: **"WELCOME THE FOURTH SUN"** (callback to Japan's Three Suns). Mutual nuke. Both snap. Hand-to-hand-adjacent nuke beat is allowed as stupid-bright, not violin.
 
