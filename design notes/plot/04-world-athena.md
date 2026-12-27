@@ -8,9 +8,9 @@ Everyone getting the drive + **Proxima ~1 year superluminal** is post-game press
 ## Athena (spare Earth)
 Captured ice-giant / failed-giant **core**, not a diet Jupiter. Light terraforming. ~90% Earth mass originally pitched; prefer “compact iron-heavy, feel the steps” or ease mass so taiga hiking is possible. Strong field. Helium shimmer above the air (capture leftover).
 
-Atmosphere breathable, ~31% O2 / 58% N2 / rest mix — keep **some CO2** for a carbon cycle. Fires are mean. Phosphorus scarce, not absent (feedstock bills matter). Soil rust or grey. Sulfides + light metals. Plants yellow/orange; mushroom-tree mix. Poisons if you snack, not if you climb.
+Atmosphere breathable, ~31% O2 / 58% N2 / rest mix — keep **some CO2** for a carbon cycle. Fires are mean. Phosphorus scarce, not absent (feedstock bills matter). Soil rust or grey. Sulfides + light metals. Plants are a mushroom-tree mix (poisonous if you snack, safe to climb) with two dominant pigment bands driven by real photobiology: **yellow/orange** (heavy carotenoids acting as photoprotective antioxidants against 31% O2 oxidative stress, cold glare, and low phosphorus on sunlit ridges and nutrient-poor flats) and **dark burgundy / bruised purple-black** (anthocyanins and maximum photon capture at Mars's ~1.52 AU / ~43% Earth sunlight in shaded valleys, wet basins, and dense understories).
 
-Latitudes: north ≈ Antarctica; mid ≈ Canada; equator ≈ Italy. Reduced seasons. Daily weather jumpy (binary with Mars). Oceans stain from not-quite-algae.
+Climate & geography: **wet planet — no deserts.** Polar ice caps extend to roughly **30°N and 30°S** in both hemispheres, with active polar volcanic islands melting local above-freezing open-water halos inside the ice sheets. Major continents cross the equator, and the planet is **more mountainous than Earth** (prominent plate-collision interior ranges and coastal ridges), plus scattered unclaimed islands. Reduced seasons; equator ≈ wet Italy, margins ≈ cold taiga/glacial shelf; daily weather jumpy (binary with Mars). Oceans stain from not-quite-algae.
 
 Mars is a close companion: still a suit world (~1.8% Earth pressure if using their 3×-Mars-atmo note). Ice, caves, tidal heat. No Phobos/Deimos; junk at the Lagrange. Ceres doubled for flavor.
 
