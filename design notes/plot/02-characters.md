@@ -31,7 +31,7 @@ Japan JSDF rapid-offense “super” chassis. Merge of human ghosts, Felinis map
 China has not packed plasma like Japan. Valkarie’s aircraft reactor is ~5× the chest unit; she leans microwave / rail / backpack plasma.
 
 ## Valkarie
-Engineered cat-person (see biology doc). Cyborg, not Ryko-tier. Ace / project manager, and **power-hungry**: ambitious, hungry for power, status, and money, not a detached project manager. Aircraft she can split-attention fly while punching.
+Engineered cat-person (see biology doc). Cyborg, not Ryko-tier. Ace / project manager, and **power-hungry**: ambitious, hungry for power, status, and money, not a detached project manager. Ruthless and cleverish, but not wise. Aircraft she can split-attention fly while punching.
 
 **Origin:** South Chinese, from the more liberal, high-tech side. Her hunger for power and money is what drove her to **defect to North China**. That keeps South China cleanly US-aligned while explaining her crass, liberal ace / project-manager background.
 
@@ -41,7 +41,7 @@ Engineered cat-person (see biology doc). Cyborg, not Ryko-tier. Ace / project ma
 
 **Arc:** power-hungry and smug, winning → headshot Ryko → she’s back → stressed, mask cracks → scream proves the jumper is a self → station clinch / nuke → Athena “fuck it.”
 
-**Theme:** you betrayed yourself and your people for power and money, and you've ended up with nothing. On Athena she is left with nothing except the one rival who actually matched her.
+**Theme:** you betrayed yourself and your people for power and money, and you've ended up with nothing. On Athena she is left with nothing except the one rival who actually matched her. Reflects the real-world pattern of people picking power over their own self-interest.
 
 Not a species mascot. Other cat-people (Redline) are not like this.
 
