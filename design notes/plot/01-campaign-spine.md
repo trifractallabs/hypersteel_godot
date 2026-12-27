@@ -3,7 +3,7 @@
 Ch0 Japan → Ch1 McMurdo Dark Arm + Valkarie headshot → Ch2 Lost 75 then solar farm → Ch3 Redline / General / rail undershoot → Ch4 Long March Enduring end → Ch5 Iris climb → Ch6 orbit upload + mutual nuke → Ch7 Athena hook optional.
 
 ## Chapter 0 — Japan
-Attack on a Japanese city. Terrorist **Pyro** in fireproof strength armor. Chinese forces mixed in.
+Attack on a Japanese city. Terrorist **Pyro** in fireproof strength armor. Chinese forces mixed in; the attacking Chinese forces are from the **North China–Russia alliance**.
 
 Segments (overbuilt industrial, not tourist Japan):
 - Landing / desalination + pipeworks (ocean pipes, blocky plants, mirror field; focus mirrors to burn a drone pod; laser-cut entry; spear collapse; overflow tunnels; kill spawner; shutoff valves).
@@ -49,7 +49,7 @@ Hive / mid-industrial, Japan intel, Enduring for good. Do not let this chapter b
 Vertical. Space elevator ribbon. Leave as-is: climb into orbit infrastructure.
 
 ## Chapter 6 — Station
-Upload. Valkarie space fight (aircraft strafe + IQ split-attention). Grapple, tail yank “WRONG DIRECTION,” rail vs bubble. Mutual nuke. Both snap. Hand-to-hand-adjacent nuke beat is allowed as stupid-bright, not violin.
+Upload. Valkarie space fight (aircraft strafe + IQ split-attention). Grapple, tail yank “WRONG DIRECTION,” rail vs bubble. Ryko: **"WELCOME THE FOURTH SUN"** (callback to Japan's Three Suns). Mutual nuke. Both snap. Hand-to-hand-adjacent nuke beat is allowed as stupid-bright, not violin.
 
 ## Chapter 7 — Athena (optional sting)
 Spare Earth. Fast-prints, reduced complexity. Feedstock scarce. Slugfest 8–12 reprints max with mandated gags if you play it, then the utility company yells.
