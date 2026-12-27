@@ -10,7 +10,7 @@ The figure later remembered as **Yakub** did not create them. He is Iranian (Mid
 - **~20% heavier** than a human of the same height. Dense build. Tissues **can't swim** (sinkers).
 - Tendons are segmented — multiple densities along one line, not one rubber band.
 - Six fingers: **mirrored second thumb** (thumb, pointer, middle, middle-2, index, thumb). Hands slot already exists for this.
-- Upright digitigrade-like legs: human-length femur and human patella for upright counterbalance, elongated metatarsals (elevated ankle) for burst, and thick big-leopard-style paw pads on the weight-bearing forefoot (still wear shoes/boots shaped for the foot).
+- Upright digitigrade-like legs: human-length femur and human patella for upright counterbalance, elongated metatarsals (elevated ankle) for burst and whiplike 3-joint kicks (hip -> knee -> metatarsal snap, counterbalanced by the tail), and thick big-leopard-style paw pads on the weight-bearing forefoot (still wear shoes/boots shaped for the foot).
 - Wider hips. Pelvis: **tail continues through and replaces the coccyx.** A dorsal **spike** at the junction. Two legs + one axial tail, not a bolted-on extra.
 - Tail ~width of a human spine (heat dump, sprint counterbalance, and strong air control via mid-air angular momentum; some prehensile use: poke, scratch upper back, wrap a **leg** if injured; cannot belt the waist).
 - Ears on top; flatter skull. Hair = **cat-fur color** (orange/copper common).
