@@ -15,7 +15,7 @@ Segments (overbuilt industrial, not tourist Japan):
 - Taught: dodge heavies, cutter, glory-kills as plot.
 
 ## Chapter 1 — Dark Arm (McMurdo dry valleys)
-Semi-open POIs, not a key hunt. Power/server dependency.
+Semi-open POIs, not a key hunt. Power/server dependency. The McMurdo fractal-drive blacksite is owned and run by the **US and Japan**, with slight collaboration from **Europa's** particle accelerators.
 
 POIs:
 1. Dead airstrip + control tower
