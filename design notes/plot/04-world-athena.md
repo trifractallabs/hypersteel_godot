@@ -1,7 +1,7 @@
 # World notes
 
 ## Earth / war
-Near-future Sino-Japanese conflict. Geoengineering leftovers, Lost 75 years memory-holed. Fractal drive was a blacksite; copies leak after the campaign. Osmium as nasty vaporizer tech. Hydras are machines (often construction kit stolen into war).
+Near-future Sino-Japanese conflict. Geoengineering leftovers, and old cities left under solar farm lids by decades of deferred government maintenance. Fractal drive was a blacksite; copies leak after the campaign. Osmium as nasty vaporizer tech. Hydras are machines (often construction kit stolen into war).
 
 Everyone getting the drive + **Proxima ~1 year superluminal** is post-game pressure. First campaign should not become a Proxima briefing.
 
@@ -14,7 +14,7 @@ Latitudes: north ≈ Antarctica; mid ≈ Canada; equator ≈ Italy. Reduced seas
 
 Mars is a close companion: still a suit world (~1.8% Earth pressure if using their 3×-Mars-atmo note). Ice, caves, tidal heat. No Phobos/Deimos; junk at the Lagrange. Ceres doubled for flavor.
 
-Pop ~0.5B in interlocking cities (Lost 75 + ~50 years settlement). Titan is the posting everyone hates. Athena is the posting people extend.
+Pop ~0.5B in interlocking cities (settled ~2110s, ~50+ years of settlement by the ~2167 campaign). Titan is the posting everyone hates. Athena is the posting people extend.
 
 Do not smash this planet for aura. Ryko/Valkarie become fire-code insurance after the sting: retired-not-retired. A city gets flattened only if someone tries to recall one of them into the old war.
 
