@@ -35,6 +35,8 @@ Engineered cat-person (see biology doc). Cyborg, not Ryko-tier. Ace / project ma
 
 **Origin:** South Chinese, from the more liberal, high-tech side. Her hunger for power and money is what drove her to **defect to North China**. That keeps South China cleanly US-aligned while explaining her crass, liberal ace / project-manager background.
 
+**2167 war:** **Valkarie singlehandedly sets the 2167 war off**, shattering the North China–South China cold-war standoff for her own power grab and kicking off the shooting war, which escalates into the ~2169 full war of multiplayer.
+
 **Voice:** sarcastic, crass; outright mean when distressed. Early: unique personal “racism” toward earless humans (“you look incomplete”) — **her defect, not the species**. Drops as she knows Ryko. Distressed-crass stays.
 
 **What actually moves her (meatspace):** not gifts, not taunts, not speeches. Watching Ryko *try not to be intimidating* — effort, awkward, personal. Weirdly endearing. Turns the chassis into a someone. The scream proved a self; holding back personalizes it.
