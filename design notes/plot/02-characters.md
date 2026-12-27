@@ -31,15 +31,15 @@ Japan JSDF rapid-offense “super” chassis. Merge of human ghosts, Felinis map
 China has not packed plasma like Japan. Valkarie’s aircraft reactor is ~5× the chest unit; she leans microwave / rail / backpack plasma.
 
 ## Valkarie
-Engineered cat-person (see biology doc). Cyborg, not Ryko-tier. Ace / project manager. Aircraft she can split-attention fly while punching.
+Engineered cat-person (see biology doc). Cyborg, not Ryko-tier. Ace / project manager, and **power-hungry**: ambitious, hungry for power, status, and money, not a detached project manager. Aircraft she can split-attention fly while punching.
 
-**Origin:** South Chinese, from the more liberal, high-tech side. She **defected to North China** for power and money. That keeps South China cleanly US-aligned while explaining her crass, liberal ace / project-manager background.
+**Origin:** South Chinese, from the more liberal, high-tech side. Her hunger for power and money is what drove her to **defect to North China**. That keeps South China cleanly US-aligned while explaining her crass, liberal ace / project-manager background.
 
 **Voice:** sarcastic, crass; outright mean when distressed. Early: unique personal “racism” toward earless humans (“you look incomplete”) — **her defect, not the species**. Drops as she knows Ryko. Distressed-crass stays.
 
 **What actually moves her (meatspace):** not gifts, not taunts, not speeches. Watching Ryko *try not to be intimidating* — effort, awkward, personal. Weirdly endearing. Turns the chassis into a someone. The scream proved a self; holding back personalizes it.
 
-**Arc:** smug and winning → headshot Ryko → she’s back → stressed, mask cracks → scream proves the jumper is a self → station clinch / nuke → Athena “fuck it.”
+**Arc:** power-hungry and smug, winning → headshot Ryko → she’s back → stressed, mask cracks → scream proves the jumper is a self → station clinch / nuke → Athena “fuck it.”
 
 **Theme:** you betrayed yourself and your people for power and money, and you've ended up with nothing. On Athena she is left with nothing except the one rival who actually matched her.
 
@@ -55,7 +55,7 @@ Unaugmented cat-person (they). Geologist. Rocket bike. Rail in the bike. High fi
 Originally slated as human or robot. Became a cat-person **so Valkarie would not be the species stereotype.** Job first.
 
 ## Enduring
-French-coded brute / pacing philosopher. Collaboration then fight. Fake death. “I didn’t hear a bell.” Gym-for-the-soul. Philosophy donor.
+French-coded brute / pacing philosopher. A **contractor**. Collaboration then fight. Fake death. “I didn’t hear a bell.” Gym-for-the-soul. Philosophy donor.
 
 Priors: time in France + WWII wrestler energy + WWE. Invented, then given a motto.
 
