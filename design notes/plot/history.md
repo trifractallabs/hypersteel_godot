@@ -94,6 +94,8 @@ A **brief collapse** followed, and was averted quickly. Genetically modified kud
 
 The built environment still carries **geoengineering leftovers** from this period, including climate-control towers such as the "Clouds" spear at the Japanese desalination plant, which is working infrastructure in the present.
 
+Around the climate-war era—predating the cat-people—an arms manufacturer named **Nikolai Klassen** (German / Volga German-Russian, who leaned into the Saint Nicholas parallel and picked up the "Santa" reputation) set up permanently in the warmer coastal part of Antarctica rather than McMurdo or the dry valleys seen in the campaign. He was a major arms supplier loosely allied with the US, and nobody moved against his operation because disrupting his supply lines was too costly. He eventually turned the holding into an autonomous Antarctic territory named **Borea**.
+
 ## 6. Building downward
 
 `[Proposal]` for this section as a whole, built on the user's direction that ozone failure gives people a reason to go down rather than up.
