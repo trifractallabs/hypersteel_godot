@@ -31,7 +31,7 @@ Need: reactor + mech core → power server → barracks code → terminal → te
 **Valkarie** steals the server section while this is happening. Headshot Ryko. Sacred death screen (nanobot / cortex upload / fusion dump). She thinks the ticket is closed.
 
 ## Chapter 2 — Lost 75 + solar farm
-Wet undercity from the memory-holed decades. Ryko awkward-straightforward with civilians (cognitive empathy starts). Then farm lid / recharge landscape.
+Wet undercity left behind by decades of deferred government maintenance (solar farm lid built straight over the neglected old city). Ryko awkward-straightforward with civilians (cognitive empathy starts). Then farm lid / recharge landscape.
 
 ## Chapter 3 — Redline / General / undershoot
 Desert / artificial geology. **Redline**: unaugmented cat-person geologist, rocket bike, rail in the bike, FIQ + terrain.
