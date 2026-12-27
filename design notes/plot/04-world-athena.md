@@ -14,9 +14,11 @@ Climate & geography: **wet planet — no deserts.** Polar ice caps extend to rou
 
 Mars is a close companion: still a suit world (~1.8% Earth pressure if using their 3×-Mars-atmo note). Ice, caves, tidal heat. No Phobos/Deimos; junk at the Lagrange. Ceres doubled for flavor.
 
-Pop ~0.5B in interlocking cities (settled ~2110s, ~50+ years of settlement by the ~2167 campaign). Titan is the posting everyone hates. Athena is the posting people extend.
+Pop ~0.5B in interlocking cities. People have kept a tiny foothold on Athena since the **2010s (201x)**: small early outposts and survey and seeding crews, from when getting off-world was still rare and expensive. Mass settlement into the interlocking cities took off once the **space elevator** was built and getting off-world became commonplace. Titan is the posting everyone hates. Athena is the posting people extend.
 
 Settlement politics were messier than the Moon's clean treaty split: continents ended up divided between countries. A Euro-Med EU-like treaty bloc (Germany/Prussia, France, Spain, Portugal, Morocco, Poland, and potentially the Ottomans) took one continent, while North China tried to claim the same continent America and South China wanted. Bioprinters matured around ~2100, just ahead of settlement, and fed Athena's public reprint infrastructure.
+
+Map files: `design notes/plot/maps/athena/` holds 2048×1024 equirectangular PNGs of the Biome & Ice, Political Claims, and Topography layers (`athena-biome.png`, `athena-political.png`, `athena-topography.png`), plus a standalone interactive map, `athena-map.html`, with the flat and 3D globe views.
 
 Do not smash this planet for aura. Ryko/Valkarie become fire-code insurance after the sting: retired-not-retired. A city gets flattened only if someone tries to recall one of them into the old war.
 

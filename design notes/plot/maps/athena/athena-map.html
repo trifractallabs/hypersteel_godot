@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athena — Planetary Cartography Draft</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0e1016; color: #e8e6e0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 22px; margin: 0; }
+  h2 { font-size: 16px; margin: 18px 0 6px; }
+  p { margin: 0; color: #b9b7b1; line-height: 1.5; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .label { color: #a3a19b; font-size: 13px; }
+  .seg { display: inline-flex; border: 1px solid #343844; border-radius: 8px; overflow: hidden; }
+  .seg button { background: #171a22; color: #c9c7c1; border: 0; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid #343844; }
+  .seg button.on { background: #3a3358; color: #f4f1ea; }
+  label.toggle { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: #c9c7c1; cursor: pointer; }
+  button.quiet { background: transparent; color: #c9c7c1; border: 1px solid #343844; border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  #wrap { width: 100%; }
+  canvas { width: 100%; display: block; touch-action: none; border-radius: 8px; border: 1px solid #343844; }
+  #legend { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; color: #b9b7b1; font-size: 12px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; border: 1px solid #343844; display: inline-block; }
+  #inspector { border-top: 1px solid #262a34; padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  #inspector .title { font-size: 17px; font-weight: 600; }
+  #inspector .kind, #inspector .notes { color: #a3a19b; font-size: 13px; }
+  #inspector .line { font-size: 14px; line-height: 1.45; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td { border-top: 1px solid #262a34; padding: 6px 8px; vertical-align: top; }
+  td:first-child { color: #a3a19b; white-space: nowrap; width: 150px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Athena — Planetary Cartography Draft</h1>
+  <p>Draft map of Athena, a captured ice-giant core whose polar ice caps reach 30° north and south, leaving an equatorial belt crossed by the settled continents.</p>
+  <div class="row">
+    <span class="label">Projection</span>
+    <span class="seg"><button data-proj="equirect">Equirectangular</button><button data-proj="globe">3D Globe</button></span>
+    <span class="label">Layer</span>
+    <span class="seg"><button data-layer="biome">Biome &amp; Ice</button><button data-layer="political">Political Claims</button><button data-layer="topo">Topography</button></span>
+  </div>
+  <div class="row">
+    <label class="toggle"><input type="checkbox" id="grid"> ±30° ice cap lines and grid</label>
+    <label class="toggle"><input type="checkbox" id="places"> Interlocking cities and landmarks</label>
+    <label class="toggle" id="termWrap"><input type="checkbox" id="terminator"> Terminator lighting</label>
+    <button class="quiet" id="reset">Reset view</button>
+  </div>
+  <div id="wrap"><canvas id="map"></canvas></div>
+  <div id="legend"></div>
+  <p id="hint"></p>
+  <div id="inspector"></div>
+
+  <h2>Planetary parameters</h2>
+  <table>
+    <tr><td>Origin</td><td>Captured ice-giant core, compact and iron-heavy, with light terraforming.</td></tr>
+    <tr><td>Field and sky</td><td>Strong magnetic field. Subtle helium shimmer in the upper atmosphere, leftover from capture.</td></tr>
+    <tr><td>Companion</td><td>Binary with Mars. Jumpy daily weather and tidal effects. No Phobos or Deimos; junk sits at the Lagrange points.</td></tr>
+    <tr><td>Atmosphere</td><td>Breathable, about 31% oxygen, 58% nitrogen, and a remainder that includes some carbon dioxide for the carbon cycle. High oxygen makes fires mean.</td></tr>
+    <tr><td>Chemistry</td><td>Phosphorus is scarce, so feedstock bills matter. Soil is rust or grey, with sulfides and light metals.</td></tr>
+    <tr><td>Climate</td><td>Wet planet with no deserts. Equatorial interiors and rain-shadow uplands stay damp and vegetated, with different pigments and canopy density.</td></tr>
+    <tr><td>Biosphere</td><td>Mushroom-tree mix, toxic if eaten and safe to climb, in two pigment bands. Dark burgundy to bruised purple-black anthocyanin forest fills shaded wet lowlands, valleys, and river basins. Yellow, orange, and bright ochre carotenoid canopy covers sunlit uplands and phosphorus-poor plateaus. Cold ochre taiga and wet mossy tundra border the ice line. Oceans are stained by not-quite-algae.</td></tr>
+    <tr><td>Ice line</td><td>Polar ice caps extend to 30°N and 30°S. The habitable belt lies between them.</td></tr>
+    <tr><td>Latitude climate</td><td>North ≈ Antarctica, mid-latitudes ≈ Canada, equator ≈ Italy. Reduced seasons.</td></tr>
+    <tr><td>Relief</td><td>More mountainous than Earth. Plate-collision suture ranges run through the middle of the major continents, with coastal cordilleras and snow-dusted peaks inside the equatorial belt. Mid-ocean ridges show as subtle rises in the ocean basins.</td></tr>
+    <tr><td>Population</td><td>About 0.5 billion in interlocking cities. People have kept a tiny foothold on Athena since the 2010s (201x): small early outposts and survey and seeding crews, from when getting off-world was still rare and expensive. Mass settlement into the interlocking cities took off once the space elevator was built and getting off-world became commonplace.</td></tr>
+  </table>
+
+  <h2>How to read the views</h2>
+  <p>Equirectangular shows the whole planet as a flat map and drags sideways. The 3D globe is an orthographic sphere you can rotate, with optional terminator lighting and a pale helium shimmer on the limb. Biome and Ice shows stained oceans, dark burgundy lowland forests, yellow and ochre upland canopy, cold taiga and mossy tundra near the ice line, rust and grey alpine rock, snow-capped ridges, and the ice caps with their volcanic open-water halos. There are no deserts. Political Claims tints faction zones over that surface. Topography shows elevation and bathymetry, including the plate-collision sutures through the middle of the continents, coastal cordilleras, snow-dusted peaks, and mid-ocean ridges. Athena is drawn more mountainous than Earth.</p>
+</main>
+<script>
+"use strict";
+const TW = 1024;
+const TH = 512;
+const ICE_LAT = 30;
+const DEG = Math.PI / 180;
+const PLACES = [
+  {
+    id: "eu-west",
+    name: "Euro-Med western hub",
+    kind: "city",
+    lon: -92,
+    lat: 7,
+    band: "About 7\xB0N, inside the ice-free belt",
+    climate: "Warm equatorial belt, Italy-like at the equator. Reduced seasons, jumpy daily weather from the Mars binary.",
+    claimants: "Euro-Med treaty bloc",
+    notes: "Draft marker for one of the interlocking cities on the western side of the treaty-bloc continent. City names are not set in canon."
+  },
+  {
+    id: "eu-central",
+    name: "Euro-Med equatorial hub",
+    kind: "city",
+    lon: -70,
+    lat: -3,
+    band: "About 3\xB0S, equatorial interior",
+    climate: "Equator \u2248 Italy. Wet mushroom-tree cover, dark burgundy in the lowlands and yellow to ochre on the uplands, toxic if eaten and safe to climb.",
+    claimants: "Euro-Med treaty bloc",
+    notes: "Draft marker near the middle of the continent held by the Euro-Med treaty bloc."
+  },
+  {
+    id: "eu-east",
+    name: "Euro-Med eastern hub",
+    kind: "city",
+    lon: -48,
+    lat: 5,
+    band: "About 5\xB0N, eastern equatorial coast",
+    climate: "Warm belt, stained coastal water from not-quite-algae blooms.",
+    claimants: "Euro-Med treaty bloc",
+    notes: "Draft marker on the eastern flank of the treaty-bloc continent."
+  },
+  {
+    id: "nc-hub",
+    name: "North China claim hub",
+    kind: "city",
+    lon: 74,
+    lat: 20,
+    band: "About 20\xB0N, northern third of the contested continent",
+    climate: "Subtropical belt. Toward 30\xB0N the land runs into glacial shelves and taiga-like fringes.",
+    claimants: "North China, on a continent America and South China also wanted",
+    notes: "Draft marker in the northern claim zone. The claim lines on this continent are draft cartography."
+  },
+  {
+    id: "us-hub",
+    name: "American equatorial hub",
+    kind: "city",
+    lon: 88,
+    lat: 1,
+    band: "About 1\xB0N, equatorial interior",
+    climate: "Equator \u2248 Italy. Interlocking cities sit in the wet mushroom-tree cover.",
+    claimants: "America, contested with North China and South China",
+    notes: "Draft marker in the central claim zone of the contested continent."
+  },
+  {
+    id: "sc-hub",
+    name: "South China claim hub",
+    kind: "city",
+    lon: 80,
+    lat: -19,
+    band: "About 19\xB0S, southern third of the contested continent",
+    climate: "Subtropical belt, with glacial shelves and cold fringes toward 30\xB0S.",
+    claimants: "South China, contested with America and North China",
+    notes: "Draft marker in the southern claim zone."
+  },
+  {
+    id: "isle-hub",
+    name: "Archipelago station",
+    kind: "landmark",
+    lon: 150,
+    lat: 2,
+    band: "About 2\xB0N, equatorial microcontinent",
+    climate: "Warm belt. Ocean around the islands is stained slate-teal, amber, and olive.",
+    claimants: "Unassigned in canon",
+    notes: "Draft landmass added so the globe has a third equatorial landmass and a separate ocean basin. No canon claimant."
+  },
+  {
+    id: "n-shelf",
+    name: "Northern glacial shelf",
+    kind: "shelf",
+    lon: -16,
+    lat: 54,
+    band: "About 54\xB0N, poleward of the 30\xB0N ice line",
+    climate: "Ice sheet. The canon latitude note puts the north near Antarctica.",
+    claimants: "Unassigned in canon",
+    notes: "Draft sub-glacial research or mining shelf. Buried land under the northern ice sheet."
+  },
+  {
+    id: "s-shelf",
+    name: "Southern glacial shelf",
+    kind: "shelf",
+    lon: 145,
+    lat: -56,
+    band: "About 56\xB0S, poleward of the 30\xB0S ice line",
+    climate: "Ice sheet, continuous toward the south pole.",
+    claimants: "Unassigned in canon",
+    notes: "Draft sub-glacial research or mining shelf under the southern ice sheet."
+  },
+  {
+    id: "volcano-north",
+    name: "Northern volcanic island",
+    kind: "volcano",
+    lon: 46,
+    lat: 50,
+    band: "About 50\xB0N, inside the northern ice sheet",
+    climate: "Polar ice all around, but geothermal heat keeps a ring of open water unfrozen around the island.",
+    claimants: "Unclaimed, neutral draft cartography",
+    notes: "Active volcanic hotspot. Hydrothermal heating keeps the surrounding water above freezing, a possible research station, strategic outpost, or smuggling stop."
+  },
+  {
+    id: "volcano-south",
+    name: "Southern volcanic island",
+    kind: "volcano",
+    lon: -58,
+    lat: -49,
+    band: "About 49\xB0S, inside the southern ice sheet",
+    climate: "Polar ice all around, with an open-water geothermal halo around the basaltic cone.",
+    claimants: "Unclaimed, neutral draft cartography",
+    notes: "Active volcanic hotspot. Hydrothermal heating keeps the surrounding water above freezing, a possible research station, strategic outpost, or smuggling stop."
+  },
+  {
+    id: "volcano-vent",
+    name: "Northern vent islet",
+    kind: "volcano",
+    lon: 166,
+    lat: 45,
+    band: "About 45\xB0N, inside the northern ice sheet",
+    climate: "Small volcanic vent with a smaller pocket of open water in the sea ice.",
+    claimants: "Unclaimed, neutral draft cartography",
+    notes: "Small volcanic vent islet. The same geothermal heating keeps a narrow halo of water above freezing."
+  }
+];
+const REGION_INFO = {
+  1: {
+    title: "Euro-Med continent",
+    kind: "Major continent crossing the equator",
+    band: "Draft extent roughly 45\xB0S to 45\xB0N. The northern and southern flanks lie under the ice sheets past 30\xB0.",
+    climate: "Equatorial interior is warm, about Italy-like. Fringes near \xB130\xB0 meet glacial shelves. Daily weather is jumpy because of the Mars binary.",
+    claimants: "Euro-Med treaty bloc: Germany/Prussia, France, Spain, Portugal, Morocco, Poland, and potentially the Ottomans.",
+    notes: "One major continent held by the EU-like treaty bloc. Coastline and extent are draft cartography."
+  },
+  2: {
+    title: "Contested continent",
+    kind: "Major continent crossing the equator",
+    band: "Draft extent roughly 45\xB0S to 45\xB0N, with both flanks under or against the \xB130\xB0 ice.",
+    climate: "Equatorial interior stays wet and vegetated, with burgundy lowland forest, ochre upland canopy, and the interlocking cities. Seasons are reduced.",
+    claimants: "North China, America, and South China. North China tried to claim the same continent America and South China wanted.",
+    notes: "The three claim zones and the hatched overlap bands are a draft division for iteration, not a settled border."
+  },
+  3: {
+    title: "Equatorial archipelago",
+    kind: "Draft microcontinent and island chain",
+    band: "Mostly within about 15\xB0 of the equator, inside the ice-free belt.",
+    climate: "Warm belt, stained shelf water, wet burgundy and ochre cover on the larger islands.",
+    claimants: "Unassigned in canon.",
+    notes: "Added so Athena reads as a planet with more than two landmasses and believable ocean basins. Open for revision."
+  },
+  4: {
+    title: "Northern glacial shelf",
+    kind: "Buried land under the northern ice sheet",
+    band: "Poleward of 30\xB0N.",
+    climate: "Full ice sheet. North \u2248 Antarctica.",
+    claimants: "Unassigned in canon.",
+    notes: "Draft sub-glacial research or mining ground."
+  },
+  5: {
+    title: "Southern glacial shelf",
+    kind: "Buried land under the southern ice sheet",
+    band: "Poleward of 30\xB0S.",
+    climate: "Full ice sheet.",
+    claimants: "Unassigned in canon.",
+    notes: "Draft sub-glacial research or mining ground."
+  },
+  6: {
+    title: "Stained ocean",
+    kind: "Open water",
+    band: "Ice-free between about 30\xB0S and 30\xB0N. Sea ice poleward of that.",
+    climate: "Deep slate-teal water, with bruised amber and olive blooms of not-quite-algae.",
+    claimants: "None mapped.",
+    notes: "Ocean basins separate the equatorial continents."
+  },
+  7: {
+    title: "Polar ice sheet",
+    kind: "Ice cap",
+    band: "From about 30\xB0 latitude to the pole, in both hemispheres.",
+    climate: "Bright fractured ice, with shelf tongues reaching toward the 30\xB0 line.",
+    claimants: "None mapped, apart from draft shelf sites.",
+    notes: "The ice caps extend to 30\xB0N and 30\xB0S, leaving a habitable belt between them."
+  },
+  9: {
+    title: "Unclaimed scattered islands",
+    kind: "Scattered island or island chain",
+    band: "Equatorial and subtropical ocean basins, with a few rock clusters near the \xB130\xB0 ice edge.",
+    climate: "Warm-belt islands carry wet burgundy and ochre cover. Rock clusters near the ice edge are cold, icy, and windswept.",
+    claimants: "Unclaimed. No faction wash is drawn on these islands.",
+    notes: "Draft scattered islands for iteration. They are separate from the equatorial archipelago."
+  },
+  10: {
+    title: "Polar volcanic island",
+    kind: "Active volcanic hotspot in the polar ice",
+    band: "Poleward of 30\xB0N or 30\xB0S, inside the ice sheet.",
+    climate: "Dark basaltic cone surrounded by open water. Geothermal and hydrothermal heat keeps the halo above freezing while the sea ice continues around it.",
+    claimants: "Unclaimed, neutral draft cartography.",
+    notes: "Possible research station, strategic outpost, or smuggling stop."
+  }
+};
+const CLAIM_INFO = {
+  1: {
+    title: "Euro-Med treaty bloc",
+    kind: "Political claim",
+    band: "Euro-Med continent, equator-crossing, flanks under the \xB130\xB0 ice.",
+    climate: "Settled belt is the warm equatorial interior.",
+    claimants: "Germany/Prussia, France, Spain, Portugal, Morocco, Poland, and potentially the Ottomans.",
+    notes: "An EU-like treaty bloc took this continent. Internal borders between members are not drawn."
+  },
+  2: {
+    title: "North China claim",
+    kind: "Political claim",
+    band: "Northern part of the contested continent, including the ice-covered northern flank.",
+    climate: "Subtropical, cooling toward the 30\xB0N ice line.",
+    claimants: "North China.",
+    notes: "North China tried to claim the same continent America and South China wanted."
+  },
+  3: {
+    title: "American claim",
+    kind: "Political claim",
+    band: "Equatorial middle of the contested continent.",
+    climate: "Warm equatorial interior.",
+    claimants: "America.",
+    notes: "Central zone between the North China and South China claims. Draft division."
+  },
+  4: {
+    title: "South China claim",
+    kind: "Political claim",
+    band: "Southern part of the contested continent, including the ice-covered southern flank.",
+    climate: "Subtropical, cooling toward the 30\xB0S ice line.",
+    claimants: "South China.",
+    notes: "Southern claim zone on the contested continent. Draft division."
+  },
+  5: {
+    title: "Contested: North China and America",
+    kind: "Contested overlap",
+    band: "Overlap band in the northern half of the contested continent.",
+    climate: "Subtropical belt.",
+    claimants: "North China and America.",
+    notes: "Hatched where the two claims overlap. Draft line, not canon."
+  },
+  6: {
+    title: "Contested: America and South China",
+    kind: "Contested overlap",
+    band: "Overlap band in the southern half of the contested continent.",
+    climate: "Subtropical belt.",
+    claimants: "America and South China.",
+    notes: "Hatched where the two claims overlap. Draft line, not canon."
+  },
+  8: {
+    title: "Unassigned land",
+    kind: "No canon claimant",
+    band: "Equatorial archipelago or glacial shelf.",
+    climate: "Depends on latitude: warm on the archipelago, ice sheet on the shelves.",
+    claimants: "Unassigned in canon.",
+    notes: "Left open on purpose so the draft can be revised."
+  }
+};
+function hash2(ix, iy, seed) {
+  let h = Math.imul(ix | 0, 374761393) + Math.imul(iy | 0, 668265263) + Math.imul(seed | 0, 1442695041);
+  h = Math.imul(h ^ h >>> 13, 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+function fade(t) {
+  return t * t * (3 - 2 * t);
+}
+function valueNoise(x, y, seed) {
+  const x0 = Math.floor(x);
+  const y0 = Math.floor(y);
+  const fx = fade(x - x0);
+  const fy = fade(y - y0);
+  const a = hash2(x0, y0, seed);
+  const b = hash2(x0 + 1, y0, seed);
+  const c = hash2(x0, y0 + 1, seed);
+  const d = hash2(x0 + 1, y0 + 1, seed);
+  const ab = a + (b - a) * fx;
+  const cd = c + (d - c) * fx;
+  return ab + (cd - ab) * fy;
+}
+function fbm(x, y, seed, octaves) {
+  let amp = 0.5;
+  let freq = 1;
+  let sum = 0;
+  let norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    sum += amp * valueNoise(x * freq, y * freq, seed + i * 19);
+    norm += amp;
+    amp *= 0.5;
+    freq *= 2.03;
+  }
+  return sum / norm;
+}
+function wrapLon(lon) {
+  let x = lon;
+  while (x > 180) x -= 360;
+  while (x < -180) x += 360;
+  return x;
+}
+function blob(lon, lat, cx, cy, rx, ry) {
+  let dx = lon - cx;
+  if (dx > 180) dx -= 360;
+  if (dx < -180) dx += 360;
+  const nx = dx / rx;
+  const ny = (lat - cy) / ry;
+  return Math.exp(-(nx * nx + ny * ny));
+}
+function clamp01(v) {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+function mix(a, b, t) {
+  const u = clamp01(t);
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+}
+function put(buf, i, c) {
+  buf[i] = c[0];
+  buf[i + 1] = c[1];
+  buf[i + 2] = c[2];
+  buf[i + 3] = 255;
+}
+const ISLANDS = [
+  [-156, 7, 3, 2.2],
+  [-163, -7, 2.2, 1.7],
+  [-147, -15, 2.6, 2],
+  [-140, 17, 2, 1.6],
+  [-24, 9, 3, 2.2],
+  [-14, -9, 2.4, 1.9],
+  [1, 5, 2.1, 1.7],
+  [12, -15, 2.7, 2.1],
+  [-32, -15, 2, 1.6],
+  [22, 17, 2.2, 1.7],
+  [-6, 19, 1.8, 1.5],
+  [170, -13, 2.4, 1.9],
+  [176, 12, 2, 1.6],
+  [-172, -16, 2.2, 1.7],
+  [134, 20, 2, 1.6],
+  [-20, 33, 3, 2],
+  [34, 31, 2.8, 1.9],
+  [-146, -32, 3, 2],
+  [128, -33, 2.6, 1.8]
+];
+const SUTURES = [
+  [[-78, -40], [-82, -26], [-76, -12], [-80, 2], [-73, 15], [-77, 28], [-72, 42]],
+  [[84, -42], [80, -27], [86, -13], [81, 1], [87, 14], [82, 28], [86, 42]]
+];
+const MID_OCEAN = [
+  [[-8, -34], [-14, -18], [-6, -4], [-12, 10], [-5, 24], [-10, 36]],
+  [[-150, -30], [-144, -14], [-152, 2], [-146, 16], [-153, 32]],
+  [[136, -28], [130, -12], [136, 4], [129, 20], [134, 34]]
+];
+const VOLCANOES = [
+  [46, 50, 2.6, 8],
+  [-58, -49, 2.8, 8.5],
+  [166, 45, 1.3, 4.4]
+];
+function ridged(x, y, seed, octaves) {
+  let amp = 0.5;
+  let freq = 1;
+  let sum = 0;
+  let norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    const n = 1 - Math.abs(2 * valueNoise(x * freq, y * freq, seed + i * 23) - 1);
+    sum += amp * n * n;
+    norm += amp;
+    amp *= 0.5;
+    freq *= 2.07;
+  }
+  return sum / norm;
+}
+function segDist(px, py, ax, ay, bx, by) {
+  const vx = bx - ax;
+  const vy = by - ay;
+  const wx = px - ax;
+  const wy = py - ay;
+  const len2 = vx * vx + vy * vy;
+  let t = len2 > 0 ? (wx * vx + wy * vy) / len2 : 0;
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  const dx = wx - vx * t;
+  const dy = wy - vy * t;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+function lineDist(lon, lat, line) {
+  const k = Math.cos(lat * DEG);
+  let best = 1e9;
+  for (let i = 0; i < line.length - 1; i++) {
+    const ax = wrapLon(line[i][0] - lon);
+    let bx = wrapLon(line[i + 1][0] - lon);
+    if (bx - ax > 180) bx -= 360;
+    if (ax - bx > 180) bx += 360;
+    const axk = ax * k;
+    const bxk = bx * k;
+    const d = segDist(0, lat, axk, line[i][1], bxk, line[i + 1][1]);
+    if (d < best) best = d;
+  }
+  return best;
+}
+function geoDist(lon, lat, cx, cy) {
+  const dx = wrapLon(lon - cx) * Math.cos((lat + cy) / 2 * DEG);
+  const dy = lat - cy;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+function buildWorld() {
+  const n = TW * TH;
+  const elev = new Float32Array(n);
+  const region = new Uint8Array(n);
+  const claim = new Uint8Array(n);
+  const iceMask = new Float32Array(n);
+  const biome = new Uint8ClampedArray(n * 4);
+  const political = new Uint8ClampedArray(n * 4);
+  const topo = new Uint8ClampedArray(n * 4);
+  for (let y = 0; y < TH; y++) {
+    const lat = 90 - (y + 0.5) / TH * 180;
+    for (let x = 0; x < TW; x++) {
+      const lon = (x + 0.5) / TW * 360 - 180;
+      const i = y * TW + x;
+      const u = (lon + 180) / 40;
+      const v = (lat + 90) / 40;
+      const wx = lon + (fbm(u, v, 3, 5) - 0.5) * 30 + (fbm(u * 3.3, v * 3.3, 5, 4) - 0.5) * 9;
+      const wy = lat + (fbm(u + 8.2, v - 3.1, 7, 5) - 0.5) * 20 + (fbm(u * 2.9, v * 2.9, 9, 4) - 0.5) * 7;
+      const detail = fbm(u * 3.4, v * 3.4, 11, 6);
+      const coast = fbm(u * 6.5, v * 6.5, 13, 4);
+      const eu = blob(wx, wy, -72, 0, 32, 44) + blob(wx, wy, -98, -10, 16, 24) * 0.9 + blob(wx, wy, -46, 8, 15, 22) * 0.85 + blob(wx, wy, -84, 18, 12, 14) * 0.75 + blob(wx, wy, -58, -20, 11, 13) * 0.72 + blob(wx, wy, -108, 4, 8, 7) * 0.7 + blob(wx, wy, -70, 34, 20, 13) * 0.72 + blob(wx, wy, -74, -34, 20, 13) * 0.72;
+      const co = blob(wx, wy, 82, 1, 34, 44) + blob(wx, wy, 54, -8, 16, 22) * 0.88 + blob(wx, wy, 112, 10, 17, 24) * 0.9 + blob(wx, wy, 70, 16, 12, 13) * 0.74 + blob(wx, wy, 96, -18, 11, 12) * 0.72 + blob(wx, wy, 124, -2, 8, 7) * 0.68 + blob(wx, wy, 80, 33, 22, 13) * 0.72 + blob(wx, wy, 84, -33, 20, 13) * 0.72;
+      const ar = blob(wx, wy, 150, 1, 12, 15) + blob(wx, wy, 138, -8, 7, 8) * 0.9 + blob(wx, wy, 160, 8, 6, 7) * 0.85 + blob(wx, wy, 156, -6, 5, 5) * 0.8;
+      const ns = blob(wx, wy, -16, 52, 28, 16) * 0.9;
+      const ss = blob(wx, wy, 146, -54, 30, 16) * 0.9;
+      const landField = Math.max(eu, co, ar, ns, ss) + (detail - 0.5) * 0.62 + (coast - 0.5) * 0.22;
+      let land = landField > 0.52;
+      let reg = 0;
+      if (land) {
+        const best = Math.max(eu, co, ar, ns, ss);
+        if (best === eu) reg = 1;
+        else if (best === co) reg = 2;
+        else if (best === ar) reg = 3;
+        else if (best === ns) reg = 4;
+        else reg = 5;
+      }
+      const ix = lon + (fbm(u * 2.2, v * 2.2, 17, 3) - 0.5) * 4;
+      const iy = lat + (fbm(u * 2.2 + 5, v * 2.2, 19, 3) - 0.5) * 3;
+      let isl = 0;
+      for (let k = 0; k < ISLANDS.length; k++) {
+        const it = ISLANDS[k];
+        isl = Math.max(isl, blob(ix, iy, it[0], it[1], it[2], it[3]));
+      }
+      const islandField = isl + (coast - 0.5) * 0.3 + (detail - 0.5) * 0.25;
+      if (!land && islandField > 0.5 && landField < 0.46) {
+        land = true;
+        reg = 9;
+      }
+      let volc = 0;
+      for (let k = 0; k < VOLCANOES.length; k++) {
+        const vc = VOLCANOES[k];
+        const d = geoDist(lon, lat, vc[0], vc[1]);
+        const edge2 = vc[2] * (0.85 + 0.3 * coast);
+        if (d < edge2) volc = Math.max(volc, 1 - d / edge2);
+      }
+      if (volc > 0 && !land) {
+        land = true;
+        reg = 10;
+      }
+      region[i] = reg;
+      const ridge = ridged(u * 2.6 + 2, v * 2.6, 23, 5);
+      const fine = ridged(u * 6.5, v * 6.5, 29, 4);
+      let h;
+      if (land) {
+        let suture = 0;
+        if (reg === 1 || reg === 2) {
+          for (let k = 0; k < SUTURES.length; k++) {
+            const d = lineDist(lon, lat, SUTURES[k]);
+            const broad = Math.exp(-(d * d) / (2 * 5.5 * 5.5));
+            const crest = Math.exp(-(d * d) / (2 * 1.7 * 1.7));
+            suture = Math.max(suture, broad * 0.45 + crest * (0.35 + ridge * 0.45 + fine * 0.15));
+          }
+        }
+        const interior = Math.pow(ridge, 1.6) * 0.12;
+        h = 0.5 + (landField - 0.52) * 0.16 + interior + suture;
+        if (reg === 9) h = 0.54 + isl * 0.16 + ridge * 0.12;
+        if (reg === 10) h = 0.62 + volc * 0.42;
+      } else {
+        const shelfDist = clamp01((0.52 - landField) / 0.4);
+        h = 0.46 - shelfDist * 0.3 + detail * 0.03;
+        let mor = 0;
+        for (let k = 0; k < MID_OCEAN.length; k++) {
+          const d = lineDist(lon, lat, MID_OCEAN[k]);
+          const broad = Math.exp(-(d * d) / (2 * 3.2 * 3.2));
+          const rift = Math.exp(-(d * d) / (2 * 0.7 * 0.7));
+          mor = Math.max(mor, broad * 0.09 - rift * 0.035);
+        }
+        h += mor;
+      }
+      elev[i] = h;
+      const edge = ICE_LAT + (fbm(lon / 18, lat / 18, 31, 3) - 0.5) * 5;
+      const tongue = fbm(lon / 14, 4.2, 41, 3);
+      let ice = 0;
+      const alat = Math.abs(lat);
+      if (alat >= edge) ice = 1;
+      else if (alat > edge - 6 && tongue > 0.62) ice = clamp01((alat - (edge - 6)) / 6) * clamp01((tongue - 0.62) / 0.12);
+      let halo = 0;
+      for (let k = 0; k < VOLCANOES.length; k++) {
+        const vc = VOLCANOES[k];
+        const d = geoDist(lon, lat, vc[0], vc[1]);
+        const wobble = vc[3] * (0.88 + 0.24 * fbm(lon / 3, lat / 3, 111 + k, 3));
+        halo = Math.max(halo, clamp01((wobble - d) / 1.2));
+      }
+      if (halo > 0) ice = ice * (1 - halo);
+      iceMask[i] = ice;
+      let c = 0;
+      if (land) {
+        if (reg === 1) c = 1;
+        else if (reg === 2) {
+          const split = (fbm(lon / 22, lat / 22, 53, 3) - 0.5) * 6;
+          const la = lat + split;
+          if (la > 16) c = 2;
+          else if (la > 8) c = 5;
+          else if (la > -8) c = 3;
+          else if (la > -16) c = 6;
+          else c = 4;
+        } else if (reg === 9 || reg === 10) c = 0;
+        else c = 8;
+      }
+      claim[i] = c;
+    }
+  }
+  const dist = new Float32Array(n);
+  for (let i = 0; i < n; i++) dist[i] = region[i] !== 0 ? 1e5 : 0;
+  const at = (x, y) => dist[y * TW + (x + TW) % TW];
+  for (let y = 0; y < TH; y++) {
+    for (let x = 0; x < TW; x++) {
+      const i = y * TW + x;
+      if (dist[i] === 0) continue;
+      let d = dist[i];
+      d = Math.min(d, at(x - 1, y) + 1, at(x + 1, y) + 1);
+      if (y > 0) d = Math.min(d, at(x, y - 1) + 1, at(x - 1, y - 1) + 1.414, at(x + 1, y - 1) + 1.414);
+      dist[i] = d;
+    }
+  }
+  for (let y = TH - 1; y >= 0; y--) {
+    for (let x = TW - 1; x >= 0; x--) {
+      const i = y * TW + x;
+      if (dist[i] === 0) continue;
+      let d = dist[i];
+      d = Math.min(d, at(x - 1, y) + 1, at(x + 1, y) + 1);
+      if (y < TH - 1) d = Math.min(d, at(x, y + 1) + 1, at(x - 1, y + 1) + 1.414, at(x + 1, y + 1) + 1.414);
+      dist[i] = d;
+    }
+  }
+  for (let y = 0; y < TH; y++) {
+    const lat = 90 - (y + 0.5) / TH * 180;
+    for (let x = 0; x < TW; x++) {
+      const i = y * TW + x;
+      const reg = region[i];
+      if (reg !== 1 && reg !== 2 && reg !== 3) continue;
+      const lon = (x + 0.5) / TW * 360 - 180;
+      const d = dist[i];
+      const band = Math.exp(-Math.pow((d - 5.5) / 3.2, 2));
+      const along = fbm(lon / 9, lat / 9, 101, 3);
+      const crest = ridged((lon + 180) / 12, (lat + 90) / 12, 103, 4);
+      const strength = 0.45 + 0.55 * clamp01((along - 0.34) / 0.2);
+      elev[i] += band * strength * (0.26 + crest * 0.22);
+    }
+  }
+  const deep = [16, 46, 54];
+  const shelf = [28, 74, 80];
+  const amber = [122, 92, 42];
+  const olive = [78, 90, 46];
+  const rust = [138, 74, 48];
+  const grey = [112, 108, 102];
+  const yellow = [196, 158, 42];
+  const orange = [188, 104, 36];
+  const fringe = [104, 96, 58];
+  const iceCol = [232, 238, 242];
+  const iceBlue = [176, 198, 214];
+  const shelfIce = [214, 226, 232];
+  for (let y = 0; y < TH; y++) {
+    const lat = 90 - (y + 0.5) / TH * 180;
+    for (let x = 0; x < TW; x++) {
+      const i = y * TW + x;
+      const p = i * 4;
+      const lon = (x + 0.5) / TW * 360 - 180;
+      const land = region[i] !== 0;
+      const ice = iceMask[i];
+      const xl = x === 0 ? TW - 1 : x - 1;
+      const xr = x === TW - 1 ? 0 : x + 1;
+      const yu = y === 0 ? 0 : y - 1;
+      const yd = y === TH - 1 ? TH - 1 : y + 1;
+      const dx = elev[y * TW + xr] - elev[y * TW + xl];
+      const dy = elev[yd * TW + x] - elev[yu * TW + x];
+      let shade = clamp01(0.52 + (-dx * 3.4 - dy * 2.6) * 3.4);
+      if (ice > 0.5 && region[i] !== 9) shade = 0.55 + (shade - 0.55) * 0.3;
+      let base;
+      if (!land) {
+        const depth = clamp01((0.5 - elev[i]) / 0.32);
+        base = mix(shelf, deep, depth);
+        const current = fbm(lon / 22 + lat / 40, lat / 11, 61, 4);
+        const bloom = fbm(lon / 16, lat / 10, 67, 3);
+        if (current > 0.46) base = mix(base, bloom > 0.52 ? amber : olive, clamp01((current - 0.46) * 2.4));
+        let mor = 0;
+        let rift = 0;
+        for (let k = 0; k < MID_OCEAN.length; k++) {
+          const d = lineDist(lon, lat, MID_OCEAN[k]);
+          mor = Math.max(mor, Math.exp(-(d * d) / (2 * 3.2 * 3.2)));
+          rift = Math.max(rift, Math.exp(-(d * d) / (2 * 0.7 * 0.7)));
+        }
+        if (mor > 0.05) base = mix(base, [52, 104, 112], mor * 0.45);
+        if (rift > 0.2) base = mix(base, [10, 30, 38], rift * 0.5);
+        if (ice > 0.15) {
+          const seaIce = mix(shelfIce, iceBlue, fbm(lon / 8, lat / 8, 71, 3));
+          base = mix(base, seaIce, ice);
+        }
+        let rim = 0;
+        for (let k = 0; k < VOLCANOES.length; k++) {
+          const vc = VOLCANOES[k];
+          const d = geoDist(lon, lat, vc[0], vc[1]);
+          const wobble = vc[3] * (0.88 + 0.24 * fbm(lon / 3, lat / 3, 111 + k, 3));
+          rim = Math.max(rim, Math.exp(-Math.pow((d - wobble) / 0.9, 2)));
+        }
+        if (rim > 0.2 && Math.abs(lat) > 28) {
+          const crack = Math.abs(fbm(lon / 2.2, lat / 2.2, 113, 3) - 0.5);
+          base = mix(base, crack < 0.06 ? [70, 110, 130] : [206, 224, 234], rim * 0.7);
+        }
+      } else {
+        const floraN = fbm(lon / 9, lat / 9, 79, 4);
+        const patch = fbm(lon / 4.5, lat / 4.5, 121, 3);
+        const alat = Math.abs(lat);
+        const e = elev[i];
+        const lowA = [58, 20, 44];
+        const lowB = [92, 30, 62];
+        const upA = [214, 160, 40];
+        const upB = [206, 112, 30];
+        const upC = [196, 142, 34];
+        const lowland = mix(lowA, lowB, patch);
+        let upland = mix(upA, upB, floraN);
+        upland = mix(upland, upC, patch * 0.5);
+        const he = e + (patch - 0.5) * 0.07 + (floraN - 0.5) * 0.04;
+        const up = clamp01((he - 0.62) / 0.07);
+        let base2 = mix(lowland, upland, up);
+        const taiga = [184, 138, 40];
+        const taigaDark = [128, 92, 34];
+        const moss = [92, 118, 56];
+        const mossDark = [62, 84, 44];
+        const cold = clamp01((alat - 19) / 3.5);
+        if (cold > 0) {
+          const tundra = clamp01((alat - 25) / 2.5);
+          let coldCover = mix(mix(taiga, taigaDark, 1 - up * 0.6), mix(moss, mossDark, patch), tundra);
+          coldCover = mix(coldCover, mix(coldCover, [120, 124, 80], 0.35), fbm(lon / 3, lat / 3, 123, 3));
+          base2 = mix(base2, coldCover, cold);
+        }
+        base = base2;
+        const rock = mix([126, 80, 62], [118, 112, 106], fbm(lon / 5, lat / 5, 73, 3));
+        const snow = [238, 240, 242];
+        if (e > 0.76) base = mix(base, rock, clamp01((e - 0.76) / 0.1) * 0.9);
+        if ((region[i] === 1 || region[i] === 2 || region[i] === 3) && ice < 0.5) {
+          const d = dist[i];
+          const band = Math.exp(-Math.pow((d - 5.5) / 3.2, 2));
+          if (band > 0.25 && e > 0.7) base = mix(base, [104, 88, 78], clamp01((band - 0.25) / 0.6) * 0.4);
+        }
+        if (e > 0.86) base = mix(base, snow, clamp01((e - 0.86) / 0.09));
+        if (region[i] === 10) {
+          base = mix([46, 42, 42], [92, 84, 80], fbm(lon / 2, lat / 2, 117, 3));
+          if (elev[i] > 0.92) base = mix(base, [226, 228, 230], clamp01((elev[i] - 0.92) / 0.1) * 0.8);
+        } else if (region[i] === 9 && ice > 0.05) {
+          base = mix([96, 92, 88], [150, 146, 140], fbm(lon / 4, lat / 4, 107, 3));
+        } else if (ice > 0.05) {
+          const frac = fbm(lon / 6, lat / 6, 83, 4);
+          const crack = Math.abs(fbm(lon / 4.5, lat / 4.5, 89, 3) - 0.5);
+          let ic = mix(iceCol, iceBlue, frac * 0.65);
+          if (crack < 0.035) ic = mix(ic, [120, 150, 176], 0.7);
+          base = mix(base, ic, ice);
+        }
+      }
+      const lit = [
+        base[0] * (0.78 + shade * 0.36),
+        base[1] * (0.78 + shade * 0.36),
+        base[2] * (0.78 + shade * 0.36)
+      ];
+      put(biome, p, lit);
+      let topoC;
+      if (!land && ice < 0.5) {
+        const d = clamp01((elev[i] - 0.12) / 0.4);
+        topoC = mix([8, 22, 40], [46, 110, 128], d);
+        let mor = 0;
+        for (let k = 0; k < MID_OCEAN.length; k++) {
+          const dd = lineDist(lon, lat, MID_OCEAN[k]);
+          mor = Math.max(mor, Math.exp(-(dd * dd) / (2 * 3.2 * 3.2)));
+        }
+        if (mor > 0.05) topoC = mix(topoC, [70, 130, 140], mor * 0.5);
+      } else if (ice >= 0.5) {
+        topoC = mix([198, 214, 226], [246, 250, 252], clamp01((elev[i] - 0.4) / 0.4));
+      } else {
+        const t = clamp01((elev[i] - 0.5) / 0.46);
+        if (t < 0.45) topoC = mix([78, 96, 58], [168, 146, 72], t / 0.45);
+        else if (t < 0.75) topoC = mix([168, 146, 72], [132, 86, 58], (t - 0.45) / 0.3);
+        else topoC = mix([132, 86, 58], [228, 224, 216], (t - 0.75) / 0.25);
+      }
+      topoC = [
+        topoC[0] * (0.75 + shade * 0.4),
+        topoC[1] * (0.75 + shade * 0.4),
+        topoC[2] * (0.75 + shade * 0.4)
+      ];
+      put(topo, p, topoC);
+      let pol = [lit[0], lit[1], lit[2]];
+      const c = claim[i];
+      if (region[i] === 9 || region[i] === 10) {
+        const edge = region[y * TW + (x === 0 ? TW - 1 : x - 1)] === 0 || region[y * TW + (x === TW - 1 ? 0 : x + 1)] === 0 || region[(y === 0 ? 0 : y - 1) * TW + x] === 0 || region[(y === TH - 1 ? TH - 1 : y + 1) * TW + x] === 0;
+        pol = edge ? [232, 226, 210] : [lit[0], lit[1], lit[2]];
+      } else if (c !== 0) {
+        let fc = [140, 140, 140];
+        if (c === 1) fc = [122, 98, 196];
+        else if (c === 2) fc = [176, 58, 62];
+        else if (c === 3) fc = [52, 112, 168];
+        else if (c === 4) fc = [206, 132, 42];
+        else if (c === 5) fc = [150, 78, 110];
+        else if (c === 6) fc = [120, 120, 96];
+        else if (c === 8) fc = [120, 124, 118];
+        const strength = ice > 0.6 ? 0.28 : 0.48;
+        pol = mix(lit, fc, strength);
+        if ((c === 5 || c === 6) && ((x + y) % 7 < 2 || (x - y + 4096) % 7 < 2)) {
+          pol = mix(pol, [236, 230, 220], 0.55);
+        }
+      }
+      put(political, p, pol);
+    }
+  }
+  return { biome, political, topo, region, claim, elev };
+}
+function sampleBuffer(buf, lon, lat) {
+  const fx = (wrapLon(lon) + 180) / 360 * TW - 0.5;
+  const fy = (90 - lat) / 180 * TH - 0.5;
+  let x0 = Math.floor(fx);
+  let y0 = Math.floor(fy);
+  const tx = fx - x0;
+  const ty = fy - y0;
+  const x1 = (x0 + 1 + TW) % TW;
+  x0 = (x0 + TW) % TW;
+  y0 = Math.max(0, Math.min(TH - 1, y0));
+  const y1 = Math.max(0, Math.min(TH - 1, y0 + 1));
+  const i00 = (y0 * TW + x0) * 4;
+  const i10 = (y0 * TW + x1) * 4;
+  const i01 = (y1 * TW + x0) * 4;
+  const i11 = (y1 * TW + x1) * 4;
+  const out = [0, 0, 0];
+  for (let k = 0; k < 3; k++) {
+    const a = buf[i00 + k] + (buf[i10 + k] - buf[i00 + k]) * tx;
+    const b = buf[i01 + k] + (buf[i11 + k] - buf[i01 + k]) * tx;
+    out[k] = a + (b - a) * ty;
+  }
+  return out;
+}
+function indexAt(lon, lat) {
+  let x = Math.floor((wrapLon(lon) + 180) / 360 * TW);
+  let y = Math.floor((90 - lat) / 180 * TH);
+  x = (x % TW + TW) % TW;
+  y = Math.max(0, Math.min(TH - 1, y));
+  return y * TW + x;
+}
+function layerBuffer(world, layer) {
+  if (layer === "political") return world.political;
+  if (layer === "topo") return world.topo;
+  return world.biome;
+}
+function projectGlobe(lon, lat, yaw, pitch, cx, cy, r) {
+  const la = lat * DEG;
+  const lo = (lon - yaw) * DEG;
+  const x = Math.cos(la) * Math.sin(lo);
+  const y = Math.sin(la);
+  const z = Math.cos(la) * Math.cos(lo);
+  const cp = Math.cos(pitch);
+  const sp = Math.sin(pitch);
+  const y2 = y * cp - z * sp;
+  const z2 = y * sp + z * cp;
+  return { x: cx + x * r, y: cy - y2 * r, z: z2 };
+}
+function formatCoord(lon, lat) {
+  const ns = lat >= 0 ? "N" : "S";
+  const ew = lon >= 0 ? "E" : "W";
+  return Math.abs(lat).toFixed(1) + "\xB0" + ns + ", " + Math.abs(lon).toFixed(1) + "\xB0" + ew;
+}
+
+
+(function () {
+  const canvas = document.getElementById("map");
+  const wrap = document.getElementById("wrap");
+  const legendEl = document.getElementById("legend");
+  const inspector = document.getElementById("inspector");
+  const hint = document.getElementById("hint");
+  const termWrap = document.getElementById("termWrap");
+  const font = "system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+  const world = buildWorld();
+  const state = { proj: "equirect", layer: "biome", grid: true, places: true, terminator: false, centerLon: 0, yaw: 10, pitch: 8, selected: null, hover: null, picked: null };
+  let size = { w: 960, h: 480 };
+  let flat = null;
+  const drag = { active: false, moved: false, x: 0, y: 0, lon: 0, yaw: 0, pitch: 0 };
+
+  const overview = {
+    title: "Athena",
+    kind: "Planet overview",
+    band: "Ice-free belt between 30°S and 30°N. Ice sheets from each 30° line to the pole.",
+    climate: "Equator ≈ Italy, mid-latitudes near the ice ≈ Canada, north ≈ Antarctica. Reduced seasons. Daily weather jumpy from the Mars binary.",
+    claimants: "Euro-Med treaty bloc on one continent. North China, America, and South China on the contested continent.",
+    notes: "Click a continent, claim zone, or marker. Coastlines, claim lines, and city markers are draft cartography.",
+  };
+
+  function resize() {
+    const w = Math.max(280, Math.floor(wrap.clientWidth));
+    const h = state.proj === "globe" ? Math.max(280, Math.min(640, Math.round(w * 0.62))) : Math.round(w / 2);
+    size = { w, h };
+    draw();
+  }
+
+  function draw() {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = size.w, H = size.h;
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+    }
+    canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const buf = layerBuffer(world, state.layer);
+    ctx.clearRect(0, 0, W, H);
+    const labels = [
+      { text: "Euro-Med continent", lon: -72, lat: 14, size: 15, strong: true },
+      { text: "Contested continent", lon: 82, lat: 14, size: 15, strong: true },
+      { text: "Equatorial archipelago", lon: 150, lat: 16, size: 12, strong: false },
+    ];
+    if (state.layer === "political") {
+      labels.push(
+        { text: "Euro-Med treaty bloc", lon: -72, lat: -12, size: 12, strong: false },
+        { text: "North China", lon: 78, lat: 24, size: 12, strong: false },
+        { text: "America", lon: 84, lat: 0, size: 12, strong: false },
+        { text: "South China", lon: 82, lat: -24, size: 12, strong: false },
+      );
+    }
+    const markerColor = (pl) => pl.kind === "shelf" ? "#d7ecff" : pl.kind === "volcano" ? "#e06a3a" : "#f4efe4";
+
+    if (state.proj === "equirect") {
+      if (!flat || flat.layer !== state.layer) {
+        const off = document.createElement("canvas");
+        off.width = TW; off.height = TH;
+        const octx = off.getContext("2d");
+        const id = octx.createImageData(TW, TH);
+        id.data.set(buf);
+        octx.putImageData(id, 0, 0);
+        flat = { layer: state.layer, canvas: off };
+      }
+      const offset = ((((state.centerLon / 360) % 1) + 1) % 1) * W;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(flat.canvas, -offset, 0, W, H);
+      ctx.drawImage(flat.canvas, W - offset, 0, W, H);
+      const xOf = (lon) => ((wrapLon(lon - state.centerLon) + 180) / 360) * W;
+      const yOf = (lat) => ((90 - lat) / 180) * H;
+      if (state.grid) {
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(236, 240, 244, 0.28)";
+        ctx.beginPath();
+        for (let lon = -180; lon < 180; lon += 30) { const x = xOf(lon); ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+        for (let lat = -60; lat <= 60; lat += 30) { if (lat === 0 || Math.abs(lat) === 30) continue; const y = yOf(lat); ctx.moveTo(0, y); ctx.lineTo(W, y); }
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(255, 236, 196, 0.7)";
+        ctx.beginPath(); ctx.moveTo(0, yOf(0)); ctx.lineTo(W, yOf(0)); ctx.stroke();
+        ctx.strokeStyle = "rgba(186, 226, 255, 0.95)";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath(); ctx.moveTo(0, yOf(30)); ctx.lineTo(W, yOf(30)); ctx.moveTo(0, yOf(-30)); ctx.lineTo(W, yOf(-30)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(232, 244, 255, 0.95)";
+        ctx.font = "12px " + font;
+        ctx.fillText("30°N ice line", 8, yOf(30) - 6);
+        ctx.fillText("30°S ice line", 8, yOf(-30) + 16);
+        ctx.fillStyle = "rgba(255, 236, 196, 0.9)";
+        ctx.fillText("Equator", 8, yOf(0) - 6);
+      }
+      ctx.textAlign = "center";
+      for (const lb of labels) {
+        const x = xOf(lb.lon), y = yOf(lb.lat);
+        ctx.font = (lb.strong ? "600 " : "500 ") + lb.size + "px " + font;
+        ctx.lineWidth = 3; ctx.strokeStyle = "rgba(12, 14, 18, 0.72)"; ctx.strokeText(lb.text, x, y);
+        ctx.fillStyle = "rgba(248, 246, 240, 0.96)"; ctx.fillText(lb.text, x, y);
+      }
+      if (state.places) {
+        for (const pl of PLACES) {
+          const x = xOf(pl.lon), y = yOf(pl.lat);
+          const active = state.selected === pl.id || state.hover === pl.id;
+          ctx.beginPath(); ctx.arc(x, y, active ? 6.5 : 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = markerColor(pl); ctx.fill();
+          ctx.lineWidth = active ? 2.5 : 1.5; ctx.strokeStyle = active ? "#f2c14e" : "#1a1c22"; ctx.stroke();
+          if (active || W > 700) {
+            ctx.font = "11px " + font; ctx.textAlign = "left"; ctx.lineWidth = 3;
+            ctx.strokeStyle = "rgba(12, 14, 18, 0.75)"; ctx.strokeText(pl.name, x + 8, y + 4);
+            ctx.fillStyle = "#f7f4ec"; ctx.fillText(pl.name, x + 8, y + 4); ctx.textAlign = "center";
+          }
+        }
+      }
+      ctx.textAlign = "left"; ctx.font = "11px " + font; ctx.fillStyle = "rgba(240, 240, 236, 0.8)";
+      ctx.fillText("Draft cartography", 8, H - 8);
+    } else {
+      ctx.fillStyle = "#07090f"; ctx.fillRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2, r = Math.min(W, H) * 0.42;
+      const img = ctx.createImageData(Math.max(1, Math.round(W * dpr)), Math.max(1, Math.round(H * dpr)));
+      const pw = img.width, ph = img.height;
+      const pitchRad = state.pitch * DEG, cp = Math.cos(pitchRad), sp = Math.sin(pitchRad);
+      for (let py = 0; py < ph; py++) {
+        const sy = ((py + 0.5) / dpr - cy) / r;
+        for (let px = 0; px < pw; px++) {
+          const sx = ((px + 0.5) / dpr - cx) / r;
+          const rr = sx * sx + sy * sy;
+          const o = (py * pw + px) * 4;
+          if (rr > 1) { img.data[o + 3] = 0; continue; }
+          const sz = Math.sqrt(Math.max(0, 1 - rr));
+          const y1 = -sy;
+          const y = y1 * cp + sz * sp;
+          const z = -y1 * sp + sz * cp;
+          const lat = Math.asin(Math.max(-1, Math.min(1, y))) / DEG;
+          const lon = Math.atan2(sx, z) / DEG + state.yaw;
+          const c = sampleBuffer(buf, lon, lat);
+          let shade = 1;
+          if (state.terminator) {
+            const nd = sx * -0.45 + -sy * 0.25 + sz * 0.86;
+            shade = 0.22 + 0.78 * clamp01((nd + 0.08) / 0.7);
+          }
+          const limb = Math.pow(1 - sz, 2.2);
+          img.data[o] = c[0] * shade * (1 - limb * 0.25) + 168 * limb * 0.35;
+          img.data[o + 1] = c[1] * shade * (1 - limb * 0.18) + 186 * limb * 0.28;
+          img.data[o + 2] = c[2] * shade * (1 - limb * 0.05) + 230 * limb * 0.42;
+          img.data[o + 3] = 255;
+        }
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.putImageData(img, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const glow = ctx.createRadialGradient(cx, cy, r * 0.98, cx, cy, r * 1.12);
+      glow.addColorStop(0, "rgba(176, 196, 255, 0)");
+      glow.addColorStop(0.45, "rgba(186, 168, 232, 0.38)");
+      glow.addColorStop(0.75, "rgba(150, 214, 226, 0.22)");
+      glow.addColorStop(1, "rgba(150, 214, 226, 0)");
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, r * 1.12, 0, Math.PI * 2); ctx.fill();
+
+      const strokeParallel = (lat, color, width, dash) => {
+        ctx.beginPath(); let started = false;
+        for (let lon = -180; lon <= 180; lon += 3) {
+          const p = projectGlobe(lon, lat, state.yaw, state.pitch, cx, cy, r);
+          if (p.z <= 0.02) { started = false; continue; }
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
+        }
+        ctx.strokeStyle = color; ctx.lineWidth = width;
+        if (dash) ctx.setLineDash([6, 4]);
+        ctx.stroke(); ctx.setLineDash([]);
+      };
+      if (state.grid) {
+        for (let lon = -180; lon < 180; lon += 30) {
+          ctx.beginPath(); let started = false;
+          for (let lat = -90; lat <= 90; lat += 3) {
+            const p = projectGlobe(lon, lat, state.yaw, state.pitch, cx, cy, r);
+            if (p.z <= 0.02) { started = false; continue; }
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = "rgba(236, 240, 244, 0.28)"; ctx.lineWidth = 1; ctx.stroke();
+        }
+        for (const lat of [-60, 60]) strokeParallel(lat, "rgba(236, 240, 244, 0.28)", 1, false);
+        strokeParallel(0, "rgba(255, 236, 196, 0.75)", 1.2, false);
+        strokeParallel(30, "rgba(186, 226, 255, 0.95)", 1.6, true);
+        strokeParallel(-30, "rgba(186, 226, 255, 0.95)", 1.6, true);
+      }
+      ctx.textAlign = "center";
+      for (const lb of labels) {
+        const p = projectGlobe(lb.lon, lb.lat, state.yaw, state.pitch, cx, cy, r);
+        if (p.z < 0.12) continue;
+        ctx.font = (lb.strong ? "600 " : "500 ") + lb.size + "px " + font;
+        ctx.lineWidth = 3; ctx.strokeStyle = "rgba(8, 10, 14, 0.75)"; ctx.strokeText(lb.text, p.x, p.y);
+        ctx.fillStyle = "rgba(248, 246, 240, 0.96)"; ctx.fillText(lb.text, p.x, p.y);
+      }
+      if (state.places) {
+        for (const pl of PLACES) {
+          const p = projectGlobe(pl.lon, pl.lat, state.yaw, state.pitch, cx, cy, r);
+          if (p.z < 0.05) continue;
+          const active = state.selected === pl.id || state.hover === pl.id;
+          ctx.beginPath(); ctx.arc(p.x, p.y, active ? 6.5 : 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = markerColor(pl); ctx.fill();
+          ctx.lineWidth = active ? 2.5 : 1.5; ctx.strokeStyle = active ? "#f2c14e" : "#1a1c22"; ctx.stroke();
+          if (active) {
+            ctx.font = "11px " + font; ctx.textAlign = "left"; ctx.lineWidth = 3;
+            ctx.strokeStyle = "rgba(8, 10, 14, 0.75)"; ctx.strokeText(pl.name, p.x + 8, p.y + 4);
+            ctx.fillStyle = "#f7f4ec"; ctx.fillText(pl.name, p.x + 8, p.y + 4); ctx.textAlign = "center";
+          }
+        }
+      }
+      ctx.textAlign = "left"; ctx.font = "11px " + font; ctx.fillStyle = "rgba(210, 214, 226, 0.75)";
+      ctx.fillText("Draft cartography", 10, H - 10);
+    }
+    canvas.style.cursor = state.hover ? "pointer" : "grab";
+    canvas.style.background = state.proj === "globe" ? "#07090f" : "#14161c";
+  }
+
+  function locate(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left, y = clientY - rect.top, W = rect.width, H = rect.height;
+    if (state.proj === "equirect") return { lon: wrapLon(state.centerLon + (x / W) * 360 - 180), lat: 90 - (y / H) * 180 };
+    const cx = W / 2, cy = H / 2, r = Math.min(W, H) * 0.42;
+    const sx = (x - cx) / r, sy = (y - cy) / r, rr = sx * sx + sy * sy;
+    if (rr > 1) return null;
+    const sz = Math.sqrt(Math.max(0, 1 - rr));
+    const pr = state.pitch * DEG, cp = Math.cos(pr), sp = Math.sin(pr);
+    const y1 = -sy;
+    const yy = y1 * cp + sz * sp, zz = -y1 * sp + sz * cp;
+    return { lon: wrapLon(Math.atan2(sx, zz) / DEG + state.yaw), lat: Math.asin(Math.max(-1, Math.min(1, yy))) / DEG };
+  }
+
+  function screenOf(lon, lat) {
+    const rect = canvas.getBoundingClientRect();
+    const W = rect.width, H = rect.height;
+    if (state.proj === "equirect") return { x: ((wrapLon(lon - state.centerLon) + 180) / 360) * W, y: ((90 - lat) / 180) * H, visible: true };
+    const p = projectGlobe(lon, lat, state.yaw, state.pitch, W / 2, H / 2, Math.min(W, H) * 0.42);
+    return { x: p.x, y: p.y, visible: p.z > 0.05 };
+  }
+
+  function hitPlace(clientX, clientY) {
+    if (!state.places) return null;
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left, y = clientY - rect.top;
+    let best = null, bestD = 14;
+    for (const pl of PLACES) {
+      const s = screenOf(pl.lon, pl.lat);
+      if (!s || !s.visible) continue;
+      const d = Math.hypot(s.x - x, s.y - y);
+      if (d < bestD) { bestD = d; best = pl; }
+    }
+    return best;
+  }
+
+  function infoFromPoint(lon, lat) {
+    const i = indexAt(lon, lat);
+    const reg = world.region[i], c = world.claim[i];
+    const at = " Clicked at " + formatCoord(lon, lat) + ".";
+    if ((reg === 10 || reg === 9) && REGION_INFO[reg]) return Object.assign({}, REGION_INFO[reg], { notes: REGION_INFO[reg].notes + at });
+    if (state.layer === "political" && c !== 0 && CLAIM_INFO[c]) return Object.assign({}, CLAIM_INFO[c], { notes: CLAIM_INFO[c].notes + at });
+    if (reg !== 0 && REGION_INFO[reg]) return Object.assign({}, REGION_INFO[reg], { notes: REGION_INFO[reg].notes + at });
+    if (Math.abs(lat) >= ICE_LAT - 1 && REGION_INFO[7]) return Object.assign({}, REGION_INFO[7], { notes: REGION_INFO[7].notes + at });
+    return Object.assign({}, REGION_INFO[6], { notes: REGION_INFO[6].notes + at });
+  }
+
+  function renderInspector() {
+    const pl = PLACES.find((p) => p.id === state.selected) || null;
+    const info = pl ? {
+      title: pl.name,
+      kind: pl.kind === "city" ? "Interlocking city hub (draft marker)" : pl.kind === "shelf" ? "Glacial shelf site (draft marker)" : pl.kind === "volcano" ? "Polar volcanic island (draft marker)" : "Landmark (draft marker)",
+      band: pl.band, climate: pl.climate, claimants: pl.claimants, notes: pl.notes,
+    } : (state.picked || overview);
+    inspector.innerHTML = "";
+    const add = (cls, text) => { const d = document.createElement("div"); d.className = cls; d.textContent = text; inspector.appendChild(d); };
+    add("title", info.title);
+    add("kind", info.kind);
+    add("line", "Latitude: " + info.band);
+    add("line", "Climate: " + info.climate);
+    add("line", "Claimants: " + info.claimants);
+    add("notes", info.notes);
+  }
+
+  const legends = {
+    political: [["#7a62c4", "Euro-Med treaty bloc"], ["#b03a3e", "North China"], ["#3470a8", "America"], ["#ce842a", "South China"], ["#96706e", "Contested overlap (hatched)"], ["#787c76", "Unassigned draft land"], ["#e8e2d2", "Unclaimed scattered islands (outlined)"]],
+    topo: [["#0e2a42", "Deep ocean"], ["#2e6e80", "Shallow shelf"], ["#8a9a4a", "Low land"], ["#84563a", "High land"], ["#e4e0d8", "Ridges and ice"]],
+    biome: [["#1c4a52", "Stained not-quite-algae ocean"], ["#3a1430", "Dark burgundy lowland and basin mushroom-tree forest"], ["#d69a28", "Yellow, orange, and ochre sunlit upland canopy"], ["#b88a28", "Cold ochre taiga (about 21° to 25°)"], ["#5c7640", "Wet mossy tundra (about 25° to the ice line)"], ["#7a5648", "Rust and grey alpine rock on collision and coastal ridges"], ["#e8eef2", "Polar ice sheets, glacial shelves, and snow peaks"], ["#2e2a2a", "Polar volcanic islands with open-water halos"]],
+  };
+  function renderLegend() {
+    legendEl.innerHTML = "";
+    for (const [color, label] of legends[state.layer]) {
+      const s = document.createElement("span"); s.className = "legend-item";
+      const sw = document.createElement("span"); sw.className = "swatch"; sw.style.background = color;
+      s.appendChild(sw); s.appendChild(document.createTextNode(label));
+      legendEl.appendChild(s);
+    }
+  }
+  function syncControls() {
+    document.querySelectorAll("[data-proj]").forEach((b) => b.classList.toggle("on", b.dataset.proj === state.proj));
+    document.querySelectorAll("[data-layer]").forEach((b) => b.classList.toggle("on", b.dataset.layer === state.layer));
+    document.getElementById("grid").checked = state.grid;
+    document.getElementById("places").checked = state.places;
+    document.getElementById("terminator").checked = state.terminator;
+    termWrap.style.display = state.proj === "globe" ? "" : "none";
+    hint.textContent = "Drag to " + (state.proj === "globe" ? "rotate the globe" : "shift the central meridian") + ". Click a marker, continent, or claim to inspect it.";
+    renderLegend();
+    renderInspector();
+  }
+
+  document.querySelectorAll("[data-proj]").forEach((b) => b.addEventListener("click", () => { state.proj = b.dataset.proj; syncControls(); resize(); }));
+  document.querySelectorAll("[data-layer]").forEach((b) => b.addEventListener("click", () => { state.layer = b.dataset.layer; syncControls(); draw(); }));
+  document.getElementById("grid").addEventListener("change", (e) => { state.grid = e.target.checked; draw(); });
+  document.getElementById("places").addEventListener("change", (e) => { state.places = e.target.checked; draw(); });
+  document.getElementById("terminator").addEventListener("change", (e) => { state.terminator = e.target.checked; draw(); });
+  document.getElementById("reset").addEventListener("click", () => { state.centerLon = 0; state.yaw = 10; state.pitch = 8; state.selected = null; state.picked = null; syncControls(); draw(); });
+
+  canvas.addEventListener("pointerdown", (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    Object.assign(drag, { active: true, moved: false, x: e.clientX, y: e.clientY, lon: state.centerLon, yaw: state.yaw, pitch: state.pitch });
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (drag.active) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.hypot(dx, dy) > 4) drag.moved = true;
+      const w = canvas.getBoundingClientRect().width;
+      if (state.proj === "equirect") state.centerLon = wrapLon(drag.lon - (dx / w) * 360);
+      else { state.yaw = drag.yaw - dx * 0.35; state.pitch = Math.max(-75, Math.min(75, drag.pitch + dy * 0.35)); }
+      draw();
+      return;
+    }
+    const pl = hitPlace(e.clientX, e.clientY);
+    const id = pl ? pl.id : null;
+    if (id !== state.hover) { state.hover = id; draw(); }
+  });
+  canvas.addEventListener("pointerup", (e) => {
+    drag.active = false;
+    if (drag.moved) return;
+    const pl = hitPlace(e.clientX, e.clientY);
+    if (pl) { state.selected = pl.id; state.picked = null; renderInspector(); draw(); return; }
+    const loc = locate(e.clientX, e.clientY);
+    if (!loc) return;
+    state.selected = null; state.picked = infoFromPoint(loc.lon, loc.lat);
+    renderInspector(); draw();
+  });
+  canvas.addEventListener("pointerleave", () => { if (state.hover) { state.hover = null; draw(); } });
+  window.addEventListener("resize", resize);
+  syncControls();
+  resize();
+})();
+
+</script>
+</body>
+</html>
