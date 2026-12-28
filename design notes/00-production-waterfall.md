@@ -2,103 +2,175 @@
 
 How this repo is allowed to move. Status lives on [docs/PROJECT_BOARD.md](../../docs/PROJECT_BOARD.md). This file is the order of work, not a second bible.
 
-Industry shape for a one-person project with AI help: **waterfall per milestone, design freeze inside each system, one legal task.** Not "design the whole game, then code the whole game." Not a backlog AI can pick from.
+One session, one subsystem. Design that subsystem, freeze it, then execute it. Do not design audio while modeling guns. Do not design the HUD while writing AI.
 
 ## Rules
 
-1. A system is two rows: **Design** then **Execute**. Execute is illegal until that system's design packet has an exit test.
-2. A later milestone is illegal until the current milestone's exit test is true in a running scene.
-3. One session, one system. The prompt cites the design note path and the exit test. If the note does not answer the question, stop and write the answer into the note. Do not invent it in code.
-4. Do not grow `PlayerMovement.cs`. Partials only.
-5. After a merge, change the status line on `docs/PROJECT_BOARD.md` only. Do not paste design into the board.
-6. Parking-lot notes (canon difficulty, space drives, secrets, mechs, MP) may be read. They may not be extended or coded while a milestone gate is open.
+1. Every subsystem is two rows: **Design** then **Execute**. Execute is illegal until that subsystem's design packet has an exit test.
+2. Gameplay subsystems have hard prerequisites. You do not code the next one until the current one's exit test is true in a running scene.
+3. Art and UI are separate tracks. They do not block each other. They do not block greybox gameplay. They may not invent gameplay.
+4. Single player, arcade, and PMC share the gameplay pawn. A mode packet may add rules. It may not fork damage, guns, movement, items, or AI.
+5. The prompt cites one design note and one exit test. If the note does not answer the question, stop and write the answer into the note.
+6. Do not grow `PlayerMovement.cs`. Partials only.
+7. After a merge, change the status line on `docs/PROJECT_BOARD.md` only.
 
-## Design packet (required before any new system is coded)
+## Design packet
 
-One page, already-style notes are fine if they already contain these:
+One subsystem, one page:
 
 - What it is. What it is not.
-- Inputs, outputs, data (resources / sheets).
-- Hard prereqs (which exit tests must already be true).
+- Which other subsystem it reads. It does not own that data.
+- Inputs, outputs, data.
 - Failure cases.
-- Exit test: one sentence a person can verify in the editor.
+- Exit test: one sentence a person can verify.
 
-## M0 — Combat loop in one scene (OPEN. Only legal work.)
+## Tracks
 
-Prereq: none. This is the gate.
+| Track | Subsystems | Session rule |
+|---|---|---|
+| Gameplay | damage, movement, weapons, interaction, throw, items, AI | Waterfall. One at a time. Order below. |
+| UI | HUD, world, in-game menus, front end, mode screens | One surface at a time. Reads gameplay. Does not define it. |
+| Modeling | guns, entities, buildings, world, misc | One subject at a time. Blockout is legal before any of these. |
+| Textures | same five subjects | After that subject's model exists, or on a named proxy. Texel ladder stays. |
+| Audio | guns, foley, impacts, ambience, UI | One bank at a time. Needs the gameplay event, not the final art. |
+| Modes | single player, arcade, PMC | Rules only, on the shared pawn. |
 
-Design: already written. Damage packet, plate soak, guns, hands, controls. Do not redesign them.
+## Gameplay (the waterfall)
 
-Execute, in this order:
+Shared by single player and both multiplayer modes. Code order is fixed.
 
-1. HurtBox collider on `ArmorPiece` in a test scene. Plate soak is almost; scenes are still tbd.
-2. A scene whose root is `ActorEntity` (player is still a `PlayerMovement` root). Mount existing movement. Do not add members to `PlayerMovement.cs`.
-3. Drop `OperatorInput` + `PawnActions` + the existing gun on that scene. Input map for the 24 actions if the scene cannot fire without it.
-4. `StatusComponent` consumes `ApplyStatus` on the packet. Tags exist; the packet crumb is not eaten yet.
-5. Dummy already takes damage through armor. Confirm the new scene can shoot it and be shot, or stand in a hazard that uses the same packet.
+### G0 — Damage, and the scene that can take it (OPEN)
 
-Exit: in one scene, move, fire, hit a plate, apply a status, die or down the dummy. Debug labels are enough. No HUD, no named roster gun, no second enemy role.
+Design: already written. Do not redesign the packet, plates, or hands.
 
-Blocked until this exits: named guns, recoil-as-a-project, AI combat beyond the dummy, melee, mechs, weather art, real UI, audio pass, MP, canon difficulty, space.
+Execute:
 
-## M1 — Feel lock
+1. HurtBox on `ArmorPiece` in a test scene.
+2. Scene root is `ActorEntity`. Mount existing movement. No new members on `PlayerMovement.cs`.
+3. `OperatorInput` + `PawnActions` + the existing gun on that scene.
+4. `StatusComponent` consumes `ApplyStatus`.
+5. Shoot the dummy. Get shot, or stand in a hazard that uses the same packet.
 
-Prereq: M0 exit.
+Exit: move, fire, hit a plate, apply a status, down the dummy. Debug labels only.
 
-Design (short, then freeze): dash vs `GravityScale`, flinch read, one named gun as data on the existing `GunKit` (not a new gun class).
+### G1 — Movement feel
 
-Execute: in-game sauce tune, recoil into `SourceMove` only if M0 fire feels wrong without it, one roster gun actor, `project.godot` action map finished.
+Prereq: G0.
 
-Exit: the slice gun and the slice move are the ones you would ship a greybox on. Stop tuning when a second encounter would reuse them unchanged.
+Design: dash vs `GravityScale`, what "tuned" means, then freeze.
 
-## M2 — One enemy that fights
+Execute: sauce pass on the G0 scene. Stop when a second room would reuse it unchanged.
 
-Prereq: M0 damage both ways. M1 preferred, not required if the slice gun is tolerable.
+### G2 — Weapons: reload, pickup, one real gun
 
-Design: soldier only. Freeze `16-ai-behavior.md` + roster law. Bounce-guess stays a stub unless the exit test cannot pass without it. No Valkarie. No morale table.
+Prereq: G0 fire works. G1 preferred.
 
-Execute: soldier already has brain, sense, cover, reflex, fire through `PawnActions`. Wire status consumption from M0. Squad of those soldiers in the slice room.
+Design: reload, mag, world pickup. One named gun as data on `GunKit`, not a new class. `13-guns.md`.
 
-Exit: three soldiers shoot, take cover, flinch, and die. They use the same kits as the player.
+Execute: those verbs on the G0 pawn. Recoil into `SourceMove` only if fire feels wrong without it.
 
-## M3 — One chapter greybox
+Exit: pick up the gun, reload, fire, drop or swap. Same pawn the dummy uses.
 
-Prereq: M2 exit.
+### G3 — Interaction
 
-Design: one chapter from `plot/01-campaign-spine.md` (Ch0 Japan or Ch1 McMurdo). Encounter list only. Which kits, which rooms. No new verbs.
+Prereq: G2, because E is already the interact button and must not mean two things.
 
-Execute: greybox geometry, existing soldier, existing move, existing gun. Weather volumes only if the chapter needs rain as a mechanic; otherwise skip.
+Design: what E can hit (door, button, downed body, terminal). What it cannot (throw, melee).
 
-Exit: you can play the chapter from drop to objective with death and retry. Art is blockout.
+Exit: one of each legal target works. Illegal targets do nothing.
 
-## M4 — Slice presentation
+### G4 — Throw
 
-Prereq: M3 is fun enough to keep. If it is not, return to M1, do not polish.
+Prereq: G0 pawn exists. Mass and lift already on `EntityStats`.
 
-Design: HUD list (health, ammo, stance). What stays debug.
+Design: `12` throw law only. Object mass ≤ half the lift left after the hold. Covers physics props and entities light enough to hold. Not melee.
 
-Execute: real single-player HUD, damage numbers / limb readout, impact audio, impact VFX. Menus only as start / die / retry.
+Exit: pick up a prop, throw it, it hits and deals a packet. One body at the lift cap cannot be thrown.
 
-Exit: a stranger can launch the greybox chapter and understand they got shot.
+### G5 — Items
 
-## Parked (design may already exist; execute is illegal)
+Prereq: G2 ammo exists, G3 if items are world pickups.
 
-Do not add pages to these until M3 exits, except to fix a contradiction that would poison M0–M3.
+Design: belt, bag, ammo, one healing item. `28-combat-belt`, `11-loadout-cards`. No shop.
 
-| System | Design | Code | Unblocks after |
-|---|---|---|---|
-| Melee, throw, belt | `12`, `28-combat-belt` | not in the slice | M2, and only if the chapter needs a melee beat |
-| Perks | `09` | hooks exist as law | M2 |
-| Named gun roster | `13` | one gun in M1; the rest later | M1 |
-| Weather art | `18`, code almost | particles / volumes | M3 if a chapter asks |
-| Vision profiles | `25` | drop-in exists | M2 |
-| Mechs / walkers | `07` | no pawn | its own milestone after M4 |
-| Canon / ultra difficulty | `29` | none | M2 soldier is boringly reliable |
-| Multiplayer | `30`, mp/ | not started | M4. Same pawn, then net. No new combat rules. |
-| Space fighters, drives, 4D | `plot/w-axis-and-fractal-drive.md` | none | its own mode after MP pawn exists |
-| Secrets, Dev, hive ending | `27`, memory | none | after a campaign chapter exists |
-| AI mesh blockout | none | none | allowed as offline art anytime; does not unblock code |
+Exit: carry, use, and drop that item. It does not create a parallel inventory.
 
-## What "done" means for AI sessions
+### G6 — AI, soldier only
 
-The session ends when the exit sentence is true, or when a design question blocked it and the note was updated. It does not end by opening the next system "while we're here."
+Prereq: G0 damage both ways. G2 if they reload.
+
+Design: freeze `16-ai-behavior.md` and the roster law. Bounce-guess stays a stub unless the exit test cannot pass without it. No Valkarie. No morale table.
+
+Exit: three soldiers shoot, take cover, flinch, and die, on the same kits as the player.
+
+### G7 — One single-player chapter
+
+Prereq: G6.
+
+Design: one chapter from `plot/01-campaign-spine.md`. Encounter list. Which subsystems it uses. No new verbs.
+
+Exit: drop to objective, with death and retry. Art is blockout.
+
+Anything not in G0–G7 (melee as a combo system, mechs, canon difficulty, vision-as-a-feature, secrets, space) is a later gameplay subsystem. It gets its own design packet when the prereq above it has exited. It is not designed "while we're here."
+
+## UI
+
+Each surface is its own design packet. Execute only after the gameplay data it reads exists.
+
+| Surface | Reads | Does not include |
+|---|---|---|
+| HUD | health, ammo, stance, heat | menus, world markers |
+| World | interact prompt, objective, damage numbers in the world | the HUD plate |
+| In-game menus | pause, inventory, loadout | main menu, server browser |
+| Front end | title, start, settings | gameplay |
+| Mode screens | arcade score / round; PMC stash / economy | each other |
+
+HUD execute waits on G0. Inventory execute waits on G5. Server browser is front end plus net, not a HUD task.
+
+## Modeling
+
+One subject per session. Greybox stays until that subject's packet exits. Subjects do not share a file just to "get ahead."
+
+| Subject | Holds | Waits on |
+|---|---|---|
+| Guns | the gun that G2 shipped, then the rest of the roster | G2 sheet for the first gun |
+| Entities | player, soldier, then bosses and creatures | the pawn those bodies attach to |
+| Buildings | interiors and shells for the G7 chapter, then more | the chapter encounter list |
+| World | terrain, megastructure, sky for that chapter | the same list |
+| Misc | props, debris, pickups | G4 / G5 if they are held or used |
+
+## Textures
+
+Same five subjects. Not part of the modeling session. Paint.NET (or equivalent) unwrap-slap. Texel ladder stays: ~1024 px/m guns and faces, 512 world hero, 256/128 distant mega.
+
+A texture packet names the model it wraps. It does not change silhouette, function, or texel class.
+
+## Audio
+
+Not part of textures or modeling. One bank per session. The event has to exist in gameplay. The final mesh does not.
+
+| Bank | Fires on |
+|---|---|
+| Guns | fire, reload, dry, pickup from G2 |
+| Foley | step, slide, land, vault from movement |
+| Impacts | packet hit, plate, flesh, AP null from G0 |
+| Ambience | chapter / weather bed. Not a gun sound. |
+| UI | focus, confirm, deny. Not gameplay foley. |
+
+## Modes
+
+Three consumers. One pawn.
+
+| Mode | Adds | Must not add |
+|---|---|---|
+| Single player | chapter spine, G7 | a second damage or gun system |
+| Arcade | `mp/docs_arcade/` round rules | new combat verbs |
+| PMC | `mp/docs_pmc/` economy, persistence, shells | a different gun or health model |
+
+Shared under both MP modes, designed once: the G0–G6 pawn, cosmetics (`10`), and net (`30` — listen server, browser, GameMode resource). Net is its own gameplay subsystem. It starts after G6, because there is nothing to replicate before a soldier and a gun exist. Arcade and PMC rule packets may be designed earlier. They may not be coded earlier.
+
+Space fighters are not a third MP mode. They are a later mode with their own pawn. `plot/w-axis-and-fractal-drive.md` stays a parking note until that packet is opened on purpose.
+
+## What "done" means
+
+The session ends when that subsystem's exit sentence is true, or when a missing design answer was written into its note. It does not end by opening the next subsystem.
