@@ -7,7 +7,7 @@ Finalized faction flags (vector SVG + 2× PNG exports) and parked concepts for *
 | Faction | Files | Notes |
 | --- | --- | --- |
 | Japan — Three Suns | `three-suns-flag-final.{svg,png}` | 16 tapered crimson rays, unbroken outer ring, 3 equal crimson discs in an upward triad (`#BC002D`, `#F2F1EC`). |
-| Cascadia | `cascadia-flag-final.{svg,png}` | Original Oregon-inspired 5:3 diagonal navy/white/green split with gold borders and mitered blue conifer (`#002855`, `#0B6E3D`, `#F2B705`, `#F2F1EC`). Note: a higher-saturation mech-livery alt is planned for later. |
+| Cascadia | `cascadia-flag-final.{svg,png}` | Original Oregon-inspired 5:3 diagonal navy/white/green split with gold borders and mitered blue conifer (`#002855`, `#0B6E3D`, `#F2B705`, `#F2F1EC`). |
 | Self-insert character (Default, 4-side) | `self-insert-default-4side.{svg,png}` | Black ground, 4 kinked corner legs, purple winged eye, 4 staggered red side stripes per side (`#0A0A12`, `#E01B24`, `#9B3DFF`, `#EEF4FF`). |
 | Self-insert character (Default, 2-side) | `self-insert-default-2side.{svg,png}` | Same default crest with 2 staggered red side stripes per side. |
 | Self-insert character (Awakened, 4-side) | `self-insert-awakened-4side.png` | PNG-only to preserve crisp 4×4 Bayer ordered dithering; 4 staggered red stripes per side. |
@@ -18,6 +18,13 @@ Finalized faction flags (vector SVG + 2× PNG exports) and parked concepts for *
 | Prussia (pre-/wartime) | `prussia-flag-final.{svg,png}` | 5:3, 1:4:1 black/off-white/black horizontal bars, hoist-offset eagle (no tongue) with scepter/orb/crown, and 8-pointed order star on the fly (`#111216`, `#EFECE3`, `#0B2F52`, `#1D4A9A`, `#D4A62A`, `#A81C24`). |
 | Germany (post-GW2) | `germany-postgw2-flag-final.{svg,png}` | Black field, crimson/gold belt, flush 8-pointed sunburst behind a gold-rimmed black circle, uncrowned crimson eagle without tongue (`#101114`, `#C82028`, `#F0BC1E`). |
 | Victoria (Queen Victoria's Britain) — "Arsenic Widow" (G2-B) | `victoria-flag-final.{svg,png}` | High-Victorian mourning silk: jet-black widow field, slender gilt-brass filigree saltire (St. Patrick's red saltire omitted) with an arsenic-green core, double-bordered crimson St. George cross, gilt flame-and-spike sunburst, Gothic vault corners, deep Scheele's-green Gothic vesica stained glass, and a bone-ivory veiled queen silhouette pierced by a gold-and-ivory sword-cross with arsenic-green gems (`#0D0B10`, `#6B0917`, `#D8AC32`, `#F2EDE0`, `#0E4C2C`, `#35B36A`). |
+| Cascadia — mech-livery alt | `cascadia-flag-mech-livery-alt.{svg,png}` | Higher-saturation mech-livery variant of the Cascadia flag with punchier blue and green and high-contrast livery stripes. |
+| Europa | `europa-flag-final.{svg,png}` | Deep UN/European blue field, seven interlocking circles with a star cluster in the centre. |
+| South China | `south-china-flag-final.{svg,png}` | Indigo field, jade-and-gold hoist stripe, icy-white plum blossom with vermilion and gold centre, gold fret corners. |
+| North China | `north-china-flag-final.{svg,png}` | Red field, charcoal hoist bar, gold cog ring with an icy blade rising through its hub and a small gold star above. |
+| Ottomans | `ottomans-flag-final.{svg,png}` | Burgundy field, teal hoist band with a gold Seljuk star-and-diamond lattice, ivory crescent and ringed gold eight-pointed star. |
+| USSA (post-ACW2) | `ussa-flag-final.{svg,png}` | 13 alternating blue/red stripes (original colonies), gold-trimmed red-white-red roundel, ring of 16 white stars (the 16 states that won ACW2) around a small compass star. |
+| Neo-Dixie | `neodixie-flag-final.{svg,png}` | 2:1 pointed-fly guidon, transparent outside the silhouette: blue field, gold Latin cross in a white medallion with an open gold rim flowing into a gold-edged white centre stripe with 9 red stars, 3 bold red forward chevrons. |
 
 ## Concepts (`concepts/`)
 
@@ -28,4 +35,3 @@ Finalized faction flags (vector SVG + 2× PNG exports) and parked concepts for *
 | Shattered sun (recycle) | `concepts/saved-shattered-sun-recycle.png` | Unused fractured-sun motif parked for a future faction. |
 | Black monolith (recycle) | `concepts/saved-black-monolith-recycle.png` | Unused black/yellow chevron-and-crown motif parked for reuse. |
 
-Planned motif seeds (no file yet): Communist China gear-and-sword concept.

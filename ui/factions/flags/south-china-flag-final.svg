@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 576" width="960" height="576">
+  <title>South China SC-A — Plum Blossom &amp; Jade Lattice</title>
+  <defs><clipPath id="flag-bounds"><rect width="960" height="576"/></clipPath></defs>
+  <g clip-path="url(#flag-bounds)">
+    <rect x="0" y="0" width="960" height="576" fill="#14264A"/>
+    <rect x="0" y="0" width="70" height="576" fill="#0F6E62"/>
+    <rect x="70" y="0" width="8" height="576" fill="#E3B23C"/>
+    <polyline points="118,150 118,40 228,40 228,106 162,106 162,75.2 197.2,75.2" fill="none" stroke="#E3B23C" stroke-width="7" stroke-linejoin="miter"/>
+    <polyline points="920,150 920,40 810,40 810,106 876,106 876,75.2 840.8,75.2" fill="none" stroke="#E3B23C" stroke-width="7" stroke-linejoin="miter"/>
+    <polyline points="118,426 118,536 228,536 228,470 162,470 162,500.8 197.2,500.8" fill="none" stroke="#E3B23C" stroke-width="7" stroke-linejoin="miter"/>
+    <polyline points="920,426 920,536 810,536 810,470 876,470 876,500.8 840.8,500.8" fill="none" stroke="#E3B23C" stroke-width="7" stroke-linejoin="miter"/>
+    <path d="M 519,262 C 581,236.5 584.1,129.4 540.7,95.4 Q 519,92 497.3,95.4 C 453.9,129.4 457,236.5 519,262 Z" fill="#EEF4FF"/>
+    <path d="M 543.73,279.97 C 587.14,331.05 689.95,300.9 708.88,249.12 Q 705.41,227.43 695.47,207.85 C 649.72,177.08 548.82,213.12 543.73,279.97 Z" fill="#EEF4FF"/>
+    <path d="M 534.28,309.03 C 499.11,366.11 559.56,454.57 614.65,456.57 Q 634.21,446.57 649.76,431.06 C 664.89,378.05 599.43,293.22 534.28,309.03 Z" fill="#EEF4FF"/>
+    <path d="M 503.72,309.03 C 438.57,293.22 373.11,378.05 388.24,431.06 Q 403.79,446.57 423.35,456.57 C 478.44,454.57 538.89,366.11 503.72,309.03 Z" fill="#EEF4FF"/>
+    <path d="M 494.27,279.97 C 489.18,213.12 388.28,177.08 342.53,207.85 Q 332.59,227.43 329.12,249.12 C 348.05,300.9 450.86,331.05 494.27,279.97 Z" fill="#EEF4FF"/>
+    <circle cx="519" cy="288.0" r="40" fill="#D8402C"/>
+    <circle cx="555.44" cy="237.84" r="9" fill="#E3B23C"/>
+    <circle cx="577.97" cy="307.16" r="9" fill="#E3B23C"/>
+    <circle cx="519" cy="350" r="9" fill="#E3B23C"/>
+    <circle cx="460.03" cy="307.16" r="9" fill="#E3B23C"/>
+    <circle cx="482.56" cy="237.84" r="9" fill="#E3B23C"/>
+    <circle cx="519" cy="288.0" r="15" fill="#E3B23C"/>
+  </g>
+</svg>
