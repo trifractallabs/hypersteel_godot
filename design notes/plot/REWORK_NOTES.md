@@ -271,7 +271,7 @@ All three are proposals. Each keeps the civilians who never left and the "lived 
 
 Seven finalized flag assets added under `ui/factions/flags/` (vector SVG + 2× PNG):
 
-- **Europa.** `europa-flag-final.{svg,png}`: deep UN/European blue field with seven interlocking circles, 12 white radial slice lines running inward from the 12 points where the outer circles meet the innermost ring, with one gold star inset in each of the 12 slices around a gold centre star, a mix of the UN flag and a one-world flag.
+- **Europa.** `europa-flag-final.{svg,png}`: deep UN/European blue field with seven interlocking circles, 12 white radial slice lines running inward from the 12 points where the outer circles meet the innermost ring, with one gold star inset in each of the 12 slices around a gold centre star enclosed by a small white inner hub ring that the slice lines meet, a mix of the UN flag and a one-world flag.
 - **South China.** `south-china-flag-final.{svg,png}` (SC-A, locked): deep indigo field with a jade-and-gold hoist stripe, a five-petal icy-white plum blossom (*meihua*) with a vermilion and gold centre, and gold fret corners.
 - **North China.** `north-china-flag-final.{svg,png}` (NC-B, locked): red field with a charcoal hoist bar, a gold cog ring, an icy blade rising through its hub with a gold hilt, and a small gold star above.
 - **Ottomans.** `ottomans-flag-final.{svg,png}` (OT-A1, locked): burgundy field with a teal hoist band filled with a gold Seljuk star-and-diamond lattice, an ivory crescent, and a gold eight-pointed star inside a thin gold ring.
