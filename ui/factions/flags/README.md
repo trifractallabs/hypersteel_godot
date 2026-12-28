@@ -23,7 +23,7 @@ Finalized faction flags (vector SVG + 2× PNG exports) and parked concepts for *
 | South China | `south-china-flag-final.{svg,png}` | Indigo field, jade-and-gold hoist stripe, icy-white plum blossom with vermilion and gold centre, gold fret corners. |
 | North China | `north-china-flag-final.{svg,png}` | Red field, charcoal hoist bar, gold cog ring with an icy blade rising through its hub and a small gold star above. |
 | Ottomans | `ottomans-flag-final.{svg,png}` | Burgundy field, teal hoist band with a gold Seljuk star-and-diamond lattice, ivory crescent and ringed gold eight-pointed star. |
-| USSA (post-ACW2) | `ussa-flag-final.{svg,png}` | 13 alternating blue/red stripes (original colonies), gold-trimmed crimson roundel around a larger blue centre disk, ring of 16 larger white stars (the 16 states that won ACW2) around a small compass star. |
+| USSA (post-ACW2) | `ussa-flag-final.{svg,png}` | 13 alternating blue/red stripes (original colonies), white-trimmed crimson roundel around a larger blue centre disk, spread-out ring of 16 larger white stars (the 16 states that won ACW2), each pointing inward, around a small compass star in a white ring. |
 | Neo-Dixie | `neodixie-flag-final.{svg,png}` | 2:1 pointed-fly guidon, transparent outside the silhouette: blue field, gold Latin cross in a white medallion with an open gold rim flowing into a gold-edged white centre stripe with 9 red stars, 3 bold red forward chevrons. |
 
 ## Concepts (`concepts/`)
