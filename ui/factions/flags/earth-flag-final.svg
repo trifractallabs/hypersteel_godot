@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 576" width="960" height="576">
+  <title>Earth Flag — final (Hypersteel)</title>
+  <defs>
+    <clipPath id="flag-bounds"><rect width="960" height="576"/></clipPath>
+    <clipPath id="inside-center"><circle cx="480.0" cy="288.0" r="131.0"/></clipPath>
+  </defs>
+  <g clip-path="url(#flag-bounds)">
+    <rect width="960" height="576" fill="#013BA6"/>
+    <path d="M 687.881 181.933 A 131.000 131.000 0 0 1 687.881 394.067 M 664.416 407.615 A 131.000 131.000 0 1 1 664.416 168.385" fill="none" stroke="#FFFFFF" stroke-width="14.5" stroke-linecap="butt"/>
+    <path d="M 468.619 507.517 A 131.000 131.000 0 1 1 492.084 521.064" fill="none" stroke="#FFFFFF" stroke-width="14.5" stroke-linecap="butt"/>
+    <path d="M 284.202 387.902 A 131.000 131.000 0 1 1 284.202 414.997" fill="none" stroke="#FFFFFF" stroke-width="14.5" stroke-linecap="butt"/>
+    <path d="M 295.584 168.385 A 131.000 131.000 0 1 1 272.119 181.933" fill="none" stroke="#FFFFFF" stroke-width="14.5" stroke-linecap="butt"/>
+    <path d="M 545.500 174.551 A 131.000 131.000 0 1 1 283.500 174.551 A 131.000 131.000 0 1 1 545.500 174.551" fill="none" stroke="#FFFFFF" stroke-width="14.5" stroke-linecap="butt"/>
+    <path d="M 492.084 54.936 A 131.000 131.000 0 1 1 468.619 68.483" fill="none" stroke="#FFFFFF" stroke-width="14.5" stroke-linecap="butt"/>
+    <circle cx="480.0" cy="288.0" r="123.750" fill="#013BA6"/>
+    <g clip-path="url(#inside-center)">
+      <circle cx="611.000" cy="288.000" r="131.0" fill="none" stroke="#15A122" stroke-width="23"/>
+      <circle cx="545.500" cy="401.449" r="131.0" fill="none" stroke="#15A122" stroke-width="23"/>
+      <circle cx="414.500" cy="401.449" r="131.0" fill="none" stroke="#15A122" stroke-width="23"/>
+      <circle cx="349.000" cy="288.000" r="131.0" fill="none" stroke="#15A122" stroke-width="23"/>
+      <circle cx="414.500" cy="174.551" r="131.0" fill="none" stroke="#15A122" stroke-width="23"/>
+      <circle cx="545.500" cy="174.551" r="131.0" fill="none" stroke="#15A122" stroke-width="23"/>
+    </g>
+    <circle cx="480.0" cy="288.0" r="131.0" fill="none" stroke="#013BA6" stroke-width="23.70"/>
+    <circle cx="480.0" cy="288.0" r="131.0" fill="none" stroke="#FFFFFF" stroke-width="14.5"/>
+  </g>
+</svg>
