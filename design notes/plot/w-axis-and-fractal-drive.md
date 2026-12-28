@@ -1,6 +1,6 @@
 # W-axis and the fractal drive
 
-*In-universe physics reference for the fourth spatial dimension and the drive built on it. Anything marked `[TBD]` is not yet decided. The plot around the drive (blacksite origin, post-campaign leak, Proxima) is unchanged; see `history.md` section 8 and `04-world-athena.md`.*
+*In-universe physics reference for the fourth spatial dimension and the drive built on it. Anything marked `[TBD]` is not yet decided. The plot around the drive (blacksite origin, post-campaign leak, Proxima) is unchanged; see `history.md` section 8 and `04-world-enyo.md`.*
 
 ## 1. The four-dimensional universe and the W-axis
 

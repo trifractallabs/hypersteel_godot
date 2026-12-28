@@ -4,7 +4,7 @@
 - Operators, not a hero shooter.
 - Violent glory-kills. Suit-AI death screen (sacred once).
 - Sino-Japanese near-future war.
-- World MO: everything **oversize / overbuilt** (cities, kit, bodies, Athena infrastructure).
+- World MO: everything **oversize / overbuilt** (cities, kit, bodies, Enyo infrastructure).
 - Runtime is mostly **unnamed trained soldiers** with fear or menace. Named fights are spikes.
 - Humor: Ryko finds being terrifying funny. Not quip-FPS.
 - **Commit.** 90s ham stays ham. No self-aware millennial wink. Some people are cartoon-awful; play it straight.
@@ -23,7 +23,7 @@ Do not reopen as theory.
 - Atmosphere: White Knuckle pressure and industrial mood more than a film pass.
 
 ## What is fresh
-- Death as a system (foam / cortex / fusion dump). Sacred at Valkarie headshot; cheap on Athena trays.
+- Death as a system (foam / cortex / fusion dump). Sacred at Valkarie headshot; cheap on Enyo trays.
 - Villain works off-screen (server theft during Enduring).
 - Protagonist skips the obvious; intimidation is a verb (taunt button).
 - Lost 75 undercity is a lived place, not a sewer hat.

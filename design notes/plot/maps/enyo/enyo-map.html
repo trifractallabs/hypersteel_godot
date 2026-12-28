@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Athena — Planetary Cartography Draft</title>
+<title>Enyo — Planetary Cartography Draft</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; background: #0e1016; color: #e8e6e0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -35,8 +35,8 @@
 </head>
 <body>
 <main>
-  <h1>Athena — Planetary Cartography Draft</h1>
-  <p>Draft map of Athena, a captured ice-giant core whose polar ice caps reach 30° north and south, leaving an equatorial belt crossed by the settled continents.</p>
+  <h1>Enyo — Planetary Cartography Draft</h1>
+  <p>Draft map of Enyo, a captured ice-giant core whose polar ice caps reach 30° north and south, leaving an equatorial belt crossed by the settled continents.</p>
   <div class="row">
     <span class="label">Projection</span>
     <span class="seg"><button data-proj="equirect">Equirectangular</button><button data-proj="globe">3D Globe</button></span>
@@ -66,11 +66,11 @@
     <tr><td>Ice line</td><td>Polar ice caps extend to 30°N and 30°S. The habitable belt lies between them.</td></tr>
     <tr><td>Latitude climate</td><td>North ≈ Antarctica, mid-latitudes ≈ Canada, equator ≈ Italy. Reduced seasons.</td></tr>
     <tr><td>Relief</td><td>More mountainous than Earth. Plate-collision suture ranges run through the middle of the major continents, with coastal cordilleras and snow-dusted peaks inside the equatorial belt. Mid-ocean ridges show as subtle rises in the ocean basins.</td></tr>
-    <tr><td>Population</td><td>About 0.5 billion in interlocking cities. People have kept a tiny foothold on Athena since the 2010s (201x): small early outposts and survey and seeding crews, from when getting off-world was still rare and expensive. Mass settlement into the interlocking cities took off once the space elevator was built and getting off-world became commonplace.</td></tr>
+    <tr><td>Population</td><td>About 0.5 billion in interlocking cities. People have kept a tiny foothold on Enyo since the 2010s (201x): small early outposts and survey and seeding crews, from when getting off-world was still rare and expensive. Mass settlement into the interlocking cities took off once the space elevator was built and getting off-world became commonplace.</td></tr>
   </table>
 
   <h2>How to read the views</h2>
-  <p>Equirectangular shows the whole planet as a flat map and drags sideways. The 3D globe is an orthographic sphere you can rotate, with optional terminator lighting and a pale helium shimmer on the limb. Biome and Ice shows stained oceans, dark burgundy lowland forests, yellow and ochre upland canopy, cold taiga and mossy tundra near the ice line, rust and grey alpine rock, snow-capped ridges, and the ice caps with their volcanic open-water halos. There are no deserts. Political Claims tints faction zones over that surface. Topography shows elevation and bathymetry, including the plate-collision sutures through the middle of the continents, coastal cordilleras, snow-dusted peaks, and mid-ocean ridges. Athena is drawn more mountainous than Earth.</p>
+  <p>Equirectangular shows the whole planet as a flat map and drags sideways. The 3D globe is an orthographic sphere you can rotate, with optional terminator lighting and a pale helium shimmer on the limb. Biome and Ice shows stained oceans, dark burgundy lowland forests, yellow and ochre upland canopy, cold taiga and mossy tundra near the ice line, rust and grey alpine rock, snow-capped ridges, and the ice caps with their volcanic open-water halos. There are no deserts. Political Claims tints faction zones over that surface. Topography shows elevation and bathymetry, including the plate-collision sutures through the middle of the continents, coastal cordilleras, snow-dusted peaks, and mid-ocean ridges. Enyo is drawn more mountainous than Earth.</p>
 </main>
 <script>
 "use strict";
@@ -235,7 +235,7 @@ const REGION_INFO = {
     band: "Mostly within about 15\xB0 of the equator, inside the ice-free belt.",
     climate: "Warm belt, stained shelf water, wet burgundy and ochre cover on the larger islands.",
     claimants: "Unassigned in canon.",
-    notes: "Added so Athena reads as a planet with more than two landmasses and believable ocean basins. Open for revision."
+    notes: "Added so Enyo reads as a planet with more than two landmasses and believable ocean basins. Open for revision."
   },
   4: {
     title: "Northern glacial shelf",
@@ -880,7 +880,7 @@ function formatCoord(lon, lat) {
   const drag = { active: false, moved: false, x: 0, y: 0, lon: 0, yaw: 0, pitch: 0 };
 
   const overview = {
-    title: "Athena",
+    title: "Enyo",
     kind: "Planet overview",
     band: "Ice-free belt between 30°S and 30°N. Ice sheets from each 30° line to the pole.",
     climate: "Equator ≈ Italy, mid-latitudes near the ice ≈ Canada, north ≈ Antarctica. Reduced seasons. Daily weather jumpy from the Mars binary.",

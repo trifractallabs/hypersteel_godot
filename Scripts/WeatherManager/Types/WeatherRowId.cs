@@ -21,6 +21,6 @@ public enum WeatherRowId
 	Meteor,
 	Rubble,
 	EclipseTerra,
-	EclipseAthenaMars,
+	EclipseEnyoMars,
 	EclipseMars,
 }

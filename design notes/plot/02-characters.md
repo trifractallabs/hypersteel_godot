@@ -41,9 +41,9 @@ Engineered cat-person (see biology doc). Cyborg, not Ryko-tier. Ace / project ma
 
 **What actually moves her (meatspace):** not gifts, not taunts, not speeches. Watching Ryko *try not to be intimidating* — effort, awkward, personal. Weirdly endearing. Turns the chassis into a someone. The scream proved a self; holding back personalizes it.
 
-**Arc:** power-hungry and smug, winning → headshot Ryko → she’s back → stressed, mask cracks → scream proves the jumper is a self → station clinch / nuke → Athena “fuck it.”
+**Arc:** power-hungry and smug, winning → headshot Ryko → she’s back → stressed, mask cracks → scream proves the jumper is a self → station clinch / nuke → Enyo “fuck it.”
 
-**Theme:** you betrayed yourself and your people for power and money, and you've ended up with nothing. On Athena she is left with nothing except the one rival who actually matched her. Reflects the real-world pattern of people picking power over their own self-interest.
+**Theme:** you betrayed yourself and your people for power and money, and you've ended up with nothing. On Enyo she is left with nothing except the one rival who actually matched her. Reflects the real-world pattern of people picking power over their own self-interest.
 
 **Ryko’s callout:** Once Ryko learns Valkarie’s origin, Ryko—sapient for all of three days—flatly calls her an idiot and taunts her with the three huge mistakes she made: thinking she could gain great power and keep it instead of just being used as a tool; not understanding she’s little more than a warlord; and trying to fight Ryko.
 

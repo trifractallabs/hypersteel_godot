@@ -4,7 +4,7 @@ Non-canon. Do not silently overwrite the main campaign ending.
 
 ## Valkarie
 
-There is a scripted death to Valkarie in the plot. There is also a later scripted death after plasma, with wake-up on Athena deep in the plot. That later Athena beat is probably better left alone for the Halloween fork.
+There is a scripted death to Valkarie in the plot. There is also a later scripted death after plasma, with wake-up on Enyo deep in the plot. That later Enyo beat is probably better left alone for the Halloween fork.
 
 The early scripted death on capture can still lead to the after-death cutscene, same as earlier deaths.
 

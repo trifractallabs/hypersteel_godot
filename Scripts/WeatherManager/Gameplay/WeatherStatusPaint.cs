@@ -17,7 +17,7 @@ public static class WeatherStatusPaint
 		WeatherRowId.Dust => new[] { "Sanded" },
 		WeatherRowId.Aurora => new[] { "Zapped" },
 		WeatherRowId.ExplosiveGas => new[] { "ExplosiveCoated" },
-		WeatherRowId.EclipseAthenaMars => new[] { "Zapped" },
+		WeatherRowId.EclipseEnyoMars => new[] { "Zapped" },
 		_ => Empty,
 	};
 }

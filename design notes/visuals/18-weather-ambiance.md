@@ -3,7 +3,7 @@
 Weather is its own system: planet row + local volumes + baked wind map.
 It does **not** live inside StatusComponent. WeatherManager samples the field and hands tag *names* off. Status applies them. Weather does not Hurt() and does not own HP.
 
-GPU particles / audio in a player bubble. Do not rain on the whole Athena.
+GPU particles / audio in a player bubble. Do not rain on the whole Enyo.
 
 ## Stack
 
@@ -24,7 +24,7 @@ Tiers: Still < Breeze < Wind < Gale < Storm. Storm launches physics. Hulls ignor
 
 ## Rows write existing tags
 
-Rain/Downpour = Wet. Snow = Cold. Heat = Hot. Steam = Wet+Hot. Smoke/Dust = Sanded. Smog/Acid/Spores = Toxic. Aurora/EclipseAthena = Zapped. Explosive gas = ExplosiveCoated.
+Rain/Downpour = Wet. Snow = Cold. Heat = Hot. Steam = Wet+Hot. Smoke/Dust = Sanded. Smog/Acid/Spores = Toxic. Aurora/EclipseEnyo = Zapped. Explosive gas = ExplosiveCoated.
 
 Luna = vacuum. Suit audio only. Sun-side Hot / shadow Cold.
 

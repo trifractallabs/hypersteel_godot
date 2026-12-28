@@ -1,6 +1,6 @@
 # Campaign spine (locked)
 
-Ch0 Japan → Ch1 McMurdo Dark Arm + Valkarie headshot → Ch2 Lost 75 then solar farm → Ch3 Redline / General / rail undershoot → Ch4 Long March Enduring end → Ch5 Iris climb → Ch6 orbit upload + mutual nuke → Ch7 Athena hook optional.
+Ch0 Japan → Ch1 McMurdo Dark Arm + Valkarie headshot → Ch2 Lost 75 then solar farm → Ch3 Redline / General / rail undershoot → Ch4 Long March Enduring end → Ch5 Iris climb → Ch6 orbit upload + mutual nuke → Ch7 Enyo hook optional.
 
 **Campaign context (215x).** North China and South China are de facto two separate states, locked in a hostile mutual cold-war standoff in which both sides effectively want nothing to do with each other. Neither side wants to use strategic nuclear weapons, because that would end the world, so everything short of that—proxy strikes, black-ops raids, and conventional or mech clashes—is treated as fair game. **Valkarie singlehandedly sets the 215x war off**, shattering that standoff for her own power grab and kicking off the shooting war, which escalates into the multiplayer full war about two years later.
 
@@ -57,7 +57,7 @@ Upload. Valkarie space fight (aircraft strafe + IQ split-attention). Grapple, ta
 
 Once Ryko learns Valkarie’s origin, Ryko—sapient for all of three days—flatly calls her an idiot and taunts her with the three huge mistakes she made: thinking she could gain great power and keep it instead of just being used as a tool; not understanding she’s little more than a warlord; and trying to fight Ryko.
 
-## Chapter 7 — Athena (optional sting)
+## Chapter 7 — Enyo (optional sting)
 Spare Earth. Fast-prints, reduced complexity. Feedstock scarce. Slugfest 8–12 reprints max with mandated gags if you play it, then the utility company yells.
 
 Must-haves if the loop is shown: wrong-body public printer; beat someone with their own corpse; Valkarie head-swap; Ryko steals her arm; two-Valkarie tag; hesitate-at-own-body; prefab MP frames (overclock / invis / grapple / rapid heal); speedblitz; parry-then-break-hand; talk through deaths.
