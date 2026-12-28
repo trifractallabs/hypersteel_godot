@@ -21,10 +21,11 @@ Finalized faction flags (vector SVG + 2× PNG exports) and parked concepts for *
 | Cascadia — mech-livery alt | `cascadia-flag-mech-livery-alt.{svg,png}` | Higher-saturation mech-livery variant of the Cascadia flag with punchier blue and green and high-contrast livery stripes. |
 | Europa | `europa-flag-final.{svg,png}` | Deep UN/European blue field, seven interlocking circles, 12 white radial slice lines running inward from the innermost ring, one gold star inset in each slice, and a gold centre star inside a small white inner hub ring. |
 | South China | `south-china-flag-final.{svg,png}` | Indigo field, jade-and-gold hoist stripe, icy-white plum blossom with vermilion and gold centre, gold fret corners. |
-| North China | `north-china-flag-final.{svg,png}` | Red field, charcoal hoist bar, gold cog ring with an icy blade rising through its hub and a small gold star above. |
+| North China | `north-china-flag-final.{svg,png}` | Red field, charcoal hoist bar, gold cog ring with an icy blade rising through its hub, small gold star above, and five symmetrical pairs of pointed icy-white wave arcs radiating upward from the cog's side teeth behind the emblem (NC-W3). |
 | Ottomans | `ottomans-flag-final.{svg,png}` | Burgundy field, teal hoist band with a gold Seljuk star-and-diamond lattice, ivory crescent and ringed gold eight-pointed star. |
 | USSA (post-ACW2) | `ussa-flag-final.{svg,png}` | 13 alternating blue/red stripes (original colonies), white-trimmed crimson roundel around a larger blue centre disk, spread-out ring of 16 larger white stars (the 16 states that won ACW2), each pointing inward, around a small compass star in a white ring. |
 | Neo-Dixie | `neodixie-flag-final.{svg,png}` | 2:1 pointed-fly guidon, transparent outside the silhouette: blue field, gold Latin cross in a white medallion with an open gold rim flowing into a gold-edged white centre stripe with 9 red stars, 3 bold red forward chevrons. |
+| Brazil | `brazil-flag-final.{svg,png}` | Classic Brazilian flag (green field, yellow diamond, blue celestial globe with "ORDEM E PROGRESSO" band and constellations) with a tapered white launch arc sweeping up-right from the lower-left of the globe to a crisp white rocket breaking out past the upper-right rim into the yellow diamond (BR-R2). |
 
 ## Concepts (`concepts/`)
 
