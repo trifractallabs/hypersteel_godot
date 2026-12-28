@@ -26,6 +26,7 @@ Finalized faction flags (vector SVG + 2× PNG exports) and parked concepts for *
 | USSA (post-ACW2) | `ussa-flag-final.{svg,png}` | 13 alternating blue/red stripes (original colonies), white-trimmed crimson roundel around a larger blue centre disk, spread-out ring of 16 larger white stars (the 16 states that won ACW2), each pointing inward, around a small compass star in a white ring. |
 | Neo-Dixie | `neodixie-flag-final.{svg,png}` | 2:1 pointed-fly guidon, transparent outside the silhouette: blue field, gold Latin cross in a white medallion with an open gold rim flowing into a gold-edged white centre stripe with 9 red stars, 3 bold red forward chevrons. |
 | Brazil | `brazil-flag-final.{svg,png}` | Classic Brazilian flag (green field, yellow diamond, blue celestial globe with "ORDEM E PROGRESSO" band and constellations) with a tapered white launch arc sweeping up-right from the lower-left of the globe to a crisp white rocket breaking out past the upper-right rim into the yellow diamond (BR-R2). |
+| Borea | `borea-flag-final.{svg,png}` | Crimson field, full-width flat pure-white 3-peak mountain along the bottom, crossed cobalt-blue AK-style rifles with white outlines meeting at 45°, and an upright Southern Cross of five little white gears in the upper-left sky joined by faint pale-blue constellation hairlines. |
 
 ## Concepts (`concepts/`)
 
