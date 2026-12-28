@@ -2,6 +2,8 @@
 
 How this repo is allowed to move. Status lives on [docs/PROJECT_BOARD.md](../../docs/PROJECT_BOARD.md). This file is the order of work, not a second bible.
 
+The full split of every subsystem is [00-system-catalog.md](00-system-catalog.md). This file is only the order.
+
 One session, one subsystem. Design that subsystem, freeze it, then execute it. Do not design audio while modeling guns. Do not design the HUD while writing AI.
 
 ## Rules
