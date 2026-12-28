@@ -27,6 +27,7 @@ Finalized faction flags (vector SVG + 2× PNG exports) and parked concepts for *
 | Neo-Dixie | `neodixie-flag-final.{svg,png}` | 2:1 pointed-fly guidon, transparent outside the silhouette: blue field, gold Latin cross in a white medallion with an open gold rim flowing into a gold-edged white centre stripe with 9 red stars, 3 bold red forward chevrons. |
 | Brazil | `brazil-flag-final.{svg,png}` | Classic Brazilian flag (green field, yellow diamond, blue celestial globe with "ORDEM E PROGRESSO" band and constellations) with a tapered white launch arc sweeping up-right from the lower-left of the globe to a crisp white rocket breaking out past the upper-right rim into the yellow diamond (BR-R2). |
 | Borea | `borea-flag-final.{svg,png}` | Crimson field, full-width flat pure-white 3-peak mountain along the bottom, crossed cobalt-blue AK-style rifles with white outlines meeting at 45°, and an upright Southern Cross of five little white gears in the upper-left sky joined by faint pale-blue constellation hairlines. |
+| India | `india-flag-final.{svg,png}` | Real Indian tricolour on the 5:3 canvas: equal saffron, white and green bands (`#FF9933`, `#FFFFFF`, `#138808`) with the authentic 24-spoke Ashoka Chakra, including its 24 inner-rim beads, drawn in pure black (`#000000`) instead of navy and sized from the official construction sheet so its diameter is 92.5% of the white band. |
 
 ## Concepts (`concepts/`)
 
