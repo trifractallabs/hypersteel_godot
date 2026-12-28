@@ -266,3 +266,17 @@ All three are proposals. Each keeps the civilians who never left and the "lived 
 
 - **McMurdo fractal-drive blacksite (locked).** The McMurdo fractal-drive blacksite was a hush-hush advanced physics lab, kept deliberately opaque and poorly understood, so even the player never gets the full picture of it. This closes the minor question of whether it was the original buried 2020s US site reopened or a later restart: that is intentionally left unknown. Added to the 2020s paragraph of `history.md` section 9 and to the Chapter 1 section of `01-campaign-spine.md`.
 - **Still open (minor).** When the North China–Russia alliance formed; Sudan's fate; the exact African elevator site; how much ground Spain and Portugal kept; remaining faction flags.
+
+### Dec 27, 2026 (Part 17 — Finalized faction flags)
+
+Seven finalized flag assets added under `ui/factions/flags/` (vector SVG + 2× PNG):
+
+- **Europa.** `europa-flag-final.{svg,png}`: deep UN/European blue field with seven interlocking circles and a star cluster in the centre, a mix of the UN flag and a one-world flag.
+- **South China.** `south-china-flag-final.{svg,png}` (SC-A, locked): deep indigo field with a jade-and-gold hoist stripe, a five-petal icy-white plum blossom (*meihua*) with a vermilion and gold centre, and gold fret corners.
+- **North China.** `north-china-flag-final.{svg,png}` (NC-B, locked): red field with a charcoal hoist bar, a gold cog ring, an icy blade rising through its hub with a gold hilt, and a small gold star above.
+- **Ottomans.** `ottomans-flag-final.{svg,png}` (OT-A1, locked): burgundy field with a teal hoist band filled with a gold Seljuk star-and-diamond lattice, an ivory crescent, and a gold eight-pointed star inside a thin gold ring.
+- **USSA (post-ACW2 / American Revolution 2).** `ussa-flag-final.{svg,png}` (USSA-1D, locked): 13 alternating blue and red stripes, blue on top and bottom, standing for the original colonies, with a central red-white-red roundel edged in fine gold hairlines and a blue centre disk holding a ring of 16 white stars, standing for the 16 states that won ACW2 (Texas, Cascadia, California, Iowa, Ohio, Minnesota, New York, etc.), plus a small white compass star in a gold ring at the centre.
+- **Neo-Dixie.** `neodixie-flag-final.{svg,png}`: lengthened 2:1 pointed-fly guidon on a deep blue field, with a gold Latin cross in a white medallion framed by a thicker open gold rim that flows into a horizontal white centre stripe edged in gold, 9 red stars along that stripe, and 3 bold red forward chevrons pointing to the fly.
+- **Cascadia mech-livery alt.** `cascadia-flag-mech-livery-alt.{svg,png}`: higher-saturation mech-livery variant of the Cascadia flag with punchier blue and green and high-contrast livery stripes.
+- **Remaining faction flags (closed).** The open item "remaining faction flags" is now closed.
+- **Still open (minor).** When the North China–Russia alliance formed; Sudan's fate; the exact African elevator site; how much ground Spain and Portugal kept.
