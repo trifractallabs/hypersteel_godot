@@ -21,7 +21,7 @@ A gene sequence is pure data. When you pick one up, it uploads to your profile o
 What the shell is made of decides which genes matter.
 
 - **Cyborg head.** Operators have robotic heads, with a high-density cell and a micro-RTG as backup power. Brain and neuron genetics do nothing for an operator, and operators do not get tunnel vision. Any perk effect described as a vision or focus change in the brain is either head firmware or does not apply.
-- **Organs.** Disposable combat shells have no digestive tract. They run on several kg of chemical nutrient goop, refilled through the umbilical port. They **keep the liver and kidneys**, because blood filtration and toxin breakdown still matter. Genes that act on the gut are irrelevant. Genes that act on the liver and kidneys are not.
+- **Organs.** Disposable combat shells have no digestive tract. They run on a nutrient cartridge in the umbilical port (sterile powder, about a week, swaps in seconds). See `mp/general/01-shells-skin-repair-and-heads.md`. They **keep the liver and kidneys**, because blood filtration and toxin breakdown still matter. Genes that act on the gut are irrelevant. Genes that act on the liver and kidneys are not.
 - **Circulation.** Operators carry about 30% more free blood volume than a normal human (total blood volume is the same) because their blood pressure runs higher. Gibbed limbs are cut off from circulation automatically, so dismemberment does not bleed an operator out. Bleeding perks therefore matter for wounds, not for lost limbs.
 
 ### Design rule
@@ -71,7 +71,7 @@ Corp-licensed military packs and conservative cross-species splices. They pass m
 
 | Package | Gene(s) / source | What it does | Perk | Cost or catch |
 |---|---|---|---|---|
-| Myostatin knockout | `MSTN` knockout + `ACTN3` (`RR`) | Myostatin limits muscle growth. Removing it adds muscle mass; `ACTN3` adds fast-twitch speed. | `Brawler` (melee heal, +25% melee rate), `Left heavy` (melee windup down), `Counterpunch` (next melee faster after taking melee) | More muscle means more nutrient goop and more heat. `Left heavy` keeps its gun accuracy penalty after melee. |
+| Myostatin knockout | `MSTN` knockout + `ACTN3` (`RR`) | Myostatin limits muscle growth. Removing it adds muscle mass; `ACTN3` adds fast-twitch speed. | `Brawler` (melee heal, +25% melee rate), `Left heavy` (melee windup down), `Counterpunch` (next melee faster after taking melee) | More muscle means a heavier draw on the nutrient cartridge and more heat. `Left heavy` keeps its gun accuracy penalty after melee. |
 | Adrenergic burst | `ADRB2` + `NOS3` | More responsive beta-2 adrenergic receptors plus nitric oxide vasodilation. Short fight-or-flight output bursts. | `Adrenal` (short `Stimmed` on crossing Medium), `Second wind` (speed burst and heal tick on Medium to Low), `Resolute` (short speed burst on taking a hit) | Bursts cost stamina and raise heart load. |
 | Pain and healing splice | `FAAH-OUT` deletion + `FAAH` (`C385A`) | A real human case: a `FAAH-OUT` deletion with `FAAH` `C385A` raised anandamide levels. The result was very low pain, low anxiety, and faster wound healing. | `Quick fix` (small heal on kill), `Painkiller` (flash / stun resist on crossing a band), `Motivational` (ignore enemy slow tags) | Low pain means injuries are easier to miss. Milder than the `SCN9A` version below. |
 | Low metabolic heat | `UCP1` suppressed | `UCP1` burns fuel as heat in brown fat. Suppressing it lowers resting heat output. | `Ice cold` (less heat buildup, -10% cooldown, -10% speed), `Cold-blooded` (start `Cold`) | Cold slows the body. `Cold-blooded` keeps metal embrittlement on you. Denies `Hot-blooded`. |
@@ -99,7 +99,7 @@ Real physiological swings. The benefit is large and so is the price.
 
 | Package | Gene(s) | What it does | Perk | Cost |
 |---|---|---|---|---|
-| Permanent high heat | `UCP1` overexpression | Burns fuel as heat all the time. Higher energy output. | `Hot-blooded` (start `Hot`, energy out up, kinetic out down, guns overheat) | Runs permanently `Hot`. Overheats gear. Burns through nutrient goop faster. Denies `Ice cold`. |
+| Permanent high heat | `UCP1` overexpression | Burns fuel as heat all the time. Higher energy output. | `Hot-blooded` (start `Hot`, energy out up, kinetic out down, guns overheat) | Runs permanently `Hot`. Overheats gear. Burns through the nutrient cartridge faster. Denies `Ice cold`. |
 | No peripheral pain | `SCN9A` loss-of-function (`Na_v1.7`) | `Na_v1.7` is the sodium channel that carries pain signals from the periphery. Losing it removes pain entirely. | `Sandbag` (flinch / flash / stun duration down), `Unfeeling` (`hasFeelings = false`) | No flinch, but no warning either. Easy to ignore lethal tissue damage until the shell fails. |
 | Backup heart | Grown second cardiac pump | A second heart grown into the chest. Keeps circulation going after the first is damaged. | `Spare heart` (bleed clock gets one extra band before flesh death). Humans only. | Takes chest space and adds metabolic load. Extra mass in the torso. |
 
