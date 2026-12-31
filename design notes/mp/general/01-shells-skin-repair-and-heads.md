@@ -11,7 +11,7 @@ Standard operator skin is fluoroelastomer or silicone over a carbon nanotube sur
 - **Low friction.** The fluoropolymer + nanotube surface keeps dry friction low (μ ~ 0.1–0.3). Raw silicone is tacky (μ ~ 0.8–1.5) and drags on clothing, which is why the fluorinated surface is used.
 - **Hydrophobic and oleophobic.** Blood, mud, oil, water, and tight Teflon/carbon undersuits slide right off. Post-mission decon is a short hose-down.
 - **Color and finish.** Pigment albedo is arbitrary, and there is no subsurface scattering. Roughness/finish is selectable: dead-matte rubber, satin elastomer, or glossy clearcoat. Human skin is matte with warm subsurface scattering, so shells read as distinctly synthetic next to real-skin NPCs even when the color matches.
-- **Dysphoria.** Mild. Some operators feel off in a synthetic shell with seam lines and no pores. Others prefer the dry, clean, customizable finish. The sensor mesh below reduces the numbness side of it.
+- **Dysphoria.** Mild, and it is not about color. The brain tracks that skin is there, not which pigment it is, so unusual colors do not throw anyone. Seam lines and no pores do. Some operators feel off. Others prefer the dry, clean, customizable finish. The sensor mesh below reduces the numbness side of it. Joint stiffness can feel funky. It does not make the brain reject the body.
 
 ## Grip pads and sensing
 
@@ -51,3 +51,32 @@ What happens when the upload is interrupted depends on the mode. See the Arcade 
 - **Human:** low floor, high ceiling. Widest compatibility with gene-stacking, and sustained endurance.
 - **Cat (*Homo novimus felinis*):** high floor, high ceiling. Fast-twitch burst, speed, tail-assisted air control, and whiplike 3-joint kicks (hip -> knee -> elongated metatarsal snap), balanced by low sustained stamina.
 - **Machine:** forgiving raw HP and servo strength out of the box. The ceiling is resource management: a single leaking energy bar shared across jumpkit and energy weapons, plus ion and flash/camera-bloom vulnerabilities.
+
+## Why the body is muscle
+
+Human and cat shells are grown muscle on the titanium-and-bone scaffold, not a motor and a cable at each joint. A carbon nanotube neuromuscular junction ties the operator's brain to that muscle through an artificial nervous system. The brain sends a normal movement. The junction delivers it.
+
+Muscle won the cost argument. Accessible rare earths on Terra are about gone. What is left is asteroids and very deep mines, so a rare-earth motor in every joint got expensive. The bioreactor industry, built to grow meat, made structural muscle cheap. Lab-grown calories are most of what people eat, hydroponics covers a lot of the rest, and straightforward hunger is nearly gone. The same vats grow an arm.
+
+Muscle is also the part operators stop noticing. It is quiet. It is redundant. It repairs itself. A cable snaps. Muscle frays and keeps pulling. It takes damage, heat, and tension, and the motion still feels like a body.
+
+The Machine plan is the exception that still spends the motors. Its strength is the chassis. Ion and flash vulnerabilities come with that. A meat shell that swapped every joint for pulleys would be paying rare-earth prices to feel wrong.
+
+## Body schema
+
+Shells are human-shaped because that is the body the operator's brain already has a map for. Cat shells are the cat map, not a human map with ears glued on.
+
+- **Ears.** Electronics only. No muscle in them. They can come off. Taking them off is a bad idea: operators get the same distress as someone losing an ear, because the brain still counts them as part of the head.
+- **Skin color.** Not a dysphoria trigger. See above.
+- **Stiffness.** A joint or a slab of tissue can feel stiffer than the operator remembers. Funky, not a rejection.
+
+## Nutrient cartridges
+
+Shells do not eat. There is no digestive loop. Fuel is a cartridge in the umbilical port.
+
+- **What is in it.** A sterile powder, barely wet, chemically unreactive. About 99.9% of the mass and the volume is actually usable. Not a slurry someone has to chew, and not a lithium battery with a recharge tail.
+- **How long.** One cartridge is about a week of calories for a highly active person between 175 cm and 2 m.
+- **Turnaround.** It swaps or recharges in seconds, and the cell is rated for tens of thousands of refills.
+- **Wanting a cheeseburger.** Psychological. The shell is not hungry for it. The operator remembers food. That is not a defect in the cartridge.
+
+The liver and kidneys stay. Something still has to filter blood and break toxins down. Genes aimed at a stomach do nothing, because there is no stomach.
