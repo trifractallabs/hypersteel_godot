@@ -10,9 +10,25 @@ Captured ice-giant / failed-giant **core**, not a diet Jupiter. Light terraformi
 
 Atmosphere breathable, ~31% O2 / 58% N2 / rest mix — keep **some CO2** for a carbon cycle. Fires are mean. Phosphorus scarce, not absent (feedstock bills matter). Soil rust or grey. Sulfides + light metals. Plants are a mushroom-tree mix (poisonous if you snack, safe to climb) with two dominant pigment bands driven by real photobiology: **yellow/orange** (heavy carotenoids acting as photoprotective antioxidants against 31% O2 oxidative stress, cold glare, and low phosphorus on sunlit ridges and nutrient-poor flats) and **dark burgundy / bruised purple-black** (anthocyanins and maximum photon capture at Mars's ~1.52 AU / ~43% Earth sunlight in shaded valleys, wet basins, and dense understories).
 
-Climate & geography: **wet planet — no deserts.** Polar ice caps extend to roughly **30°N and 30°S** in both hemispheres, with active polar volcanic islands melting local above-freezing open-water halos inside the ice sheets. Major continents cross the equator, and the planet is **more mountainous than Earth** (prominent plate-collision interior ranges and coastal ridges), plus scattered unclaimed islands. Reduced seasons; equator ≈ wet Italy, margins ≈ cold taiga/glacial shelf; daily weather jumpy (binary with Mars). Oceans stain from not-quite-algae.
+### Geology & origin *(partial revision — open to a later tectonic sim pass)*
+Mars was slingshotted inward and captured into a binary orbit with Enyo (the two are called **the Twins**). Settling that orbit dumped massive tidal heat into Enyo's mantle, kick-starting vigorous plate tectonics — which is why Enyo is **more mountainous than Earth**.
 
-Mars is a close companion: still a suit world (~1.8% Earth pressure if using their 3×-Mars-atmo note). Ice, caves, tidal heat. No Phobos/Deimos; junk at the Lagrange. Ceres doubled for flavor.
+At the same time, Mars's gravitational pull slowed Enyo's rotation. As the spin slowed and the equatorial bulge shrank, the excess crust around the equator crumpled under compression, throwing up ridges that run roughly **east–west** in a band around the equator (the major equatorial mountain ranges on the map are this despinning fingerprint rather than ordinary continent-collision sutures). Across latitude, the crustal stress splits into three regimes:
+- **Equator:** east–west compression ridges from loss of the equatorial bulge.
+- **Mid-latitudes:** sideways shear and **strike-slip faulting**.
+- **Poles:** crustal **rifting and extension** pulling the polar crust apart.
+
+**Prime meridian (0° longitude):** defined as the longitude that faced Mars when Enyo's tidal bulge locked in. The equatorial ridge arcs curve and converge toward 0°, fanning wider toward 180°.
+
+**Moons and impacts:**
+- **Deimos** impacted Enyo at roughly **45°N near 0° longitude**, inside the northern ice cap. The crater lies buried under the northern ice sheet, and deep crustal fractures from the impact (alongside polar rifting) feed the active **polar volcanic islands** that melt local above-freezing open-water halos in the ice.
+- **Antipodal chaos terrain:** directly opposite the impact, around **45°S near 180°**, focused seismic shock left a region of jumbled, broken terrain.
+- **Phobos** suffered tidal breakup before it could hit Mars — which is why Mars has no moons and accounts for the debris at the Lagrange points.
+
+### Climate, geography & settlement
+Climate & geography: **wet planet — no deserts.** Polar ice caps extend to roughly **30°N and 30°S** in both hemispheres, with active polar volcanic islands melting local above-freezing open-water halos inside the ice sheets. Major continents cross the equator, crossed by the east–west despinning mountain bands and coastal ridges, plus scattered unclaimed islands. Reduced seasons; equator ≈ wet Italy, margins ≈ cold taiga/glacial shelf; daily weather jumpy (binary with Mars). Oceans stain from not-quite-algae.
+
+Mars is a close companion: still a suit world (~1.8% Earth pressure if using their 3×-Mars-atmo note). Ice, caves, tidal heat. No Phobos or Deimos (Phobos tidally broken up; Deimos lost to Enyo); junk at the Lagrange points. Ceres doubled for flavor.
 
 Pop ~0.5B in interlocking cities. People have kept a tiny foothold on Enyo since the **2010s (201x)**: small early outposts and survey and seeding crews, from when getting off-world was still rare and expensive. Mass settlement into the interlocking cities took off once the **space elevator** was built and getting off-world became commonplace. Titan is the posting everyone hates. Enyo is the posting people extend.
 

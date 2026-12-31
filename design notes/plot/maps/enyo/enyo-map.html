@@ -56,21 +56,22 @@
 
   <h2>Planetary parameters</h2>
   <table>
-    <tr><td>Origin</td><td>Captured ice-giant core, compact and iron-heavy, with light terraforming.</td></tr>
+    <tr><td>Origin</td><td>Captured ice-giant core, compact and iron-heavy, with light terraforming. Mars was slingshotted inward and captured into a binary orbit with Enyo; settling the orbit dumped massive tidal heat into Enyo's mantle, kick-starting vigorous plate tectonics.</td></tr>
     <tr><td>Field and sky</td><td>Strong magnetic field. Subtle helium shimmer in the upper atmosphere, leftover from capture.</td></tr>
-    <tr><td>Companion</td><td>Binary with Mars; Enyo and Mars are called the Twins. Jumpy daily weather and tidal effects. No Phobos or Deimos; junk sits at the Lagrange points.</td></tr>
+    <tr><td>Companion</td><td>Binary with Mars; Enyo and Mars are called the Twins. Jumpy daily weather and tidal effects. Mars has no moons: Phobos suffered tidal breakup before hitting Mars (feeding the junk at the Lagrange points), and Deimos impacted Enyo near 45°N, 0°.</td></tr>
+    <tr><td>Prime meridian</td><td>0° longitude is the meridian that faced Mars when Enyo's tidal bulge locked in. Equatorial compression ridge arcs curve and converge toward 0° and fan wider toward 180°.</td></tr>
     <tr><td>Atmosphere</td><td>Breathable, about 31% oxygen, 58% nitrogen, and a remainder that includes some carbon dioxide for the carbon cycle. High oxygen makes fires mean.</td></tr>
     <tr><td>Chemistry</td><td>Phosphorus is scarce, so feedstock bills matter. Soil is rust or grey, with sulfides and light metals.</td></tr>
     <tr><td>Climate</td><td>Wet planet with no deserts. Equatorial interiors and rain-shadow uplands stay damp and vegetated, with different pigments and canopy density.</td></tr>
     <tr><td>Biosphere</td><td>Mushroom-tree mix, toxic if eaten and safe to climb, in two pigment bands. Dark burgundy to bruised purple-black anthocyanin forest fills shaded wet lowlands, valleys, and river basins. Yellow, orange, and bright ochre carotenoid canopy covers sunlit uplands and phosphorus-poor plateaus. Cold ochre taiga and wet mossy tundra border the ice line. Oceans are stained by not-quite-algae.</td></tr>
     <tr><td>Ice line</td><td>Polar ice caps extend to 30°N and 30°S. The habitable belt lies between them.</td></tr>
     <tr><td>Latitude climate</td><td>North ≈ Antarctica, mid-latitudes ≈ Canada, equator ≈ Italy. Reduced seasons.</td></tr>
-    <tr><td>Relief</td><td>More mountainous than Earth. Plate-collision suture ranges run through the middle of the major continents, with coastal cordilleras and snow-dusted peaks inside the equatorial belt. Mid-ocean ridges show as subtle rises in the ocean basins.</td></tr>
+    <tr><td>Relief &amp; tectonics</td><td>More mountainous than Earth from capture-era tidal heating and vigorous plate tectonics (partial revision, open to a later tectonic sim pass). Mars's pull slowed Enyo's spin; losing the equatorial bulge compressed the crust into east–west ridge bands converging toward 0°. Mid-latitudes crack sideways (strike-slip faulting) and the poles pull apart (rifting and extension). Deimos's buried crater lies under the northern ice near 45°N, 0°, feeding deep crustal fractures behind the polar volcanic islands; its antipode near 45°S, 180° is jumbled, broken chaos terrain.</td></tr>
     <tr><td>Population</td><td>About 0.5 billion in interlocking cities. People have kept a tiny foothold on Enyo since the 2010s (201x): small early outposts and survey and seeding crews, from when getting off-world was still rare and expensive. Mass settlement into the interlocking cities took off once the space elevator was built and getting off-world became commonplace.</td></tr>
   </table>
 
   <h2>How to read the views</h2>
-  <p>Equirectangular shows the whole planet as a flat map and drags sideways. The 3D globe is an orthographic sphere you can rotate, with optional terminator lighting and a pale helium shimmer on the limb. Biome and Ice shows stained oceans, dark burgundy lowland forests, yellow and ochre upland canopy, cold taiga and mossy tundra near the ice line, rust and grey alpine rock, snow-capped ridges, and the ice caps with their volcanic open-water halos. There are no deserts. Political Claims tints faction zones over that surface. Topography shows elevation and bathymetry, including the plate-collision sutures through the middle of the continents, coastal cordilleras, snow-dusted peaks, and mid-ocean ridges. Enyo is drawn more mountainous than Earth.</p>
+  <p>Equirectangular shows the whole planet as a flat map and drags sideways. The 3D globe is an orthographic sphere you can rotate, with optional terminator lighting and a pale helium shimmer on the limb. Biome and Ice shows stained oceans, dark burgundy lowland forests, yellow and ochre upland canopy, cold taiga and mossy tundra near the ice line, rust and grey alpine rock, snow-capped equatorial compression ridges converging toward 0°, the buried Deimos impact ring under the northern ice (45°N, 0°), the jumbled antipodal chaos terrain (45°S, 180°), and the polar volcanic open-water halos. There are no deserts. Political Claims tints faction zones over that surface. Topography shows elevation and bathymetry, including the east–west despinning ridge bands, coastal cordilleras, Deimos basin scar, antipodal chaos, and mid-ocean ridges. Enyo is drawn more mountainous than Earth.</p>
 </main>
 <script>
 "use strict";
@@ -187,7 +188,7 @@ const PLACES = [
     band: "About 50\xB0N, inside the northern ice sheet",
     climate: "Polar ice all around, but geothermal heat keeps a ring of open water unfrozen around the island.",
     claimants: "Unclaimed, neutral draft cartography",
-    notes: "Active volcanic hotspot. Hydrothermal heating keeps the surrounding water above freezing, a possible research station, strategic outpost, or smuggling stop."
+    notes: "Active polar volcano fed by deep crustal fractures from the Deimos impact (45\xB0N, 0\xB0) and polar rifting. Hydrothermal heating keeps the surrounding water above freezing; a possible research station, strategic outpost, or smuggling stop."
   },
   {
     id: "volcano-south",
@@ -198,7 +199,7 @@ const PLACES = [
     band: "About 49\xB0S, inside the southern ice sheet",
     climate: "Polar ice all around, with an open-water geothermal halo around the basaltic cone.",
     claimants: "Unclaimed, neutral draft cartography",
-    notes: "Active volcanic hotspot. Hydrothermal heating keeps the surrounding water above freezing, a possible research station, strategic outpost, or smuggling stop."
+    notes: "Active polar volcano fed by polar crustal rifting and deep impact-era fractures. Hydrothermal heating keeps the surrounding water above freezing; a possible research station, strategic outpost, or smuggling stop."
   },
   {
     id: "volcano-vent",
@@ -209,7 +210,29 @@ const PLACES = [
     band: "About 45\xB0N, inside the northern ice sheet",
     climate: "Small volcanic vent with a smaller pocket of open water in the sea ice.",
     claimants: "Unclaimed, neutral draft cartography",
-    notes: "Small volcanic vent islet. The same geothermal heating keeps a narrow halo of water above freezing."
+    notes: "Small polar volcanic vent islet fed by deep fractures radiating from the Deimos impact and polar extension. Geothermal heating keeps a narrow halo of water above freezing."
+  },
+  {
+    id: "deimos-crater",
+    name: "Deimos impact basin (buried)",
+    kind: "crater",
+    lon: 0,
+    lat: 45,
+    band: "About 45\xB0N near 0\xB0 longitude, inside the northern ice cap",
+    climate: "Buried under the northern ice sheet; circular glacial sag and concentric ice crevasses trace the rim.",
+    claimants: "Unclaimed, neutral draft cartography",
+    notes: "Buried impact crater left when Deimos struck Enyo during capture-era orbital settling. Deep crustal fractures radiating from the basin help feed the active polar volcanic islands; its antipode at 45\xB0S, 180\xB0 is jumbled chaos terrain."
+  },
+  {
+    id: "antipode-chaos",
+    name: "Antipodal chaos terrain",
+    kind: "chaos",
+    lon: 180,
+    lat: -45,
+    band: "About 45\xB0S near 180\xB0 longitude, opposite the Deimos impact",
+    climate: "Jumbled, broken blocks of fractured crust and shattered ice ridges inside the southern ice sheet.",
+    claimants: "Unclaimed, neutral draft cartography",
+    notes: "Seismic antipode of the Deimos impact (45\xB0N, 0\xB0). Focused shockwaves fractured and buckled the crust here into jumbled, broken terrain amid polar rifting."
   }
 ];
 const REGION_INFO = {
@@ -283,7 +306,23 @@ const REGION_INFO = {
     band: "Poleward of 30\xB0N or 30\xB0S, inside the ice sheet.",
     climate: "Dark basaltic cone surrounded by open water. Geothermal and hydrothermal heat keeps the halo above freezing while the sea ice continues around it.",
     claimants: "Unclaimed, neutral draft cartography.",
-    notes: "Possible research station, strategic outpost, or smuggling stop."
+    notes: "Fed by deep crustal fractures from the Deimos impact (45\xB0N, 0\xB0) and polar rifting. Possible research station, strategic outpost, or smuggling stop."
+  },
+  11: {
+    title: "Antipodal chaos terrain",
+    kind: "Jumbled, broken crustal terrain (Deimos impact antipode)",
+    band: "Around 45\xB0S near 180\xB0 longitude, inside the southern ice sheet.",
+    climate: "Shattered dark basaltic scarps and buckled ice blocks, rougher than the surrounding ice sheet.",
+    claimants: "Unclaimed, neutral draft cartography.",
+    notes: "Directly opposite the Deimos impact at 45\xB0N, 0\xB0. Focused seismic shockwaves left jumbled, broken terrain here."
+  },
+  12: {
+    title: "Deimos impact basin (buried)",
+    kind: "Buried impact crater under the northern ice",
+    band: "Around 45\xB0N near 0\xB0 longitude, inside the northern ice cap.",
+    climate: "Continuous polar ice sheet with a circular rim sag and concentric fracture crevasses.",
+    claimants: "Unclaimed, neutral draft cartography.",
+    notes: "Site of the Deimos impact. The crater lies buried under the northern ice, and its deep crustal fractures help feed the active polar volcanic islands."
   }
 };
 const CLAIM_INFO = {
@@ -428,9 +467,15 @@ const ISLANDS = [
   [128, -33, 2.6, 1.8]
 ];
 const SUTURES = [
-  [[-78, -40], [-82, -26], [-76, -12], [-80, 2], [-73, 15], [-77, 28], [-72, 42]],
-  [[84, -42], [80, -27], [86, -13], [81, 1], [87, 14], [82, 28], [86, 42]]
+  [[-118, 22], [-96, 17], [-74, 11], [-52, 7], [-30, 4], [-14, 2], [0, 1]],
+  [[-114, -2], [-92, 1], [-72, -1], [-52, 1], [-32, 0], [-14, 0], [0, 0]],
+  [[-116, -24], [-94, -18], [-72, -12], [-50, -7], [-28, -4], [-12, -2], [0, -1]],
+  [[0, 1], [16, 3], [36, 6], [58, 10], [80, 14], [102, 18], [124, 22], [148, 24]],
+  [[0, 0], [18, -1], [40, 1], [62, 0], [84, 2], [106, -1], [128, 1], [154, 2]],
+  [[0, -1], [16, -3], [36, -6], [58, -10], [80, -14], [102, -19], [124, -23], [148, -25]]
 ];
+const DEIMOS = [0, 45, 10.5];
+const ANTIPODE = [180, -45, 13.5];
 const MID_OCEAN = [
   [[-8, -34], [-14, -18], [-6, -4], [-12, 10], [-5, 24], [-10, 36]],
   [[-150, -30], [-144, -14], [-152, 2], [-146, 16], [-153, 32]],
@@ -552,12 +597,17 @@ function buildWorld() {
       let h;
       if (land) {
         let suture = 0;
-        if (reg === 1 || reg === 2) {
+        if (reg === 1 || reg === 2 || reg === 3) {
+          const wMul = reg === 3 ? 0.42 : 1;
+          const slon = lon + (fbm(u * 1.9, v * 1.9, 37, 3) - 0.5) * 6.5;
+          const slat = lat + (fbm(u * 1.9 + 4.3, v * 1.9 - 1.7, 43, 3) - 0.5) * 5.8;
+          const massif = 0.52 + 0.58 * fbm(u * 2.8 + 1.5, v * 2.8 - 2.1, 97, 3);
           for (let k = 0; k < SUTURES.length; k++) {
-            const d = lineDist(lon, lat, SUTURES[k]);
-            const broad = Math.exp(-(d * d) / (2 * 5.5 * 5.5));
-            const crest = Math.exp(-(d * d) / (2 * 1.7 * 1.7));
-            suture = Math.max(suture, broad * 0.45 + crest * (0.35 + ridge * 0.45 + fine * 0.15));
+            const d = lineDist(slon, slat, SUTURES[k]);
+            const broad = Math.exp(-(d * d) / (2 * 2.7 * 2.7));
+            const crest = Math.exp(-(d * d) / (2 * 1.05 * 1.05));
+            const peaks = Math.pow(ridge, 1.35) * 0.46 + fine * 0.16;
+            suture = Math.max(suture, (broad * 0.17 + crest * (0.13 + peaks)) * massif * wMul);
           }
         }
         const interior = Math.pow(ridge, 1.6) * 0.12;
@@ -574,7 +624,39 @@ function buildWorld() {
           const rift = Math.exp(-(d * d) / (2 * 0.7 * 0.7));
           mor = Math.max(mor, broad * 0.09 - rift * 0.035);
         }
-        h += mor;
+        const oslon = lon + (fbm(u * 1.9, v * 1.9, 37, 3) - 0.5) * 5;
+        const oslat = lat + (fbm(u * 1.9 + 4.3, v * 1.9 - 1.7, 43, 3) - 0.5) * 4.5;
+        let eqArc = 0;
+        for (let k = 0; k < SUTURES.length; k++) {
+          const d = lineDist(oslon, oslat, SUTURES[k]);
+          eqArc = Math.max(eqArc, Math.exp(-(d * d) / (2 * 2.1 * 2.1)) * 0.055);
+        }
+        h += mor + eqArc;
+      }
+      // Buried Deimos impact crater at ~45N, 0 lon (under the northern ice cap)
+      const deimosD = geoDist(lon, lat, DEIMOS[0], DEIMOS[1]);
+      if (deimosD < DEIMOS[2] * 1.8) {
+        const dWob = DEIMOS[2] * (0.94 + 0.12 * fbm(lon / 5, lat / 5, 131, 3));
+        const dRim = Math.exp(-Math.pow((deimosD - dWob) / 1.85, 2));
+        const dBowl = deimosD < dWob ? Math.cos((deimosD / dWob) * Math.PI * 0.5) : 0;
+        const dPeak = Math.exp(-(deimosD * deimosD) / (2 * 1.8 * 1.8));
+        h += dRim * 0.22 - dBowl * 0.16 + dPeak * 0.08;
+      }
+      // Antipodal chaotic/broken terrain at ~45S, 180 lon
+      const antiD = geoDist(lon, lat, ANTIPODE[0], ANTIPODE[1]);
+      if (antiD < ANTIPODE[2] * 1.25) {
+        const fall = clamp01(1 - antiD / (ANTIPODE[2] * 1.15));
+        const cf = fall * fall;
+        const jumbled = ridged(u * 9.5 + 4, v * 9.5 - 2, 149, 5);
+        const blocks = fbm(u * 13, v * 13, 151, 4);
+        const chaosH = cf * (0.34 + jumbled * 0.42 - (blocks > 0.56 ? 0.16 : 0));
+        h += chaosH;
+        if (!land && antiD < ANTIPODE[2] * 0.92 && jumbled > 0.44 && blocks > 0.34 && fall > 0.22) {
+          land = true;
+          reg = 11;
+          region[i] = 11;
+          h = Math.max(h, 0.56 + cf * 0.26 + jumbled * 0.18);
+        }
       }
       elev[i] = h;
       const edge = ICE_LAT + (fbm(lon / 18, lat / 18, 31, 3) - 0.5) * 5;
@@ -603,7 +685,7 @@ function buildWorld() {
           else if (la > -8) c = 3;
           else if (la > -16) c = 6;
           else c = 4;
-        } else if (reg === 9 || reg === 10) c = 0;
+        } else if (reg === 9 || reg === 10 || reg === 11) c = 0;
         else c = 8;
       }
       claim[i] = c;
@@ -632,6 +714,7 @@ function buildWorld() {
       dist[i] = d;
     }
   }
+  const resScale = TW / 1024;
   for (let y = 0; y < TH; y++) {
     const lat = 90 - (y + 0.5) / TH * 180;
     for (let x = 0; x < TW; x++) {
@@ -639,7 +722,7 @@ function buildWorld() {
       const reg = region[i];
       if (reg !== 1 && reg !== 2 && reg !== 3) continue;
       const lon = (x + 0.5) / TW * 360 - 180;
-      const d = dist[i];
+      const d = dist[i] / resScale;
       const band = Math.exp(-Math.pow((d - 5.5) / 3.2, 2));
       const along = fbm(lon / 9, lat / 9, 101, 3);
       const crest = ridged((lon + 180) / 12, (lat + 90) / 12, 103, 4);
@@ -671,10 +754,14 @@ function buildWorld() {
       const xr = x === TW - 1 ? 0 : x + 1;
       const yu = y === 0 ? 0 : y - 1;
       const yd = y === TH - 1 ? TH - 1 : y + 1;
-      const dx = elev[y * TW + xr] - elev[y * TW + xl];
-      const dy = elev[yd * TW + x] - elev[yu * TW + x];
+      const dx = (elev[y * TW + xr] - elev[y * TW + xl]) * resScale;
+      const dy = (elev[yd * TW + x] - elev[yu * TW + x]) * resScale;
       let shade = clamp01(0.52 + (-dx * 3.4 - dy * 2.6) * 3.4);
-      if (ice > 0.5 && region[i] !== 9) shade = 0.55 + (shade - 0.55) * 0.3;
+      const deimosD2 = geoDist(lon, lat, DEIMOS[0], DEIMOS[1]);
+      const antiD2 = geoDist(lon, lat, ANTIPODE[0], ANTIPODE[1]);
+      const inChaos = region[i] === 11 || antiD2 < ANTIPODE[2] * 1.05;
+      const inDeimos = deimosD2 < DEIMOS[2] * 1.35;
+      if (ice > 0.5 && region[i] !== 9 && !inChaos) shade = 0.55 + (shade - 0.55) * (inDeimos ? 0.65 : 0.3);
       let base;
       if (!land) {
         const depth = clamp01((0.5 - elev[i]) / 0.32);
@@ -689,10 +776,28 @@ function buildWorld() {
           mor = Math.max(mor, Math.exp(-(d * d) / (2 * 3.2 * 3.2)));
           rift = Math.max(rift, Math.exp(-(d * d) / (2 * 0.7 * 0.7)));
         }
+        let eqArcB = 0;
+        for (let k = 0; k < SUTURES.length; k++) {
+          const d = lineDist(lon, lat, SUTURES[k]);
+          eqArcB = Math.max(eqArcB, Math.exp(-(d * d) / (2 * 2.2 * 2.2)));
+        }
         if (mor > 0.05) base = mix(base, [52, 104, 112], mor * 0.45);
+        if (eqArcB > 0.08) base = mix(base, [56, 98, 108], eqArcB * 0.36);
         if (rift > 0.2) base = mix(base, [10, 30, 38], rift * 0.5);
         if (ice > 0.15) {
-          const seaIce = mix(shelfIce, iceBlue, fbm(lon / 8, lat / 8, 71, 3));
+          let seaIce = mix(shelfIce, iceBlue, fbm(lon / 8, lat / 8, 71, 3));
+          if (inDeimos) {
+            const dWob = DEIMOS[2] * (0.94 + 0.12 * fbm(lon / 5, lat / 5, 131, 3));
+            const dRim = Math.exp(-Math.pow((deimosD2 - dWob) / 1.7, 2));
+            const dCrev = Math.abs(fbm(lon / 3.2, lat / 3.2, 137, 3) - 0.5) < 0.085 ? 1 : 0;
+            if (deimosD2 < dWob) seaIce = mix(seaIce, [182, 204, 222], 0.38);
+            if (dRim > 0.18) seaIce = mix(seaIce, dCrev ? [116, 146, 178] : [156, 182, 206], dRim * 0.72);
+          }
+          if (inChaos) {
+            const cFall = clamp01(1 - antiD2 / (ANTIPODE[2] * 1.05));
+            const cCrack = Math.abs(fbm(lon / 2.6, lat / 2.6, 157, 3) - 0.5);
+            seaIce = mix(seaIce, cCrack < 0.09 ? [108, 128, 148] : [178, 194, 208], cFall * 0.7);
+          }
           base = mix(base, seaIce, ice);
         }
         let rim = 0;
@@ -738,7 +843,7 @@ function buildWorld() {
         const snow = [238, 240, 242];
         if (e > 0.76) base = mix(base, rock, clamp01((e - 0.76) / 0.1) * 0.9);
         if ((region[i] === 1 || region[i] === 2 || region[i] === 3) && ice < 0.5) {
-          const d = dist[i];
+          const d = dist[i] / resScale;
           const band = Math.exp(-Math.pow((d - 5.5) / 3.2, 2));
           if (band > 0.25 && e > 0.7) base = mix(base, [104, 88, 78], clamp01((band - 0.25) / 0.6) * 0.4);
         }
@@ -746,6 +851,10 @@ function buildWorld() {
         if (region[i] === 10) {
           base = mix([46, 42, 42], [92, 84, 80], fbm(lon / 2, lat / 2, 117, 3));
           if (elev[i] > 0.92) base = mix(base, [226, 228, 230], clamp01((elev[i] - 0.92) / 0.1) * 0.8);
+        } else if (region[i] === 11) {
+          const blk = fbm(lon / 2.8, lat / 2.8, 153, 4);
+          base = mix([84, 72, 68], [136, 124, 118], blk);
+          if (blk > 0.6) base = mix(base, [196, 210, 222], (blk - 0.6) * 1.8);
         } else if (region[i] === 9 && ice > 0.05) {
           base = mix([96, 92, 88], [150, 146, 140], fbm(lon / 4, lat / 4, 107, 3));
         } else if (ice > 0.05) {
@@ -753,6 +862,12 @@ function buildWorld() {
           const crack = Math.abs(fbm(lon / 4.5, lat / 4.5, 89, 3) - 0.5);
           let ic = mix(iceCol, iceBlue, frac * 0.65);
           if (crack < 0.035) ic = mix(ic, [120, 150, 176], 0.7);
+          if (inDeimos) {
+            const dWob = DEIMOS[2] * (0.94 + 0.12 * fbm(lon / 5, lat / 5, 131, 3));
+            const dRim = Math.exp(-Math.pow((deimosD2 - dWob) / 1.7, 2));
+            if (deimosD2 < dWob) ic = mix(ic, [182, 204, 222], 0.38);
+            if (dRim > 0.18) ic = mix(ic, [146, 174, 200], dRim * 0.68);
+          }
           base = mix(base, ic, ice);
         }
       }
@@ -772,8 +887,15 @@ function buildWorld() {
           mor = Math.max(mor, Math.exp(-(dd * dd) / (2 * 3.2 * 3.2)));
         }
         if (mor > 0.05) topoC = mix(topoC, [70, 130, 140], mor * 0.5);
+      } else if (region[i] === 11) {
+        topoC = mix([118, 92, 78], [210, 206, 202], clamp01((elev[i] - 0.52) / 0.45));
       } else if (ice >= 0.5) {
-        topoC = mix([198, 214, 226], [246, 250, 252], clamp01((elev[i] - 0.4) / 0.4));
+        topoC = mix([184, 204, 220], [246, 250, 252], clamp01((elev[i] - 0.3) / 0.48));
+        if (inDeimos) {
+          const dWob = DEIMOS[2] * (0.94 + 0.12 * fbm(lon / 5, lat / 5, 131, 3));
+          const dRim = Math.exp(-Math.pow((deimosD2 - dWob) / 1.7, 2));
+          if (dRim > 0.2) topoC = mix(topoC, [154, 176, 198], dRim * 0.55);
+        }
       } else {
         const t = clamp01((elev[i] - 0.5) / 0.46);
         if (t < 0.45) topoC = mix([78, 96, 58], [168, 146, 72], t / 0.45);
@@ -788,7 +910,7 @@ function buildWorld() {
       put(topo, p, topoC);
       let pol = [lit[0], lit[1], lit[2]];
       const c = claim[i];
-      if (region[i] === 9 || region[i] === 10) {
+      if (region[i] === 9 || region[i] === 10 || region[i] === 11) {
         const edge = region[y * TW + (x === 0 ? TW - 1 : x - 1)] === 0 || region[y * TW + (x === TW - 1 ? 0 : x + 1)] === 0 || region[(y === 0 ? 0 : y - 1) * TW + x] === 0 || region[(y === TH - 1 ? TH - 1 : y + 1) * TW + x] === 0;
         pol = edge ? [232, 226, 210] : [lit[0], lit[1], lit[2]];
       } else if (c !== 0) {
@@ -921,7 +1043,7 @@ function formatCoord(lon, lat) {
         { text: "South China", lon: 82, lat: -24, size: 12, strong: false },
       );
     }
-    const markerColor = (pl) => pl.kind === "shelf" ? "#d7ecff" : pl.kind === "volcano" ? "#e06a3a" : "#f4efe4";
+    const markerColor = (pl) => pl.kind === "shelf" ? "#d7ecff" : pl.kind === "volcano" ? "#e06a3a" : pl.kind === "crater" ? "#d982b5" : pl.kind === "chaos" ? "#c9926b" : "#f4efe4";
 
     if (state.proj === "equirect") {
       if (!flat || flat.layer !== state.layer) {
@@ -948,6 +1070,10 @@ function formatCoord(lon, lat) {
         ctx.stroke();
         ctx.strokeStyle = "rgba(255, 236, 196, 0.7)";
         ctx.beginPath(); ctx.moveTo(0, yOf(0)); ctx.lineTo(W, yOf(0)); ctx.stroke();
+        ctx.strokeStyle = "rgba(246, 206, 134, 0.82)";
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(xOf(0), 0); ctx.lineTo(xOf(0), H); ctx.stroke();
         ctx.strokeStyle = "rgba(186, 226, 255, 0.95)";
         ctx.lineWidth = 1.6;
         ctx.setLineDash([7, 5]);
@@ -956,6 +1082,8 @@ function formatCoord(lon, lat) {
         ctx.fillStyle = "rgba(232, 244, 255, 0.95)";
         ctx.font = "12px " + font;
         ctx.fillText("30°N ice line", 8, yOf(30) - 6);
+        ctx.fillStyle = "rgba(246, 212, 148, 0.9)";
+        ctx.fillText("0° Mars-lock meridian", xOf(0) + 6, H - 10);
         ctx.fillText("30°S ice line", 8, yOf(-30) + 16);
         ctx.fillStyle = "rgba(255, 236, 196, 0.9)";
         ctx.fillText("Equator", 8, yOf(0) - 6);
@@ -1044,7 +1172,11 @@ function formatCoord(lon, lat) {
             if (p.z <= 0.02) { started = false; continue; }
             if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
           }
-          ctx.strokeStyle = "rgba(236, 240, 244, 0.28)"; ctx.lineWidth = 1; ctx.stroke();
+          ctx.strokeStyle = lon === 0 ? "rgba(246, 206, 134, 0.82)" : "rgba(236, 240, 244, 0.28)";
+          ctx.lineWidth = lon === 0 ? 1.5 : 1;
+          if (lon === 0) ctx.setLineDash([5, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
         }
         for (const lat of [-60, 60]) strokeParallel(lat, "rgba(236, 240, 244, 0.28)", 1, false);
         strokeParallel(0, "rgba(255, 236, 196, 0.75)", 1.2, false);
@@ -1121,6 +1253,8 @@ function formatCoord(lon, lat) {
     const i = indexAt(lon, lat);
     const reg = world.region[i], c = world.claim[i];
     const at = " Clicked at " + formatCoord(lon, lat) + ".";
+    if (geoDist(lon, lat, DEIMOS[0], DEIMOS[1]) < DEIMOS[2] * 1.05 && REGION_INFO[12]) return Object.assign({}, REGION_INFO[12], { notes: REGION_INFO[12].notes + at });
+    if ((reg === 11 || geoDist(lon, lat, ANTIPODE[0], ANTIPODE[1]) < ANTIPODE[2] * 0.85) && REGION_INFO[11]) return Object.assign({}, REGION_INFO[11], { notes: REGION_INFO[11].notes + at });
     if ((reg === 10 || reg === 9) && REGION_INFO[reg]) return Object.assign({}, REGION_INFO[reg], { notes: REGION_INFO[reg].notes + at });
     if (state.layer === "political" && c !== 0 && CLAIM_INFO[c]) return Object.assign({}, CLAIM_INFO[c], { notes: CLAIM_INFO[c].notes + at });
     if (reg !== 0 && REGION_INFO[reg]) return Object.assign({}, REGION_INFO[reg], { notes: REGION_INFO[reg].notes + at });
@@ -1132,7 +1266,7 @@ function formatCoord(lon, lat) {
     const pl = PLACES.find((p) => p.id === state.selected) || null;
     const info = pl ? {
       title: pl.name,
-      kind: pl.kind === "city" ? "Interlocking city hub (draft marker)" : pl.kind === "shelf" ? "Glacial shelf site (draft marker)" : pl.kind === "volcano" ? "Polar volcanic island (draft marker)" : "Landmark (draft marker)",
+      kind: pl.kind === "city" ? "Interlocking city hub (draft marker)" : pl.kind === "shelf" ? "Glacial shelf site (draft marker)" : pl.kind === "volcano" ? "Polar volcanic island (draft marker)" : pl.kind === "crater" ? "Buried impact basin (draft marker)" : pl.kind === "chaos" ? "Impact antipode chaos terrain (draft marker)" : "Landmark (draft marker)",
       band: pl.band, climate: pl.climate, claimants: pl.claimants, notes: pl.notes,
     } : (state.picked || overview);
     inspector.innerHTML = "";
@@ -1148,7 +1282,7 @@ function formatCoord(lon, lat) {
   const legends = {
     political: [["#7a62c4", "Euro-Med treaty bloc"], ["#b03a3e", "North China"], ["#3470a8", "America"], ["#ce842a", "South China"], ["#96706e", "Contested overlap (hatched)"], ["#787c76", "Unassigned draft land"], ["#e8e2d2", "Unclaimed scattered islands (outlined)"]],
     topo: [["#0e2a42", "Deep ocean"], ["#2e6e80", "Shallow shelf"], ["#8a9a4a", "Low land"], ["#84563a", "High land"], ["#e4e0d8", "Ridges and ice"]],
-    biome: [["#1c4a52", "Stained not-quite-algae ocean"], ["#3a1430", "Dark burgundy lowland and basin mushroom-tree forest"], ["#d69a28", "Yellow, orange, and ochre sunlit upland canopy"], ["#b88a28", "Cold ochre taiga (about 21° to 25°)"], ["#5c7640", "Wet mossy tundra (about 25° to the ice line)"], ["#7a5648", "Rust and grey alpine rock on collision and coastal ridges"], ["#e8eef2", "Polar ice sheets, glacial shelves, and snow peaks"], ["#2e2a2a", "Polar volcanic islands with open-water halos"]],
+    biome: [["#1c4a52", "Stained not-quite-algae ocean"], ["#3a1430", "Dark burgundy lowland and basin mushroom-tree forest"], ["#d69a28", "Yellow, orange, and ochre sunlit upland canopy"], ["#b88a28", "Cold ochre taiga (about 21° to 25°)"], ["#5c7640", "Wet mossy tundra (about 25° to the ice line)"], ["#7a5648", "Rust and grey alpine rock on despinning and coastal ridges"], ["#e8eef2", "Polar ice sheets, buried Deimos crater, and snow peaks"], ["#2e2a2a", "Polar volcanic islands with open-water halos"], ["#6e5e5a", "Antipodal chaos terrain (45°S, 180°)"]],
   };
   function renderLegend() {
     legendEl.innerHTML = "";
