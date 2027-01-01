@@ -57,8 +57,8 @@
   <h2>Planetary parameters</h2>
   <table>
     <tr><td>Origin</td><td>Rocky, light-metal-rich silicate planet that formed just inside the frost line, where Ceres orbits (~2.7 AU). It gathered a thick hydrogen-helium envelope there and came close to becoming a gas giant, and it was big enough to hold onto its frost-belt ice, which is why it is a wet world. A close pass by Jupiter slingshotted it inward and stripped away its moon, which is Ceres: Enyo's left-behind moon, icier than Enyo itself. The Jupiter encounter, the later near miss with Mars, and the stronger sunlight closer in stripped most of the envelope. Enyo then nearly hit Mars, and the two were captured as the Twins; settling that orbit dumped massive tidal heat into Enyo's mantle, kick-starting vigorous plate tectonics. Compact and iron-heavy, with light terraforming. When the encounter happened is still undecided.</td></tr>
-    <tr><td>Field and sky</td><td>Strong magnetic field. Subtle helium shimmer in the upper atmosphere, the remnant of the hydrogen-helium envelope that was mostly stripped on the way inward.</td></tr>
-    <tr><td>Companion</td><td>Binary with Mars; Enyo and Mars are called the Twins. Jumpy daily weather and tidal effects. The near miss was close enough to strip Mars's atmosphere and rip up both surfaces, and Mars has its own tidal compression ridges matching Enyo's. Mars has no moons left: Phobos, the bigger moon at about 22 km, was shredded on that pass and rained down on Mars as hundreds of impacts with widespread impact-melt glassing, and Deimos was slung into Enyo near 45°N, 0°. The junk at the Lagrange points is leftover debris from the encounter. Olympus Mons stayed volcanically active for a long while afterward, fed by the tidal heating.</td></tr>
+    <tr><td>Field and sky</td><td>About 4.8× Earth's. Mars's capture gave Enyo this intense field: its crust and mantle slowed while the liquid core, Earth-like but proportionally smaller, kept spinning much faster than the shell, and that tidal and precession-driven churning powers the dynamo. Auroras can reach far toward the tropics. Subtle helium shimmer in the upper atmosphere, the remnant of the hydrogen-helium envelope that was mostly stripped on the way inward.</td></tr>
+    <tr><td>Companion</td><td>Binary with Mars; Enyo and Mars are called the Twins. Jumpy daily weather and tidal effects. The near miss was close enough to strip Mars's atmosphere and rip up both surfaces, and Mars has its own tidal compression ridges matching Enyo's. Mars has no moons left: Phobos, the bigger moon at about 22 km, was shredded on that pass and rained down on Mars as hundreds of impacts with widespread impact-melt glassing, and Deimos was slung into Enyo near 45°N, 0°. The junk at the Lagrange points is leftover debris from the encounter, mostly Phobos's remains. Olympus Mons stayed volcanically active for a long while afterward, fed by the tidal heating. Mars's core is cool but not dead cold, mostly solidified with a little liquid left, giving a weak field of about 0.2× Earth's, and it is still cool enough for much deeper mining than on Earth. Ice remains in Mars's big valley (the Valles Marineris equivalent); it did not all boil off when the atmosphere was stripped.</td></tr>
     <tr><td>Prime meridian</td><td>0° longitude is the meridian that faced Mars when Enyo's tidal bulge locked in. Equatorial compression ridge arcs curve and converge toward 0° and fan wider toward 180°.</td></tr>
     <tr><td>Equatorial ridge band</td><td>A planet-encircling band of despinning compression ridges runs east–west around the whole equator. On the continents it forms the snow-capped mountain ranges. Across the oceans it continues as submerged ridges, faintly visible under the water, and only the highest points of each crest break the surface as thin dotted island arcs, like the Aleutians. These are compression ridges, not spreading ridges, so they have no central rift valley.</td></tr>
     <tr><td>Atmosphere</td><td>Breathable, about 31% oxygen, 58% nitrogen, and a remainder that includes some carbon dioxide for the carbon cycle. High oxygen makes fires mean.</td></tr>
@@ -215,7 +215,7 @@ const PLACES = [
   },
   {
     id: "deimos-crater",
-    name: "Deimos impact basin (buried)",
+    name: "Buried Deimos crater",
     kind: "crater",
     lon: 0,
     lat: 45,
@@ -226,7 +226,7 @@ const PLACES = [
   },
   {
     id: "antipode-chaos",
-    name: "Antipodal chaos terrain",
+    name: "Tidally shattered terrain",
     kind: "chaos",
     lon: 180,
     lat: -45,
@@ -310,7 +310,7 @@ const REGION_INFO = {
     notes: "Fed by tidal stressing from the near miss with Mars and by polar rifting. Possible research station, strategic outpost, or smuggling stop."
   },
   11: {
-    title: "Antipodal chaos terrain",
+    title: "Tidally shattered terrain",
     kind: "Jumbled, broken crustal terrain, shattered by the near-miss tides",
     band: "Around 45\xB0S near 180\xB0 longitude, inside the southern ice sheet.",
     climate: "Shattered dark basaltic scarps and buckled ice blocks, rougher than the surrounding ice sheet.",
@@ -326,7 +326,7 @@ const REGION_INFO = {
     notes: "Where the equatorial compression ridge band crosses ocean, the ridge stays submerged and only its highest points rise above the water as small, discrete islands strung along the crest. The ridge has no central rift valley."
   },
   12: {
-    title: "Deimos impact basin (buried)",
+    title: "Buried Deimos crater",
     kind: "Buried impact crater under the northern ice",
     band: "Around 45\xB0N near 0\xB0 longitude, inside the northern ice cap.",
     climate: "Continuous polar ice sheet with a circular rim sag and concentric fracture crevasses.",
@@ -673,7 +673,7 @@ function buildWorld() {
         const dPeak = Math.exp(-(deimosD * deimosD) / (2 * 1.8 * 1.8));
         h += dRim * 0.22 - dBowl * 0.16 + dPeak * 0.08;
       }
-      // Antipodal chaotic/broken terrain at ~45S, 180 lon
+      // Tidally shattered terrain (near-miss tides) at ~45S, 180 lon
       const antiD = geoDist(lon, lat, ANTIPODE[0], ANTIPODE[1]);
       if (antiD < ANTIPODE[2] * 1.25) {
         const fall = clamp01(1 - antiD / (ANTIPODE[2] * 1.15));
@@ -1307,7 +1307,7 @@ function formatCoord(lon, lat) {
     const pl = PLACES.find((p) => p.id === state.selected) || null;
     const info = pl ? {
       title: pl.name,
-      kind: pl.kind === "city" ? "Interlocking city hub (draft marker)" : pl.kind === "shelf" ? "Glacial shelf site (draft marker)" : pl.kind === "volcano" ? "Polar volcanic island (draft marker)" : pl.kind === "crater" ? "Buried impact basin (draft marker)" : pl.kind === "chaos" ? "Tidally broken chaos terrain (draft marker)" : "Landmark (draft marker)",
+      kind: pl.kind === "city" ? "Interlocking city hub (draft marker)" : pl.kind === "shelf" ? "Glacial shelf site (draft marker)" : pl.kind === "volcano" ? "Polar volcanic island (draft marker)" : pl.kind === "crater" ? "Buried impact crater (draft marker)" : pl.kind === "chaos" ? "Tidally shattered terrain (draft marker)" : "Landmark (draft marker)",
       band: pl.band, climate: pl.climate, claimants: pl.claimants, notes: pl.notes,
     } : (state.picked || overview);
     inspector.innerHTML = "";
@@ -1323,7 +1323,7 @@ function formatCoord(lon, lat) {
   const legends = {
     political: [["#7a62c4", "Euro-Med treaty bloc"], ["#b03a3e", "North China"], ["#3470a8", "America"], ["#ce842a", "South China"], ["#96706e", "Contested overlap (hatched)"], ["#787c76", "Unassigned draft land"], ["#e8e2d2", "Unclaimed islands and ridge-crest island arcs (outlined)"]],
     topo: [["#0e2a42", "Deep ocean"], ["#2e6e80", "Shallow shelf"], ["#8a9a4a", "Low land"], ["#84563a", "High land"], ["#e4e0d8", "Ridges and ice"]],
-    biome: [["#1c4a52", "Stained not-quite-algae ocean"], ["#3a1430", "Dark burgundy lowland and basin mushroom-tree forest"], ["#d69a28", "Yellow, orange, and ochre sunlit upland canopy"], ["#b88a28", "Cold ochre taiga (about 21° to 25°)"], ["#5c7640", "Wet mossy tundra (about 25° to the ice line)"], ["#7a5648", "Rust and grey alpine rock on despinning and coastal ridges"], ["#e8eef2", "Polar ice sheets, buried Deimos crater, and snow peaks"], ["#2e2a2a", "Polar volcanic islands with open-water halos"], ["#6e5e5a", "Antipodal chaos terrain (45°S, 180°)"]],
+    biome: [["#1c4a52", "Stained not-quite-algae ocean"], ["#3a1430", "Dark burgundy lowland and basin mushroom-tree forest"], ["#d69a28", "Yellow, orange, and ochre sunlit upland canopy"], ["#b88a28", "Cold ochre taiga (about 21° to 25°)"], ["#5c7640", "Wet mossy tundra (about 25° to the ice line)"], ["#7a5648", "Rust and grey alpine rock on despinning and coastal ridges"], ["#e8eef2", "Polar ice sheets, buried Deimos crater, and snow peaks"], ["#2e2a2a", "Polar volcanic islands with open-water halos"], ["#6e5e5a", "Tidally shattered terrain (45°S, 180°)"]],
   };
   function renderLegend() {
     legendEl.innerHTML = "";
