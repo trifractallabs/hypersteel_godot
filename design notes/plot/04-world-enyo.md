@@ -80,5 +80,23 @@ Map files: `design notes/plot/maps/enyo/` holds 2048×1024 equirectangular PNGs 
 
 Do not smash this planet for aura. Ryko/Valkarie become fire-code insurance after the sting: retired-not-retired. A city gets flattened only if someone tries to recall one of them into the old war.
 
+### Climate zones
+Enyo's surface pressure is about **1.5 atm**, and the atmosphere produces a strong greenhouse effect. About 6% of the air is greenhouse gases, including 0.9% CO2, and a band of methane lies high in the atmosphere beneath the ozone layer. With near-zero axial tilt there are essentially no seasons, so the climate zones stay fixed throughout the year. Latitudes below apply to both hemispheres.
+
+All temperatures are **approximate day–night ranges over the ~6.6-day cycle**. A simple energy-balance run at the equator gave ground-temperature swings of about 2°C over the ocean, about 14°C in humid forest, and about 20°C on dry ground. Near-surface air temperature swings by about half to two-thirds as much as the ground.
+
+1. **Equatorial lowland forest** (0° to ~20°, low ground; approximately **11–25°C**): humid burgundy mushroom-tree forest. Thunderstorms build on the 2nd–3rd afternoons. This is where the interlocking cities are.
+2. **Sunlit upland canopy** (equatorial highlands, 1–3 km; approximately **3–20°C**): yellow and ochre forest canopy. The air is cooler and clearer than in the lowlands, and frost forms at dawn on the highest ground.
+3. **Thermal-belt valleys** (slopes inside the equatorial ridge belt; approximately **12–22°C**): the most stable ground on the planet. Hot springs warm these valleys, which are sheltered from the storm line along the terminator. At night, cold air pools on the valley floors and forms frost hollows, while the thermal belt on the middle slopes stays warmest. The oldest settlements cluster here.
+4. **Alpine ridges** (despinning ridge crests): rust-colored and grey rock, with snow above about 4 km. The temperature drops below freezing every night, and the terminator storm line hits hardest here.
+5. **Cold taiga** (~21–25°; approximately **−8 to 8°C**): ochre forest resembling conifers, with the same conditions all year.
+6. **Mossy tundra** (~25° to the 30° ice line; approximately **−12 to 3°C**): wet, boggy moss. Steady cold winds blow down off the ice caps.
+7. **Polar ice sheets** (30° to the poles; approximately **−25 to −50°C**): permanent ice, interrupted by volcanic islands surrounded by open water. This zone includes the tidally shattered terrain around 45°S near 180° and the buried Deimos crater at about 45°N near 0°.
+8. **Open ocean** (approximately **15–17°C** near the equator, colder toward the ice): seas stained by not-quite-algae. The **Eclipse Sea** is the open ocean at the sub-Mars point (0°, 0°), on the submerged ridge band between the Euro-Med and Contested continents. It goes dark at noon every cycle and is lit by Marsshine at night.
+
+**Native plant life:** Enyo's native plant life is lichen-like, made up of partnerships between fungi and algae. This includes its fungus-plants and mushroom-trees. These organisms store food during the long day and go dormant through the ~3.3-day night.
+
+**Origin of life:** Enyo's native life, the lichen-like not-quite-algae, is thought to have originated in hot springs on the slopes of the thermal-belt valleys. The pools there repeatedly wetted and dried out, and were fed by hydrothermal activity during the period of strong tidal heating.
+
 ## Death tech
 Nanobots, cortex snapshot, fusion dump. Once sacred (Valkarie headshot UI). On Enyo: trays, prefab bodies, public printer queues, resource accounting. Death gets cheap; the bill does not.
