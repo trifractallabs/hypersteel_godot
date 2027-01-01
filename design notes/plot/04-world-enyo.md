@@ -40,6 +40,8 @@ Olympus Mons stayed volcanically active for a long while afterward, fed by the t
 
 **Rotation and tidal lock** *(locked revision)*: The Twins are a tight binary. Mars is tidally locked to Enyo, not the other way around; Enyo is not locked and spins freely. Mars always shows the same face to Enyo, so Mars's day equals the Twins' orbital period, and Enyo hangs fixed in Mars's sky. The point on Mars directly under Enyo, the sub-Enyo point, is the natural prime meridian for Mars. Mars's tidal flexing from the lock, together with slight orbital eccentricity, helps keep Tharsis and Olympus Mons volcanism going, which supports the outgassing that rebuilt Mars's atmosphere. The separation between the Twins, Mars's day length, and Enyo's day length are still to be decided.
 
+**DRAFT — Enyo-facing hemisphere:** The existing 0° longitude on the Mars map is Mars's prime meridian, and the sub-Enyo point lies on it. The Enyo-facing hemisphere is centered near the real Meridiani region, between Tharsis and Hellas, with the east end of the Valles Marineris equivalent facing Enyo. Which face of Mars looks at Enyo may still change.
+
 Mars's core is cool but not dead cold. It is mostly solidified, with a little liquid left, which gives Mars a weak magnetic field of about 0.2× Earth's. The interior is still cool enough for much deeper mining than on Earth.
 
 Present-day Mars has a surface pressure of about **0.1 atm**, roughly 15× that of real present-day Mars. It is still a thin atmosphere, rebuilt by Tharsis and Olympus Mons outgassing after the 3.9 Gya encounter and held better than before by the weak magnetic field (~0.2× Earth's). People cannot breathe it directly. Even at ~0.1 atm, people still live under domes.
