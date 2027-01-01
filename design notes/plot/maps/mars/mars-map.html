@@ -37,7 +37,7 @@
 <body>
 <main>
   <h1>Mars — Planetary Cartography Draft</h1>
-  <p>Draft map of Mars, captured in binary orbit with Enyo about 3.9 billion years ago, showing its ice-lidded lowland seas, doubled glacial Valles Marineris, long-active Tharsis and Olympus volcanoes, and flooded Hellas brine basin. Its rebuilt atmosphere is about 0.1 atm (about 15× real Mars), so people still live under domes.</p>
+  <p>Draft map of Mars, captured in binary orbit with Enyo about 3.9 billion years ago, showing its ice-filled basins and ice sheets, including Hellas Basin, along with its doubled glacial Valles Marineris and long-active Tharsis and Olympus volcanoes. Its rebuilt atmosphere is about 0.1 atm (about 15× real Mars), so people still live under domes.</p>
   <div class="row">
     <span class="label">Projection</span>
     <span class="seg"><button data-proj="equirect">Equirectangular</button><button data-proj="globe">3D Globe</button></span>
@@ -49,7 +49,7 @@
     <label class="toggle"><input type="checkbox" id="places"> Feature markers</label>
     <label class="toggle" id="termWrap"><input type="checkbox" id="terminator"> Terminator lighting</label>
     <button class="quiet" id="btnTharsis">Tharsis / Valles</button>
-    <button class="quiet" id="btnHellas">Hellas / New Sea</button>
+    <button class="quiet" id="btnHellas">Hellas / Central Basin</button>
     <button class="quiet" id="reset">Reset view</button>
   </div>
   <div id="wrap"><canvas id="map"></canvas></div>
@@ -62,8 +62,8 @@
     <tr><td>Twin &amp; capture timing</td><td>Captured into binary orbit with Enyo as the Twins about 3.9 billion years ago, as part of the giant-planet upheaval behind the Late Heavy Bombardment. Before the near miss, Mars had a wet, possibly habitable early era with rivers, lakes, and deltas; the hyperbolic near-miss pass ended it by stripping Mars's atmosphere and ripping up both surfaces.</td></tr>
     <tr><td>Core &amp; magnetic field</td><td>Cool, but not dead cold: mostly solidified with a little liquid left, giving Mars a weak magnetic field of about 0.2× Earth's. The interior is still cool enough for much deeper mining than on Earth.</td></tr>
     <tr><td>Atmosphere</td><td>Surface pressure ~0.1 atm, about 15× real present-day Mars. Still a thin atmosphere that people cannot breathe. Stripped during the 3.9 Gya near miss, then rebuilt by long-lived Tharsis and Olympus Mons outgassing and held better by the weak magnetic field (~0.2× Earth's). People still live under domes. Surface frost forms as CO2 frost on top of water snow.</td></tr>
-    <tr><td>Valles Marineris</td><td>About twice as wide as the real canyon (~400 km typical, much wider at its central basins), still ~4,000 km long and up to ~7 km deep. The near-miss tides helped rip it wider. Splits into three parallel ESE troughs east of Tharsis and drains into the eastern lowland seas. Filled with ice: a frozen canyon floor with glaciers running down the walls.</td></tr>
-    <tr><td>Seas &amp; water</td><td>Mostly ice-lidded seas across the northern outflow lowlands (Acidalia–Chryse), southern outflow basin (Argyre–Erythraeum), northern lowland lakes (Utopia), and a large new central inland sea. In summer the edges of these seas melt into seasonal fringes of open water, while their interiors stay ice-capped. The flooded Hellas basin holds liquid brine, the likeliest persistent liquid on Mars.</td></tr>
+    <tr><td>Valles Marineris</td><td>About twice as wide as the real canyon (~400 km typical, much wider at its central basins), still ~4,000 km long and up to ~7 km deep. The near-miss tides helped rip it wider. Splits into three parallel ESE troughs east of Tharsis and joins the ice sheets in the eastern lowland basins. Filled with ice: a frozen canyon floor with glaciers running down the walls.</td></tr>
+    <tr><td>Ice &amp; basins</td><td>Ice-filled basins and ice sheets across the northern outflow lowlands (Acidalia–Chryse), southern outflow basin (Argyre–Erythraeum), northern lowlands (Utopia), and a large central basin. The ice remains frozen year-round. Hellas is also an ice-filled basin. At most, small puddles of slushy ice can occur.</td></tr>
     <tr><td>Volcanism</td><td>Tharsis volcanic cluster and Olympus Mons stayed volcanically active for a long while after the capture, fed by tidal heating, supplying the outgassing that rebuilt the atmosphere.</td></tr>
     <tr><td>Moons &amp; impacts</td><td>No moons remain in orbit. Phobos (~22 km) was shredded during the near-miss pass and rained down on Mars as hundreds of impacts, leaving widespread impact-melt glassing. Deimos was slung into Enyo. Leftover junk at the Lagrange points is encounter debris, mostly Phobos's remains.</td></tr>
     <tr><td>Tectonics</td><td>Carries its own east–west tidal compression ridges matching Enyo's, formed when the close pass stressed both crusts and altered Mars's spin.</td></tr>
@@ -110,58 +110,58 @@ const PLACES = [
   },
   {
     id: "hellas-basin",
-    name: "Flooded Hellas Basin",
+    name: "Hellas Basin",
     kind: "brine",
     lon: 72,
     lat: -43,
     coords: "43°S, 72°E",
-    surfaceState: "Ice-rimmed deep oval basin holding liquid brine, the likeliest persistent liquid on Mars.",
+    surfaceState: "Deep oval basin filled with water ice, with at most slushy ice puddles.",
     elevation: "Down to -8 km floor",
-    notes: "Deepest impact basin on Mars, and it holds liquid brine. Higher basal pressure and geothermal warmth at the floor make Hellas the likeliest place for liquid to persist."
+    notes: "Deepest impact basin on Mars. Hellas is filled with ice year-round, with at most slushy ice puddles."
   },
   {
     id: "mid-sea",
-    name: "Central inland sea",
+    name: "Central ice-filled basin",
     kind: "sea",
     lon: 82,
     lat: 2,
     coords: "22°S to 26°N, 62°E to 102°E",
-    surfaceState: "Mostly ice-lidded inland sea with fractured pressure ridges and darker shoreline leads.",
+    surfaceState: "Continuous ice sheet with fractured pressure ridges and ice extending to the basin margins.",
     elevation: "-3.5 km basin floor",
-    notes: "Large equatorial-to-subtropical sea across the eastern hemisphere (draft name not set in canon). Fed by ancient wet-era valley networks before the 3.9 Gya encounter. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."
+    notes: "Large equatorial-to-subtropical ice-filled basin across the eastern hemisphere (draft name not set in canon). Fed by ancient wet-era valley networks before the 3.9 Gya encounter. The ice stays frozen through the year, with at most slushy ice puddles."
   },
   {
     id: "ne-sea",
-    name: "Northern outflow sea (Acidalia–Chryse)",
+    name: "Northern outflow basin (Acidalia–Chryse)",
     kind: "sea",
     lon: -26,
     lat: 42,
     coords: "18°N to 64°N, 55°W to 22°E",
-    surfaceState: "Broad ice-lidded lowland sea with fractured sea-ice plates and seasonal CO2 frost over water ice.",
+    surfaceState: "Broad lowland ice sheet with fractured ice and seasonal CO2 frost over water ice.",
     elevation: "-4.5 km lowland plain",
-    notes: "Receives the northern outflow from the Valles Marineris system and connects across the prime meridian into the northern lowlands. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."
+    notes: "Receives the northern outflow from the Valles Marineris system and connects across the prime meridian into the northern lowlands. The ice stays frozen through the year, with at most slushy ice puddles."
   },
   {
     id: "se-sea",
-    name: "Southern outflow sea (Argyre–Erythraeum)",
+    name: "Southern outflow basin (Argyre–Erythraeum)",
     kind: "sea",
     lon: -38,
     lat: -32,
     coords: "8°S to 55°S, 65°W to 25°E",
-    surfaceState: "Ice-lidded basin sea where the main Valles Marineris glacial troughs empty.",
+    surfaceState: "Ice-filled basin where the main Valles Marineris glacial troughs empty.",
     elevation: "-4.2 km basin floor",
-    notes: "Broad flooded lowlands southeast of Valles Marineris, retaining thick layered ice and ancient delta deposits from Mars's wet early era. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."
+    notes: "Broad ice-filled lowlands southeast of Valles Marineris, retaining thick layered ice and ancient delta deposits from Mars's wet early era. The ice stays frozen through the year, with at most slushy ice puddles."
   },
   {
     id: "utopia-lakes",
-    name: "Northern lowland lakes",
+    name: "Frozen northern lowland lakes",
     kind: "sea",
     lon: 88,
     lat: 48,
     coords: "34°N to 64°N, 55°E to 125°E",
-    surfaceState: "Scattered interconnected ice-lidded lakes and frozen marsh plains.",
+    surfaceState: "Scattered interconnected ice-filled lakes and frozen marsh plains.",
     elevation: "-4.0 km lowland floor",
-    notes: "Shallow ice-capped basins across the northern plains, bordered by CO2 frost over water snow toward the polar cap. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."
+    notes: "Shallow ice-filled basins across the northern plains, bordered by CO2 frost over water snow toward the polar cap. The ice stays frozen through the year, with at most slushy ice puddles."
   },
   {
     id: "north-cap",
@@ -370,10 +370,10 @@ function sampleMars(lon, lat) {
     summitIce = Math.max(summitIce, smoothstep(0.62, 0.38, dOly + (nFine - 0.5) * 0.12));
   }
 
-  // 4. Flooded basins & ice-lidded seas (domain-warped for organic fractal coastlines!)
-  let seaMask = 0, seaRegion = 0, brine = 0;
+  // 4. Ice-filled basins & ice sheets (domain-warped for organic fractal coastlines!)
+  let seaMask = 0, seaRegion = 0;
 
-  // (a) Flooded Hellas Basin (+72°E, -43°S) — oval ancient impact basin with natural shoreline detail
+  // (a) Hellas Basin (+72°E, -43°S) — oval ancient impact basin with natural shoreline detail
   const dHellas = ellipDist(lon + (nCoast - 0.5) * 4.5, lat + (nCoast - 0.5) * 2.5, 72, -43, 21.5, 11.4) + (nFine - 0.5) * 0.1;
   if (dHellas < 1.35) {
     elev += Math.exp(-Math.pow((dHellas - 1.08) / 0.15, 2)) * 2.4;
@@ -381,11 +381,10 @@ function sampleMars(lon, lat) {
       elev -= (1 - smoothstep(0.0, 1.0, dHellas)) * 9.5;
       seaMask = Math.max(seaMask, 1 - smoothstep(0.86, 1.0, dHellas));
       seaRegion = 4;
-      brine = smoothstep(0.74, 0.20, dHellas + (nFine - 0.5) * 0.16);
     }
   }
 
-  // (b) Central inland sea (+62°..+102°E, -22°S..+26°N) — ONE smooth continuous arch shape + organic coastline warp!
+  // (b) Central ice-filled basin (+62°..+102°E, -22°S..+26°N) — ONE smooth continuous arch shape + organic coastline warp!
   const mLon = wrapLon(lon - 82 + (nCoast - 0.5) * 6.5 + (nLarge - 0.5) * 5.0);
   const mLat = lat - 2 + (nCoast - 0.5) * 5.5 + (nMed - 0.5) * 4.0;
   // Continuous superellipse-arch: narrower smoothly toward north, wider toward south, zero step discontinuity
@@ -549,7 +548,7 @@ function sampleMars(lon, lat) {
   else if (glass > 0.35) region = 11;
   else if (ridge > 0.32) region = 12;
 
-  return { elev, region, iceLid: seaMask, brine, canyonIce, glacier, volcano, summitIce, polarIce, frost, glass, ridge, valley, albedo, iceCrack };
+  return { elev, region, iceLid: seaMask, canyonIce, glacier, volcano, summitIce, polarIce, frost, glass, ridge, valley, albedo, iceCrack };
 }
 
 function topoColor(elev, isWater, isCanyonIce) {
@@ -574,7 +573,7 @@ function buildWorldAt(TW, TH) {
   const geology = new Uint8ClampedArray(n * 4);
   const region = new Uint8Array(n);
   const elev = new Float32Array(n);
-  const iceLidArr = new Float32Array(n), brineArr = new Float32Array(n), canyonIceArr = new Float32Array(n);
+  const iceLidArr = new Float32Array(n), canyonIceArr = new Float32Array(n);
   const glacierArr = new Float32Array(n), volcanoArr = new Float32Array(n), summitIceArr = new Float32Array(n);
   const polarIceArr = new Float32Array(n), frostArr = new Float32Array(n), glassArr = new Float32Array(n);
   const ridgeArr = new Float32Array(n), valleyArr = new Float32Array(n), albedoArr = new Float32Array(n);
@@ -587,7 +586,7 @@ function buildWorldAt(TW, TH) {
       const idx = y * TW + x;
       const s = sampleMars(lon, lat);
       elev[idx] = s.elev; region[idx] = s.region;
-      iceLidArr[idx] = s.iceLid; brineArr[idx] = s.brine; canyonIceArr[idx] = s.canyonIce;
+      iceLidArr[idx] = s.iceLid; canyonIceArr[idx] = s.canyonIce;
       glacierArr[idx] = s.glacier; volcanoArr[idx] = s.volcano; summitIceArr[idx] = s.summitIce;
       polarIceArr[idx] = s.polarIce; frostArr[idx] = s.frost; glassArr[idx] = s.glass;
       ridgeArr[idx] = s.ridge; valleyArr[idx] = s.valley; albedoArr[idx] = s.albedo;
@@ -606,7 +605,7 @@ function buildWorldAt(TW, TH) {
       const shade = clamp(1.0 + (-gx * 0.55 - gy * 0.55) * 0.16, 0.62, 1.32);
 
       const e = elev[idx], reg = region[idx];
-      const iceLid = iceLidArr[idx], brine = brineArr[idx], cIce = canyonIceArr[idx];
+      const iceLid = iceLidArr[idx], cIce = canyonIceArr[idx];
       const glac = glacierArr[idx], volc = volcanoArr[idx], sIce = summitIceArr[idx];
       const pIce = polarIceArr[idx], fr = frostArr[idx], gl = glassArr[idx];
       const rid = ridgeArr[idx], val = valleyArr[idx], alb = albedoArr[idx];
@@ -621,17 +620,15 @@ function buildWorldAt(TW, TH) {
       if (volc > 0.05) col = mixRgb(col, [122, 30, 22], volc * 0.8);
       if (gl > 0.08) col = mixRgb(col, [58, 44, 48], gl * 0.55);
 
-      // Organic fractured sea-ice plates over dark deep water (zero regular grid!)
+      // Organic fractured ice sheets
       if (iceLid > 0.05) {
         const paleIce = [152, 206, 218];
         const thickIce = [208, 234, 242];
         const darkLead = [24, 82, 98];
-        const hellasBrine = [18, 114, 134];
         let seaCol = mixRgb(paleIce, thickIce, smoothstep(0.35, 0.78, ic));
-        // Dark pressure leads along fracture lines and shoreline edges
+        // Darker fractures and basin margins
         const lead = smoothstep(0.84, 0.96, ic) * 0.55 + smoothstep(0.92, 0.30, iceLid) * 0.6;
         seaCol = mixRgb(seaCol, darkLead, clamp(lead, 0, 0.85));
-        if (brine > 0.05) seaCol = mixRgb(seaCol, hellasBrine, brine * 0.76);
         col = mixRgb(col, seaCol, clamp(iceLid * 1.15, 0, 1));
       }
 
@@ -656,8 +653,7 @@ function buildWorldAt(TW, TH) {
 
       const gray = col[0] * 0.32 + col[1] * 0.46 + col[2] * 0.22;
       let gCol = [gray * 0.72 + 42, gray * 0.62 + 34, gray * 0.55 + 30];
-      if (reg === 4) gCol = mixRgb(gCol, [24, 168, 186], 0.68);
-      else if (reg === 1 || reg === 2 || reg === 3 || reg === 5) gCol = mixRgb(gCol, [86, 178, 206], 0.58);
+      if (reg === 1 || reg === 2 || reg === 3 || reg === 4 || reg === 5) gCol = mixRgb(gCol, [86, 178, 206], 0.58);
       else if (reg === 6) gCol = mixRgb(gCol, [118, 224, 240], 0.75);
       else if (reg === 7 || reg === 8) gCol = mixRgb(gCol, [196, 52, 42], 0.68);
       else if (reg === 9 || reg === 10) gCol = mixRgb(gCol, [232, 242, 248], 0.72);
@@ -717,11 +713,11 @@ function infoFromPoint(lon, lat) {
   const eStr = (e >= 0 ? "+" : "") + e.toFixed(1) + " km";
   const coords = formatCoords(lon, lat);
   const map = {
-    1: ["Northern outflow sea (Acidalia–Chryse)", "Ice-lidded lowland sea", "Fractured water-ice lid over dark water, dusted with seasonal CO2 frost.", "Flooded northern lowland basin fed by outflow from the Valles Marineris system. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."],
-    2: ["Southern outflow sea (Argyre–Erythraeum)", "Ice-lidded lowland sea", "Thick ice-lidded basin sea at the eastern outlet of Valles Marineris.", "Broad flooded basin southeast of the canyon troughs, preserving delta deposits from Mars's wet early era. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."],
-    3: ["Central inland sea", "Ice-lidded inland sea", "Ice-lidded equatorial sea with shoreline leads and pressure ridges.", "Large mid-disc sea in the eastern hemisphere (draft name not set in canon). In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."],
-    4: ["Flooded Hellas Basin", "Brine basin (deepest on Mars)", "Ice-lidded rim surrounding liquid brine at the deep floor.", "Deepest impact basin on Mars. Hellas holds liquid brine; higher basal pressure and residual heat make it the likeliest place for liquid to persist."],
-    5: ["Northern lowland lakes", "Ice-lidded lake belt", "Scattered interconnected ice-lidded lakes across the northern plains.", "Shallow frozen basins bordering the northern cap, with CO2 frost over water snow. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."],
+    1: ["Northern outflow basin (Acidalia–Chryse)", "Ice-filled lowland basin", "Fractured water-ice sheet, dusted with seasonal CO2 frost.", "Ice-filled northern lowland basin at the receiving end of the outflow channels from the Valles Marineris system. The ice stays frozen through the year, with at most slushy ice puddles."],
+    2: ["Southern outflow basin (Argyre–Erythraeum)", "Ice-filled lowland basin", "Thick ice sheet filling the basin at the eastern outlet of Valles Marineris.", "Broad ice-filled basin southeast of the canyon troughs, preserving delta deposits from Mars's wet early era. The ice stays frozen through the year, with at most slushy ice puddles."],
+    3: ["Central ice-filled basin", "Ice-filled inland basin", "Equatorial ice sheet with pressure ridges, frozen to the margins of the basin.", "Large mid-disc ice-filled basin in the eastern hemisphere (draft name not set in canon). The ice stays frozen through the year, with at most slushy ice puddles."],
+    4: ["Hellas Basin", "Ice-filled basin (deepest on Mars)", "Water-ice sheet covering the whole basin, with at most slushy ice puddles.", "Deepest impact basin on Mars. Hellas is filled with ice year-round, with at most slushy ice puddles."],
+    5: ["Frozen northern lowland lakes", "Frozen lake belt", "Scattered interconnected ice-filled lakes across the northern plains.", "Shallow frozen basins bordering the northern cap, with CO2 frost over water snow. The ice stays frozen through the year, with at most slushy ice puddles."],
     6: ["Valles Marineris (doubled)", "Glaciated tectonic canyon", "Frozen canyon floor with glaciers streaming down the terraced walls.", "Roughly 2× real Mars width (~400 km typical, wider at central basins), ~4,000 km long, up to ~7 km deep."],
     7: ["Tharsis volcanic cluster", "Volcanic province", "Dark basaltic shields, caldera vents, and high-elevation CO2 frost over water snow.", "Remained volcanically active long after capture due to tidal heating; outgassing rebuilt Mars's atmosphere to ~0.1 atm."],
     8: ["Olympus Mons", "Giant shield volcano", "Massive basalt shield with basal scarp and bright summit glacier / CO2-frost cap.", "Stayed volcanically active long after the 3.9 Gya encounter, fed by tidal heating."],
@@ -787,32 +783,32 @@ function hitPlace(clientX, clientY) {
 
 function renderLegend() {
   const items = state.layer === "topo" ? [
-    ["#0c2a44", "Deep flooded basin (-8 to -4 km)"], ["#348a9e", "Shallow flooded shelf (-4 to -1 km)"],
+    ["#0c2a44", "Deep ice-filled basin (-8 to -4 km)"], ["#348a9e", "Shallow ice-covered shelf (-4 to -1 km)"],
     ["#6ec6d6", "Ice-filled Valles Marineris (-7 km)"], ["#b28250", "Martian highlands (+1 to +4 km)"],
     ["#883e2c", "Volcanic rises & compression ridges (+5 to +14 km)"], ["#f2eee8", "Olympus & Tharsis summits (+15 to +21 km)"]
   ] : state.layer === "geology" ? [
-    ["#56b2ce", "Ice-lidded seas & northern lakes (open edges in summer)"], ["#18a8ba", "Flooded Hellas Basin with liquid brine"],
+    ["#56b2ce", "Ice-filled basins & ice sheets (including Hellas and northern lakes)"],
     ["#76e0f0", "Doubled Valles Marineris glacial troughs"], ["#c4342a", "Tharsis / Olympus volcanic province"],
     ["#9456a8", "Phobos impact-melt glassing fields"], ["#da9a34", "Tidal compression ridge belts"], ["#e8f2f8", "Polar ice caps"]
   ] : [
     ["#b85c32", "Rusty ochre & basaltic highlands"], ["#7c221a", "Tharsis / Olympus volcanic shields"],
-    ["#a6d6e0", "Ice-lidded seas & northern lakes (open edges in summer)"], ["#147688", "Flooded Hellas liquid brine floor"],
+    ["#a6d6e0", "Ice-filled basins & ice sheets (including Hellas and northern lakes)"],
     ["#7ed8e6", "Frozen Valles Marineris floor & wall glaciers"], ["#e8f2f8", "Polar ice caps & CO2 frost over water snow"],
     ["#3e3034", "Phobos impact-melt glassing"]
   ];
   document.getElementById("legend").innerHTML = items.map(([c, l]) =>
     '<span class="legend-item"><span class="swatch" style="background:' + c + '"></span>' + l + '</span>'
   ).join("");
-  document.getElementById("hint").textContent = "Drag to " + (state.proj === "globe" ? "rotate the globe" : "shift the central meridian") + ". Click any marker, sea, canyon, or highland to inspect it.";
+  document.getElementById("hint").textContent = "Drag to " + (state.proj === "globe" ? "rotate the globe" : "shift the central meridian") + ". Click any marker, ice sheet, canyon, or highland to inspect it.";
 }
 
 function renderInspector() {
   const sp = PLACES.find(p => p.id === state.selected);
-  const info = sp ? { title: sp.name, kind: "Draft marker (" + sp.kind + ")", coords: sp.coords, elevation: sp.elevation, surfaceState: sp.surfaceState, notes: sp.notes }
+  const info = sp ? { title: sp.name, kind: "Draft marker (" + (sp.kind === "brine" || sp.kind === "sea" ? "ice-filled basin" : sp.kind) + ")", coords: sp.coords, elevation: sp.elevation, surfaceState: sp.surfaceState, notes: sp.notes }
     : state.picked || {
       title: "Mars (Twin of Enyo)", kind: "Planet overview",
-      coords: "Click any feature, sea, canyon, or marker to inspect", elevation: "-8 km to +21 km",
-      surfaceState: "Rusty highlands, ice-lidded lowland seas with seasonal open water along their edges in summer, glaciated doubled Valles Marineris, CO2 frost over water snow, and liquid brine in Hellas.",
+      coords: "Click any feature, ice sheet, canyon, or marker to inspect", elevation: "-8 km to +21 km",
+      surfaceState: "Rusty highlands, ice-filled basins and ice sheets, glaciated doubled Valles Marineris, CO2 frost over water snow, and ice-filled Hellas.",
       notes: "Captured with Enyo about 3.9 billion years ago. Thin atmosphere at ~0.1 atm (about 15× real Mars), rebuilt by Tharsis and Olympus outgassing and retained by the weak ~0.2× Earth magnetic field. The air is not breathable, and people live under domes. Mars has no moons left in orbit."
     };
   document.getElementById("inspector").innerHTML =
@@ -837,11 +833,11 @@ function draw() {
     { text: "Tharsis cluster", lon: -105, lat: -25, size: 13, strong: true },
     { text: "Olympus Mons", lon: -134, lat: 27, size: 12, strong: true },
     { text: "Valles Marineris", lon: -70, lat: -10, size: 13, strong: true },
-    { text: "Central inland sea", lon: 82, lat: 4, size: 13, strong: true },
+    { text: "Central ice-filled basin", lon: 82, lat: 4, size: 13, strong: true },
     { text: "Hellas Basin", lon: 72, lat: -43, size: 13, strong: true },
     { text: "Acidalia–Chryse", lon: -24, lat: 46, size: 11, strong: false },
     { text: "Argyre–Erythraeum", lon: -32, lat: -35, size: 11, strong: false },
-    { text: "Northern lakes", lon: 88, lat: 50, size: 11, strong: false }
+    { text: "Northern frozen lakes", lon: 88, lat: 50, size: 11, strong: false }
   ];
   const drawMarker = (x, y, p) => {
     const isSel = state.selected === p.id, isHov = state.hover === p.id;
