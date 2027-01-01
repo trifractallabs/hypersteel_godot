@@ -76,7 +76,14 @@ Mars is a close companion, doubly tidally locked with Enyo so that each hangs fi
 
 Pop ~0.5B in interlocking cities. People have kept a tiny foothold on Enyo since the **2010s (201x)**: small early outposts and survey and seeding crews, from when getting off-world was still rare and expensive. Mass settlement into the interlocking cities took off once the **space elevator** was built and getting off-world became commonplace. Titan is the posting everyone hates. Enyo is the posting people extend.
 
-**OPEN QUESTION — space elevator under the double lock:** With a shared day of about 6.6 Earth days, a normal equatorial space elevator on Enyo does not work, because the stationary orbit would sit out at about Mars's distance. One possible alternative is a tether about 140,000 km long between Enyo and Mars, anchored at Enyo's sub-Mars point. This is left open for decision. The space-elevator, faction, and settlement-timeline claims are unchanged until then.
+**Space elevators** *(locked revision)*: With a shared day of about 6.6 Earth days, a normal equatorial space elevator on Enyo would not work, because the stationary orbit would sit out at about Mars's distance. Under the double lock, Enyo has two elevator sites, and Mars has one.
+1. **Sub-Mars tether:** anchored at Enyo's sub-Mars point (0°, 0°), in the Eclipse Sea. It runs ~140,000 km to Mars's sub-Enyo point and is the only direct bridge between the two planets.
+2. **Anti-Mars elevator:** anchored at 180° on Enyo's equator. This long elevator reaches outward past the far-side balance point, the Enyo–Mars L3 (roughly 150,000 km out), to a counterweight. It uses the same concept as proposed lunar far-side elevators.
+3. **Mars short elevator:** anchored at Mars's anti-Enyo point. It runs through the Enyo–Mars L2 beyond Mars, roughly 50,000 km from Mars. It is cheap because of Mars's weak gravity. The anchor sits around real Mars's 180° longitude, between the Elysium and Tharsis/Amazonis volcanic regions.
+
+All three cross Enyo's brutal radiation belts and need heavy shielding.
+
+> **OPEN REVIEW — faction claims and equatorial crossings:** The existing faction text that ties claims to multiple equatorial continent crossings may need revisiting. The two continents sit at about ±80° longitude, while Enyo's elevators are at 0° and 180°. The existing faction and settlement text is unchanged pending review.
 
 Settlement politics were messier than the Moon's clean treaty split: continents ended up divided between countries. **Europa**, formed from the EU and the collapse-era Europe+Prussia compact as a Euro-Med EU-like treaty bloc (Germany/Prussia, France, Spain, Portugal, Morocco, Poland, and potentially the Ottomans), took one continent. Europa is not to be confused with Jupiter's moon. North China tried to claim the same continent America and South China wanted. Bioprinters matured around ~2100, just ahead of settlement, and fed Enyo's public reprint infrastructure.
 
