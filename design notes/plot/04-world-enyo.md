@@ -48,9 +48,16 @@ Olympus Mons stayed volcanically active for a long while afterward, fed by the t
 
 Mars's core is cool but not dead cold. It is mostly solidified, with a little liquid left, which gives Mars a weak magnetic field of about 0.2× Earth's. The interior is still cool enough for much deeper mining than on Earth.
 
-Present-day Mars has a surface pressure of about **0.1 atm**, roughly 15× that of real present-day Mars. It is still a thin atmosphere, rebuilt by Tharsis and Olympus Mons outgassing after the 3.9 Gya encounter and held better than before by the weak magnetic field (~0.2× Earth's). People cannot breathe it directly. Even at ~0.1 atm, people still live under domes.
+**Martian atmosphere:** Present-day Mars has a surface pressure of about **0.3 atm**, roughly 50× that of real present-day Mars. It was rebuilt after the 3.9 Gya encounter stripped the earlier atmosphere, and three sources sustain it:
+- **Volcanic outgassing** from Tharsis and Olympus Mons.
+- **Part-time shelter inside Enyo's magnetosphere.** Mars sits near the magnetopause and dips into Enyo's magnetotail once per ~6.6-day cycle, so its air is stripped away more slowly. Mars's own weak magnetic field (~0.2× Earth's) also helps it retain air better than before.
+- **Gas captured from Enyo.** Right after the capture, Mars caught a large outflow from young Enyo's thick envelope, and it has continued to capture a trickle of gas ever since. A real analog is Charon catching methane escaping from Pluto.
 
-Present-day Mars has **ice-filled basins and ice sheets**. The ice remains frozen year-round, with no liquid seas. Hellas is an **ice-filled basin**. At most, small puddles of slushy ice can occur.
+The air is mostly volcanic CO2, with a substantial share of nitrogen and methane from Enyo. Mars cannot hold onto hydrogen or helium, so any of those gases it captured have escaped. Sunlight converts the methane into an orange-brown haze and reddish surface deposits, making Mars redder and hazier than real Mars. Surface frost forms as CO2 frost on top of water snow. The air is not breathable, and people live under domes and wear suits outside.
+
+**Mars-driven aurora on Enyo:** When Mars is in Enyo's magnetotail, at midnight on Enyo's near side, gas leaking from Mars's atmosphere feeds plasma into Enyo's magnetosphere, much as Io does for Jupiter. This lights an auroral spot on Enyo.
+
+Present-day Mars is still cold and has **ice-filled basins and ice sheets**. The ice remains frozen year-round, with no liquid seas. Hellas is an **ice-filled basin**. At most, small puddles of slushy ice can occur, perhaps slightly more of them in summer.
 
 Mars's big valley, the Valles Marineris equivalent, is about twice as wide as the real one: roughly 400 km across a typical stretch and much wider at its central basins, still about 4,000 km long and up to about 7 km deep. The near-miss tides helped rip it wider. It is filled with ice — a frozen canyon floor with glaciers running down the walls — since it did not all boil off when the atmosphere was stripped. Map files: `design notes/plot/maps/mars/` holds 2048×1024 equirectangular PNGs of the Surface & Ice, Topography, and Geology layers (`mars-surface.png`, `mars-topography.png`, `mars-geology.png`), plus a standalone interactive map, `mars-map.html`, with the flat and 3D globe views.
 
@@ -59,7 +66,7 @@ Climate & geography: **wet planet — no deserts.** Polar ice caps extend to rou
 
 **Weather cycle:** Enyo's weather runs on its long ~6.6-day day. The Coriolis effect is weak, so there are fewer jet streams and hurricanes, and air flows mostly from the afternoon side toward the night side. A storm line travels around the planet along the terminator every ~6.6 days. A thick cloud deck forms under the midday sun. Sea breezes build into multi-day monsoons, with big thunderstorms on the 2nd–3rd afternoon, and strong downslope winds blow off the mountains at night.
 
-Mars is a close companion, doubly tidally locked with Enyo so that each hangs fixed in the other's near-side sky: still a suit world (~0.1 atm, about 15× real Mars). Ice, caves, tidal heat. No Phobos or Deimos remain in orbit (Phobos was shredded and fell onto Mars; Deimos was slung into Enyo); junk at the Lagrange points is leftover debris from the encounter, mostly Phobos's remains. Ceres is doubled because it is Enyo's left-behind moon, stripped away by the Jupiter pass, and it is icier than Enyo.
+Mars is a close companion, doubly tidally locked with Enyo so that each hangs fixed in the other's near-side sky: still a suit world (~0.3 atm, about 50× real Mars). Ice, caves, tidal heat. No Phobos or Deimos remain in orbit (Phobos was shredded and fell onto Mars; Deimos was slung into Enyo); junk at the Lagrange points is leftover debris from the encounter, mostly Phobos's remains. Ceres is doubled because it is Enyo's left-behind moon, stripped away by the Jupiter pass, and it is icier than Enyo.
 
 Pop ~0.5B in interlocking cities. People have kept a tiny foothold on Enyo since the **2010s (201x)**: small early outposts and survey and seeding crews, from when getting off-world was still rare and expensive. Mass settlement into the interlocking cities took off once the **space elevator** was built and getting off-world became commonplace. Titan is the posting everyone hates. Enyo is the posting people extend.
 
