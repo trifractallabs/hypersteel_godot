@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mars — Planetary Cartography Draft</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0e1016; color: #e8e6e0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 22px; margin: 0; }
+  h2 { font-size: 16px; margin: 18px 0 6px; }
+  p { margin: 0; color: #b9b7b1; line-height: 1.5; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .label { color: #a3a19b; font-size: 13px; }
+  .seg { display: inline-flex; border: 1px solid #343844; border-radius: 8px; overflow: hidden; }
+  .seg button { background: #171a22; color: #c9c7c1; border: 0; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid #343844; }
+  .seg button.on { background: #5a2c24; color: #f4f1ea; }
+  label.toggle { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: #c9c7c1; cursor: pointer; }
+  button.quiet { background: transparent; color: #c9c7c1; border: 1px solid #343844; border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  button.quiet:hover { border-color: #626878; }
+  #wrap { width: 100%; }
+  canvas { width: 100%; display: block; touch-action: none; border-radius: 8px; border: 1px solid #343844; }
+  #legend { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; color: #b9b7b1; font-size: 12px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; border: 1px solid #343844; display: inline-block; }
+  #inspector { border-top: 1px solid #262a34; padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  #inspector .title { font-size: 17px; font-weight: 600; }
+  #inspector .kind, #inspector .notes { color: #a3a19b; font-size: 13px; }
+  #inspector .line { font-size: 14px; line-height: 1.45; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td { border-top: 1px solid #262a34; padding: 6px 8px; vertical-align: top; }
+  td:first-child { color: #a3a19b; white-space: nowrap; width: 170px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mars — Planetary Cartography Draft</h1>
+  <p>Draft map of Mars, captured in binary orbit with Enyo about 3.9 billion years ago, showing its ice-lidded lowland seas, doubled glacial Valles Marineris, long-active Tharsis and Olympus volcanoes, and flooded Hellas brine basin.</p>
+  <div class="row">
+    <span class="label">Projection</span>
+    <span class="seg"><button data-proj="equirect">Equirectangular</button><button data-proj="globe">3D Globe</button></span>
+    <span class="label">Layer</span>
+    <span class="seg"><button data-layer="surface">Surface &amp; Ice</button><button data-layer="topo">Topography</button><button data-layer="geology">Geology</button></span>
+  </div>
+  <div class="row">
+    <label class="toggle"><input type="checkbox" id="grid"> Grid</label>
+    <label class="toggle"><input type="checkbox" id="places"> Feature markers</label>
+    <label class="toggle" id="termWrap"><input type="checkbox" id="terminator"> Terminator lighting</label>
+    <button class="quiet" id="btnTharsis">Tharsis / Valles</button>
+    <button class="quiet" id="btnHellas">Hellas / New Sea</button>
+    <button class="quiet" id="reset">Reset view</button>
+  </div>
+  <div id="wrap"><canvas id="map"></canvas></div>
+  <div id="legend"></div>
+  <p id="hint"></p>
+  <div id="inspector"></div>
+
+  <h2>Planetary parameters</h2>
+  <table>
+    <tr><td>Twin &amp; capture timing</td><td>Captured into binary orbit with Enyo as the Twins about 3.9 billion years ago, as part of the giant-planet upheaval behind the Late Heavy Bombardment. Before the near miss, Mars had a wet, possibly habitable early era with rivers, lakes, and deltas; the hyperbolic near-miss pass ended it by stripping Mars's atmosphere and ripping up both surfaces.</td></tr>
+    <tr><td>Core &amp; magnetic field</td><td>Cool, but not dead cold: mostly solidified with a little liquid left, giving Mars a weak magnetic field of about 0.2× Earth's. The interior is still cool enough for much deeper mining than on Earth.</td></tr>
+    <tr><td>Atmosphere</td><td>Thicker than real Mars, though still a suit world. Stripped during the 3.9 Gya near miss, then rebuilt by long-lived Tharsis and Olympus Mons outgassing and held better by the ~0.2× magnetic field. Surface frost forms as CO2 frost on top of water snow. Exact surface pressure is provisional and not yet locked.</td></tr>
+    <tr><td>Valles Marineris</td><td>About twice as wide as the real canyon (~400 km typical, much wider at its central basins), still ~4,000 km long and up to ~7 km deep. The near-miss tides helped rip it wider. Splits into three parallel ESE troughs east of Tharsis and drains into the eastern lowland seas. Filled with ice: a frozen canyon floor with glaciers running down the walls.</td></tr>
+    <tr><td>Seas &amp; water</td><td>Mostly ice-lidded seas across the northern outflow lowlands (Acidalia–Chryse), southern outflow basin (Argyre–Erythraeum), northern lowland lakes (Utopia), and a large new central inland sea. The flooded Hellas basin is the likeliest spot on Mars for liquid brine beneath and along its ice lid.</td></tr>
+    <tr><td>Volcanism</td><td>Tharsis volcanic cluster and Olympus Mons stayed volcanically active for a long while after the capture, fed by tidal heating, supplying the outgassing that rebuilt the atmosphere.</td></tr>
+    <tr><td>Moons &amp; impacts</td><td>No moons remain in orbit. Phobos (~22 km) was shredded during the near-miss pass and rained down on Mars as hundreds of impacts, leaving widespread impact-melt glassing. Deimos was slung into Enyo. Leftover junk at the Lagrange points is encounter debris, mostly Phobos's remains.</td></tr>
+    <tr><td>Tectonics</td><td>Carries its own east–west tidal compression ridges matching Enyo's, formed when the close pass stressed both crusts and altered Mars's spin.</td></tr>
+  </table>
+</main>
+<script>
+(() => {
+
+const DEG = Math.PI / 180;
+
+const PLACES = [
+  {
+    id: "tharsis-cluster",
+    name: "Tharsis volcanic cluster",
+    kind: "volcano",
+    lon: -105,
+    lat: -15,
+    coords: "15°S, 105°W",
+    surfaceState: "Dark basaltic shields, caldera vents, radial lava aprons, and high-altitude CO2 frost over water snow.",
+    elevation: "+10 to +16 km above datum",
+    notes: "Stayed volcanically active for a long while after the ~3.9 Gya capture, fed by tidal heating. Long-lived outgassing here and at Olympus Mons helped rebuild Mars's thicker-than-real atmosphere."
+  },
+  {
+    id: "olympus-mons",
+    name: "Olympus Mons",
+    kind: "volcano",
+    lon: -134,
+    lat: 18,
+    coords: "18°N, 134°W",
+    surfaceState: "Broad shield volcano with basal scarp and bright summit glacier / CO2-frost cap.",
+    elevation: "+21 km summit",
+    notes: "Remained active long after the near miss with Enyo, fed by tidal heating. Together with Tharsis, its outgassing replenished the atmosphere after the encounter stripped it."
+  },
+  {
+    id: "valles-marineris",
+    name: "Valles Marineris (doubled)",
+    kind: "canyon",
+    lon: -74,
+    lat: -16,
+    coords: "4°N to 26°S, 92°W to 48°W",
+    surfaceState: "Frozen canyon floor with glaciers flowing down the terraced walls; splits into three parallel ESE troughs.",
+    elevation: "Down to -7 km floor",
+    notes: "About twice as wide as real Mars (~400 km typical, much wider at central basins) and ~4,000 km long. Near-miss tides helped rip it wider; ice remained on the floor and walls instead of boiling off."
+  },
+  {
+    id: "hellas-basin",
+    name: "Flooded Hellas Basin",
+    kind: "brine",
+    lon: 72,
+    lat: -43,
+    coords: "43°S, 72°E",
+    surfaceState: "Ice-rimmed deep oval basin; likeliest spot on Mars for open or sub-ice liquid brine.",
+    elevation: "Down to -8 km floor",
+    notes: "Deepest impact basin on Mars. Higher basal pressure and geothermal warmth at the floor make Hellas the primary candidate for persistent liquid brine beneath and along its ice lid."
+  },
+  {
+    id: "mid-sea",
+    name: "Central inland sea",
+    kind: "sea",
+    lon: 82,
+    lat: 2,
+    coords: "22°S to 26°N, 62°E to 102°E",
+    surfaceState: "Mostly ice-lidded inland sea with fractured pressure ridges and darker shoreline leads.",
+    elevation: "-3.5 km basin floor",
+    notes: "Large equatorial-to-subtropical sea across the eastern hemisphere (draft name not set in canon). Fed by ancient wet-era valley networks before the 3.9 Gya encounter."
+  },
+  {
+    id: "ne-sea",
+    name: "Northern outflow sea (Acidalia–Chryse)",
+    kind: "sea",
+    lon: -26,
+    lat: 42,
+    coords: "18°N to 64°N, 55°W to 22°E",
+    surfaceState: "Broad ice-lidded lowland sea with fractured sea-ice plates and seasonal CO2 frost over water ice.",
+    elevation: "-4.5 km lowland plain",
+    notes: "Receives the northern outflow from the Valles Marineris system and connects across the prime meridian into the northern lowlands."
+  },
+  {
+    id: "se-sea",
+    name: "Southern outflow sea (Argyre–Erythraeum)",
+    kind: "sea",
+    lon: -38,
+    lat: -32,
+    coords: "8°S to 55°S, 65°W to 25°E",
+    surfaceState: "Ice-lidded basin sea where the main Valles Marineris glacial troughs empty.",
+    elevation: "-4.2 km basin floor",
+    notes: "Broad flooded lowlands southeast of Valles Marineris, retaining thick layered ice and ancient delta deposits from Mars's wet early era."
+  },
+  {
+    id: "utopia-lakes",
+    name: "Northern lowland lakes",
+    kind: "sea",
+    lon: 88,
+    lat: 48,
+    coords: "34°N to 64°N, 55°E to 125°E",
+    surfaceState: "Scattered interconnected ice-lidded lakes and frozen marsh plains.",
+    elevation: "-4.0 km lowland floor",
+    notes: "Shallow ice-capped basins across the northern plains, bordered by CO2 frost over water snow toward the polar cap."
+  },
+  {
+    id: "north-cap",
+    name: "North polar ice cap",
+    kind: "polar",
+    lon: 20,
+    lat: 82,
+    coords: "74°N to 90°N",
+    surfaceState: "Layered water-ice sheet topped with seasonal CO2 frost.",
+    elevation: "+1 to +3 km ice dome",
+    notes: "Permanent water-ice cap with spiral wind-carved troughs and a bright surface layer of CO2 frost over water snow."
+  },
+  {
+    id: "phobos-glass",
+    name: "Phobos impact-melt glassing field",
+    kind: "glass",
+    lon: 142,
+    lat: -10,
+    coords: "Equatorial debris swath (~25°S to 25°N)",
+    surfaceState: "Dense swarm of impact craters with dark, vitreous impact-melt glass sheets and ejecta.",
+    elevation: "+1 to +3 km cratered highlands",
+    notes: "Phobos (~22 km) was shredded during the 3.9 Gya near miss with Enyo and rained down as hundreds of impacts across Mars, leaving widespread impact-melt glassing. Remaining debris sits at the Lagrange points."
+  },
+  {
+    id: "tidal-ridges",
+    name: "Tidal compression ridge belt",
+    kind: "ridge",
+    lon: -162,
+    lat: -4,
+    coords: "Equatorial highlands (band around 15°S to 15°N)",
+    surfaceState: "East–west crumpled basaltic thrust ridges with frost-dusted crests.",
+    elevation: "+4 to +7 km ridge crests",
+    notes: "Tidal compression ridges matching Enyo's, thrown up when the hyperbolic near-miss pass with Enyo ripped up both surfaces and altered Mars's spin."
+  },
+  {
+    id: "deep-mining",
+    name: "Deep-crust mining zone",
+    kind: "mining",
+    lon: 32,
+    lat: -18,
+    coords: "18°S, 32°E (representative highland access)",
+    surfaceState: "Cold, stable fractured highland crust with deep geothermal access.",
+    elevation: "+2.5 km highland plateau",
+    notes: "Mars's core is cool but not dead cold — mostly solidified with a little liquid left (~0.2× Earth's magnetic field). The cooler interior allows much deeper mining shafts than on Earth."
+  }
+];
+
+function wrapLon(lon) { return ((lon + 180) % 360 + 360) % 360 - 180; }
+function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+function smoothstep(a, b, x) { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function mixRgb(a, b, t) { const u = clamp(t, 0, 1); return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; }
+
+function hash3(ix, iy, iz) {
+  let n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(iz, 2147483647);
+  n = (n ^ (n >>> 13)) >>> 0;
+  n = Math.imul(n, 1274126177) >>> 0;
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+}
+
+function noise3(x, y, z) {
+  const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+  const fx = x - ix, fy = y - iy, fz = z - iz;
+  const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy), uz = fz * fz * (3 - 2 * fz);
+  const c000 = hash3(ix, iy, iz), c100 = hash3(ix + 1, iy, iz);
+  const c010 = hash3(ix, iy + 1, iz), c110 = hash3(ix + 1, iy + 1, iz);
+  const c001 = hash3(ix, iy, iz + 1), c101 = hash3(ix + 1, iy, iz + 1);
+  const c011 = hash3(ix, iy + 1, iz + 1), c111 = hash3(ix + 1, iy + 1, iz + 1);
+  const x00 = c000 + (c100 - c000) * ux, x10 = c010 + (c110 - c010) * ux;
+  const x01 = c001 + (c101 - c001) * ux, x11 = c011 + (c111 - c011) * ux;
+  return (x00 + (x10 - x00) * uy) * (1 - uz) + (x01 + (x11 - x01) * uy) * uz;
+}
+
+function fbm3(x, y, z, octaves) {
+  let sum = 0, amp = 0.5, freq = 1, norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    sum += amp * noise3(x * freq, y * freq, z * freq);
+    norm += amp; amp *= 0.5; freq *= 2.04;
+  }
+  return sum / norm;
+}
+
+function ridged3(x, y, z, octaves) {
+  let sum = 0, amp = 0.5, freq = 1, norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    const n = 1 - Math.abs(noise3(x * freq, y * freq, z * freq) * 2 - 1);
+    sum += amp * n * n;
+    norm += amp; amp *= 0.5; freq *= 2.06;
+  }
+  return sum / norm;
+}
+
+function segDist(lon, lat, lon1, lat1, lon2, lat2) {
+  const dl = wrapLon(lon - lon1);
+  const dx = wrapLon(lon2 - lon1);
+  const dy = lat2 - lat1;
+  const py = lat - lat1;
+  const cosL = Math.cos(((lat1 + lat2) * 0.5) * DEG);
+  const sx = dl * cosL, vx = dx * cosL;
+  const len2 = vx * vx + dy * dy;
+  const t = len2 > 1e-6 ? clamp((sx * vx + py * dy) / len2, 0, 1) : 0;
+  const ex = sx - vx * t, ey = py - dy * t;
+  return { dist: Math.sqrt(ex * ex + ey * ey), t };
+}
+
+function ellipDist(lon, lat, clon, clat, rlon, rlat) {
+  const dl = wrapLon(lon - clon) / rlon;
+  const da = (lat - clat) / rlat;
+  return Math.sqrt(dl * dl + da * da);
+}
+
+// Smooth minimum for organic coalescing shapes
+function smin(a, b, k) {
+  const h = clamp(0.5 + 0.5 * (b - a) / k, 0, 1);
+  return lerp(b, a, h) - k * h * (1 - h);
+}
+
+function buildCraters() {
+  const out = [];
+  let s = 390127;
+  const rand = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967295; };
+  for (let i = 0; i < 140; i++) {
+    const lon = -180 + rand() * 360;
+    const bandCenter = Math.sin((lon - 40) * DEG) * 18 - 5;
+    const lat = clamp(bandCenter + (rand() - 0.5) * 44 + (rand() - 0.5) * 26, -68, 62);
+    const r = 0.65 + Math.pow(rand(), 2.5) * 3.5;
+    const glass = 0.45 + rand() * 0.55;
+    out.push({ lon, lat, r, glass });
+  }
+  for (let i = 0; i < 45; i++) {
+    const lon = i < 25 ? 115 + rand() * 58 : 12 + rand() * 42;
+    const lat = -28 + rand() * 48;
+    const r = 0.7 + Math.pow(rand(), 2.2) * 3.1;
+    const glass = 0.7 + rand() * 0.3;
+    out.push({ lon, lat, r, glass });
+  }
+  return out;
+}
+
+const CRATERS = buildCraters();
+
+function sampleMars(lon, lat) {
+  const radLat = lat * DEG, radLon = lon * DEG;
+  const cosLat = Math.cos(radLat);
+  const sx = cosLat * Math.cos(radLon), sy = Math.sin(radLat), sz = cosLat * Math.sin(radLon);
+
+  const nLarge = fbm3(sx * 2.1 + 3.1, sy * 2.1 - 1.4, sz * 2.1 + 0.8, 4);
+  const nMed = fbm3(sx * 5.6 - 2.3, sy * 5.6 + 4.1, sz * 5.6 - 0.9, 4);
+  const nFine = fbm3(sx * 15.5 + 7.2, sy * 15.5 - 5.1, sz * 15.5 + 3.4, 3);
+  const nCoast = fbm3(sx * 9.2 + 1.7, sy * 9.2 - 3.9, sz * 9.2 + 6.1, 4);
+  const nRid = ridged3(sx * 7.8 + 1.1, sy * 7.8 + 2.7, sz * 7.8 - 3.3, 3);
+  const iceCrack = ridged3(sx * 16.5 - 4.2, sy * 16.5 + 2.9, sz * 16.5 + 1.4, 3);
+
+  // Domain-warped coordinates for organic fractal coastlines & canyons
+  const wLon = wrapLon(lon + (nLarge - 0.5) * 14 + (nCoast - 0.5) * 7.5);
+  const wLat = clamp(lat + (nMed - 0.5) * 10 + (nCoast - 0.5) * 5.5, -89.5, 89.5);
+
+  // 1. Base Mars crustal dichotomy + richer Martian albedo (dark basaltic mares vs bright dust plains)
+  let elev = lerp(2.3, -2.5, smoothstep(10, 48, lat + (nLarge - 0.5) * 28));
+  elev += (nLarge - 0.5) * 2.8 + (nMed - 0.5) * 1.15 + (nFine - 0.5) * 0.35;
+
+  const mareBand = smoothstep(0.35, 0.72, fbm3(sx * 2.8 - 5.2, sy * 2.8 + 1.3, sz * 2.8 - 2.1, 4));
+  let albedo = clamp(0.46 + (nLarge - 0.48) * 0.48 - mareBand * 0.34 + (nMed - 0.5) * 0.28 + (nFine - 0.5) * 0.16, 0.06, 0.96);
+
+  // 2. Tharsis topographic rise
+  const tharsisSwell = 1 - smoothstep(0.08, 1.0, ellipDist(lon, lat, -108, -6, 38, 35));
+  elev += tharsisSwell * 4.6;
+
+  // 3. Volcanic edifices: organic coalescing Tharsis complex + Olympus Mons
+  let volcano = 0, summitIce = 0;
+  const vLon = wrapLon(lon + (nMed - 0.5) * 4.2);
+  const vLat = lat + (nFine - 0.5) * 3.0;
+  const dT1 = ellipDist(vLon, vLat, -105, -15, 11.2, 10.2);
+  const dT2 = ellipDist(vLon, vLat, -102, -7.5, 5.2, 7.2);
+  const dT3 = ellipDist(vLon, vLat, -107, -23.5, 5.0, 6.8);
+  const dT4 = ellipDist(vLon, vLat, -114, -15.5, 6.2, 6.5);
+  // Smooth-min blends the lobes into one organic volcanic complex with radial lava flows
+  const tharsisShape = smin(smin(dT1, dT2, 0.32), smin(dT3, dT4, 0.32), 0.32) + (nRid - 0.5) * 0.16;
+  if (tharsisShape < 1.25) {
+    const h = Math.pow(1 - smoothstep(0.0, 1.22, tharsisShape), 1.35);
+    elev += h * 11.8;
+    // Nested caldera depressions
+    if (dT1 < 0.22) elev -= (1 - dT1 / 0.22) * 1.9;
+    volcano = Math.max(volcano, smoothstep(0.06, 0.45, h));
+  }
+
+  const smallPeaks = [[-116, -2, 3.8, 7.6], [-107, 8, 3.3, 6.8], [-131, 44, 3.4, 5.2]];
+  for (let i = 0; i < smallPeaks.length; i++) {
+    const [plon, plat, pr, ph] = smallPeaks[i];
+    const dp = ellipDist(vLon, vLat, plon, plat, pr, pr * 0.92) + (nFine - 0.5) * 0.16;
+    if (dp < 1.15) {
+      const h = Math.pow(1 - smoothstep(0, 1.15, dp), 1.45);
+      elev += h * ph;
+      volcano = Math.max(volcano, smoothstep(0.1, 0.42, h));
+    }
+  }
+
+  // Olympus Mons (-134°, +18°): broad shield with basal scarp and summit glacier/CO2-frost cap
+  const dOly = ellipDist(lon, lat, -134, 18, 9.6, 8.6) + (nMed - 0.5) * 0.14;
+  if (dOly < 1.28) {
+    const shield = Math.pow(1 - smoothstep(0, 1.25, dOly), 1.25);
+    const scarp = smoothstep(0.90, 0.72, dOly + (nFine - 0.5) * 0.08) * 3.1;
+    elev += shield * 14.5 + scarp;
+    if (dOly < 0.18) elev -= (1 - dOly / 0.18) * 1.8;
+    volcano = Math.max(volcano, smoothstep(0.08, 0.36, shield));
+    summitIce = Math.max(summitIce, smoothstep(0.62, 0.38, dOly + (nFine - 0.5) * 0.12));
+  }
+
+  // 4. Flooded basins & ice-lidded seas (domain-warped for organic fractal coastlines!)
+  let seaMask = 0, seaRegion = 0, brine = 0;
+
+  // (a) Flooded Hellas Basin (+72°E, -43°S) — oval ancient impact basin with natural shoreline detail
+  const dHellas = ellipDist(lon + (nCoast - 0.5) * 4.5, lat + (nCoast - 0.5) * 2.5, 72, -43, 21.5, 11.4) + (nFine - 0.5) * 0.1;
+  if (dHellas < 1.35) {
+    elev += Math.exp(-Math.pow((dHellas - 1.08) / 0.15, 2)) * 2.4;
+    if (dHellas < 1.0) {
+      elev -= (1 - smoothstep(0.0, 1.0, dHellas)) * 9.5;
+      seaMask = Math.max(seaMask, 1 - smoothstep(0.86, 1.0, dHellas));
+      seaRegion = 4;
+      brine = smoothstep(0.74, 0.20, dHellas + (nFine - 0.5) * 0.16);
+    }
+  }
+
+  // (b) Central inland sea (+62°..+102°E, -22°S..+26°N) — ONE smooth continuous arch shape + organic coastline warp!
+  const mLon = wrapLon(lon - 82 + (nCoast - 0.5) * 6.5 + (nLarge - 0.5) * 5.0);
+  const mLat = lat - 2 + (nCoast - 0.5) * 5.5 + (nMed - 0.5) * 4.0;
+  // Continuous superellipse-arch: narrower smoothly toward north, wider toward south, zero step discontinuity
+  const archWidth = lerp(19.5, 12.0, smoothstep(-10, 24, mLat));
+  const nx = Math.abs(mLon) / archWidth;
+  const ny = mLat >= 0 ? mLat / 24.5 : -mLat / 21.5;
+  const pExp = lerp(2.8, 2.0, smoothstep(-14, 14, mLat));
+  const dMid = Math.pow(Math.pow(nx, pExp) + Math.pow(ny, pExp), 1 / pExp) + (nFine - 0.5) * 0.12;
+  if (dMid < 1.02) {
+    elev -= (1 - smoothstep(0.0, 1.02, dMid)) * 5.2;
+    const m = 1 - smoothstep(0.88, 1.02, dMid);
+    if (m > seaMask) { seaMask = m; seaRegion = 3; }
+  }
+
+  // (c) NE Acidalia–Chryse sea (organic fractal lowland sea wrapping -58°..+26°E, +14°..+70°N)
+  const dNE = smin(
+    ellipDist(wLon, wLat, -25, 48, 34, 24),
+    ellipDist(wLon, wLat, 10, 35, 22, 18),
+    0.35
+  ) + (nFine - 0.5) * 0.16;
+  if (dNE < 0.96 && lat > 10 && lat < 76) {
+    elev -= (1 - smoothstep(0.0, 0.96, dNE)) * 4.4;
+    const m = 1 - smoothstep(0.82, 0.96, dNE);
+    if (m > seaMask) { seaMask = m; seaRegion = 1; }
+  }
+
+  // (d) SE Argyre–Erythraeum lowland sea (organic fractal sea wrapping -68°..+38°E, -58°..-4°S)
+  const dSE = smin(
+    smin(ellipDist(wLon, wLat, -32, -32, 32, 24), ellipDist(wLon, wLat, -52, -24, 19, 14), 0.35),
+    ellipDist(wLon, wLat, 18, -42, 24, 16),
+    0.42
+  ) + (nFine - 0.5) * 0.18;
+  if (dSE < 0.92 && lat < -3 && lat > -66) {
+    elev -= (1 - smoothstep(0.0, 0.92, dSE)) * 4.2;
+    const m = 1 - smoothstep(0.78, 0.92, dSE);
+    if (m > seaMask) { seaMask = m; seaRegion = 2; }
+  }
+
+  // (e) Northern lowland lakes (Utopia, Left globe upper-center: rich fractal lake network matching sketch)
+  const dUtopia = ellipDist(wLon, wLat, 86, 52, 42, 20);
+  if (dUtopia < 1.25 && lat > 26 && lat < 74) {
+    const lakeField = nMed * 0.52 + nCoast * 0.32 + nLarge * 0.16;
+    const lakeThresh = 0.44 + dUtopia * 0.15;
+    if (lakeField > lakeThresh) {
+      const m = smoothstep(lakeThresh, lakeThresh + 0.06, lakeField);
+      elev -= m * 2.8;
+      if (m > seaMask) { seaMask = m; seaRegion = 5; }
+    }
+  }
+
+  // Small mid-west fractal lake cluster on left globe (+10°..+30°E, -12°..+4°N)
+  const dSmallW = ellipDist(wLon, wLat, 18, -5, 13, 9) + (nFine - 0.5) * 0.22;
+  if (dSmallW < 0.78) {
+    const m = 1 - smoothstep(0.58, 0.78, dSmallW);
+    elev -= m * 2.2;
+    if (m > seaMask) { seaMask = m; seaRegion = 5; }
+  }
+
+  // 5. Doubled, ice-filled Valles Marineris (3 parallel ESE troughs, domain-warped with scalloped walls & wall glaciers)
+  let canyonIce = 0, glacier = 0, inCanyon = false;
+  const cLon = wrapLon(lon + (nCoast - 0.5) * 4.8 + (nFine - 0.5) * 1.8);
+  const cLat = lat + (nCoast - 0.5) * 2.8 + (nFine - 0.5) * 1.2;
+  const troughs = [
+    [-90, 2, -78, -3.5, 2.2, 5.4],
+    [-92, -5.5, -64, -13.5, 2.6, 6.5],
+    [-93, -13.5, -48, -25.0, 3.5, 8.2],
+  ];
+  for (let i = 0; i < troughs.length; i++) {
+    const [x1, y1, x2, y2, hw, depth] = troughs[i];
+    const { dist, t } = segDist(cLon, cLat, x1, y1, x2, y2);
+    // Wider central basins + scalloped chasmata along the walls
+    const basinWiden = 1 + 0.42 * Math.sin(t * Math.PI) * (i === 2 ? 1.15 : 0.85);
+    const w = hw * basinWiden + (nRid - 0.5) * 1.1;
+    // Taper gently where the main trough opens into the SE sea
+    const seaFade = 1 - seaMask * 0.75;
+    if (dist < w * 1.65 && seaFade > 0.15) {
+      const wall = 1 - smoothstep(w * 0.48, w * 1.18, dist);
+      elev -= wall * depth * seaFade;
+      if (dist < w * 1.05 && seaMask < 0.65) {
+        inCanyon = true;
+        canyonIce = Math.max(canyonIce, (1 - smoothstep(w * 0.44, w * 0.84, dist)) * (1 - seaMask * 0.5));
+        const wallZone = smoothstep(w * 0.42, w * 0.68, dist) * (1 - smoothstep(w * 0.84, w * 1.2, dist));
+        glacier = Math.max(glacier, wallZone * smoothstep(0.38, 0.72, nRid) * 0.95);
+      }
+    }
+  }
+
+  // 6. Tidal compression ridges (matching Enyo's: E-W curving thrust belts across dry equatorial highlands)
+  let ridge = 0;
+  const ridgeLatMask = 1 - smoothstep(8, 28, Math.abs(lat));
+  if (ridgeLatMask > 0.02 && !inCanyon && seaMask < 0.15) {
+    const curve = Math.sin((lon + 30) * DEG) * 5.0;
+    const band1 = Math.exp(-Math.pow((lat - (curve + 6.5)) / 3.4, 2));
+    const band2 = Math.exp(-Math.pow((lat - (curve - 7.5)) / 3.6, 2));
+    const rVal = (band1 + band2) * smoothstep(0.45, 0.82, nRid) * ridgeLatMask * (1 - volcano * 0.75);
+    if (rVal > 0.08) { elev += rVal * 3.6; ridge = clamp(rVal * 1.35, 0, 1); }
+  }
+
+  // 7. Ancient wet-era river valleys / paleodeltas
+  let valley = 0;
+  if (seaMask < 0.1 && !inCanyon && Math.abs(lat) < 62) {
+    const vNoise = Math.abs(fbm3(sx * 9.5 - 4.1, sy * 9.5 + 1.8, sz * 9.5 + 5.2, 3) - 0.5);
+    if (vNoise < 0.022 && elev > -1.5 && elev < 4.5 && volcano < 0.25) {
+      valley = 1 - vNoise / 0.022;
+      elev -= valley * 0.45;
+    }
+  }
+
+  // 8. Phobos-debris impact crater swarm & impact-melt glassing
+  let glass = 0;
+  if (seaMask < 0.25 && Math.abs(lat) < 72) {
+    for (let i = 0; i < CRATERS.length; i++) {
+      const c = CRATERS[i];
+      const dl = wrapLon(lon - c.lon) * cosLat;
+      const da = lat - c.lat;
+      const d2 = dl * dl + da * da;
+      const maxR = c.r * 2.6;
+      if (d2 < maxR * maxR) {
+        const d = Math.sqrt(d2) / c.r;
+        if (d < 1.0) {
+          elev -= (1 - d * d) * (0.45 + c.r * 0.22);
+          glass = Math.max(glass, c.glass * (0.65 + 0.35 * (1 - d)));
+        } else if (d < 1.45) {
+          const rim = 1 - Math.abs((d - 1.08) / 0.37);
+          elev += Math.max(0, rim) * (0.28 + c.r * 0.14);
+          glass = Math.max(glass, c.glass * 0.55 * Math.max(0, rim));
+        } else {
+          const ray = (1 - (d - 1.45) / 1.15) * smoothstep(0.35, 0.78, nFine);
+          glass = Math.max(glass, c.glass * 0.42 * ray);
+        }
+      }
+    }
+  }
+
+  // 9. Polar ice caps (prominent north polar cap with spiral troughs; subtle south polar frost)
+  let polarIce = 0;
+  const nCapLat = 74.5 + (nLarge - 0.5) * 9.0 + (nMed - 0.5) * 4.5;
+  if (lat > nCapLat - 3) {
+    polarIce = smoothstep(nCapLat - 2.5, nCapLat + 2.5, lat);
+    const spiral = Math.sin(lon * DEG * 3 + (90 - lat) * 0.55);
+    if (spiral > 0.78 && lat < 86 && lat > nCapLat + 1) polarIce *= 0.72;
+    elev += polarIce * 1.4;
+  }
+  const sCapLat = -82.5 + (nLarge - 0.5) * 5.0;
+  if (lat < sCapLat + 2) {
+    polarIce = Math.max(polarIce, smoothstep(sCapLat + 2, sCapLat - 2, lat) * 0.85);
+  }
+
+  // 10. CO2 frost over water snow on high elevations & sub-polar margins
+  let frost = 0;
+  if (elev > 7.5) frost = Math.max(frost, smoothstep(7.5, 14.0, elev) * 0.65);
+  if (lat > 62) frost = Math.max(frost, smoothstep(62, 75, lat) * 0.45 * smoothstep(0.3, 0.75, nMed));
+  if (lat < -68) frost = Math.max(frost, smoothstep(-68, -82, lat) * 0.4 * smoothstep(0.3, 0.75, nMed));
+
+  let region = 0;
+  if (polarIce > 0.45) region = lat > 0 ? 9 : 10;
+  else if (inCanyon) region = 6;
+  else if (seaMask > 0.35) region = seaRegion;
+  else if (dOly < 0.95) region = 8;
+  else if (tharsisShape < 1.05) region = 7;
+  else if (glass > 0.35) region = 11;
+  else if (ridge > 0.32) region = 12;
+
+  return { elev, region, iceLid: seaMask, brine, canyonIce, glacier, volcano, summitIce, polarIce, frost, glass, ridge, valley, albedo, iceCrack };
+}
+
+function topoColor(elev, isWater, isCanyonIce) {
+  if (isWater) return mixRgb([12, 42, 68], [52, 138, 158], clamp((elev + 9.0) / 7.0, 0, 1));
+  if (isCanyonIce) return [110, 198, 214];
+  const stops = [
+    [-7.0, [28, 72, 92]], [-3.5, [62, 114, 110]], [-1.0, [132, 138, 92]],
+    [1.5, [178, 130, 80]], [4.5, [166, 94, 58]], [9.0, [136, 62, 44]],
+    [15.0, [196, 128, 96]], [21.0, [242, 238, 232]]
+  ];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [e0, c0] = stops[i], [e1, c1] = stops[i + 1];
+    if (elev <= e1) return mixRgb(c0, c1, (elev - e0) / (e1 - e0));
+  }
+  return stops[stops.length - 1][1];
+}
+
+function buildWorldAt(TW, TH) {
+  const n = TW * TH;
+  const surface = new Uint8ClampedArray(n * 4);
+  const topo = new Uint8ClampedArray(n * 4);
+  const geology = new Uint8ClampedArray(n * 4);
+  const region = new Uint8Array(n);
+  const elev = new Float32Array(n);
+  const iceLidArr = new Float32Array(n), brineArr = new Float32Array(n), canyonIceArr = new Float32Array(n);
+  const glacierArr = new Float32Array(n), volcanoArr = new Float32Array(n), summitIceArr = new Float32Array(n);
+  const polarIceArr = new Float32Array(n), frostArr = new Float32Array(n), glassArr = new Float32Array(n);
+  const ridgeArr = new Float32Array(n), valleyArr = new Float32Array(n), albedoArr = new Float32Array(n);
+  const iceCrackArr = new Float32Array(n);
+
+  for (let y = 0; y < TH; y++) {
+    const lat = 90 - ((y + 0.5) / TH) * 180;
+    for (let x = 0; x < TW; x++) {
+      const lon = ((x + 0.5) / TW) * 360 - 180;
+      const idx = y * TW + x;
+      const s = sampleMars(lon, lat);
+      elev[idx] = s.elev; region[idx] = s.region;
+      iceLidArr[idx] = s.iceLid; brineArr[idx] = s.brine; canyonIceArr[idx] = s.canyonIce;
+      glacierArr[idx] = s.glacier; volcanoArr[idx] = s.volcano; summitIceArr[idx] = s.summitIce;
+      polarIceArr[idx] = s.polarIce; frostArr[idx] = s.frost; glassArr[idx] = s.glass;
+      ridgeArr[idx] = s.ridge; valleyArr[idx] = s.valley; albedoArr[idx] = s.albedo;
+      iceCrackArr[idx] = s.iceCrack;
+    }
+  }
+
+  const gradScale = 0.45 * (TW / 1024);
+  for (let y = 0; y < TH; y++) {
+    const ym = y > 0 ? y - 1 : 0, yp = y < TH - 1 ? y + 1 : TH - 1;
+    for (let x = 0; x < TW; x++) {
+      const xm = (x - 1 + TW) % TW, xp = (x + 1) % TW;
+      const idx = y * TW + x, p = idx * 4;
+      const gx = (elev[y * TW + xp] - elev[y * TW + xm]) * gradScale;
+      const gy = (elev[yp * TW + x] - elev[ym * TW + x]) * gradScale;
+      const shade = clamp(1.0 + (-gx * 0.55 - gy * 0.55) * 0.16, 0.62, 1.32);
+
+      const e = elev[idx], reg = region[idx];
+      const iceLid = iceLidArr[idx], brine = brineArr[idx], cIce = canyonIceArr[idx];
+      const glac = glacierArr[idx], volc = volcanoArr[idx], sIce = summitIceArr[idx];
+      const pIce = polarIceArr[idx], fr = frostArr[idx], gl = glassArr[idx];
+      const rid = ridgeArr[idx], val = valleyArr[idx], alb = albedoArr[idx];
+      const ic = iceCrackArr[idx];
+
+      let col = alb < 0.5
+        ? mixRgb([96, 44, 28], [184, 92, 48], alb * 2)
+        : mixRgb([184, 92, 48], [220, 140, 82], (alb - 0.5) * 2);
+
+      if (val > 0.05) col = mixRgb(col, [118, 58, 36], val * 0.42);
+      if (rid > 0.05) col = mixRgb(col, [112, 62, 44], rid * 0.48);
+      if (volc > 0.05) col = mixRgb(col, [122, 30, 22], volc * 0.8);
+      if (gl > 0.08) col = mixRgb(col, [58, 44, 48], gl * 0.55);
+
+      // Organic fractured sea-ice plates over dark deep water (zero regular grid!)
+      if (iceLid > 0.05) {
+        const paleIce = [152, 206, 218];
+        const thickIce = [208, 234, 242];
+        const darkLead = [24, 82, 98];
+        const hellasBrine = [18, 114, 134];
+        let seaCol = mixRgb(paleIce, thickIce, smoothstep(0.35, 0.78, ic));
+        // Dark pressure leads along fracture lines and shoreline edges
+        const lead = smoothstep(0.84, 0.96, ic) * 0.55 + smoothstep(0.92, 0.30, iceLid) * 0.6;
+        seaCol = mixRgb(seaCol, darkLead, clamp(lead, 0, 0.85));
+        if (brine > 0.05) seaCol = mixRgb(seaCol, hellasBrine, brine * 0.76);
+        col = mixRgb(col, seaCol, clamp(iceLid * 1.15, 0, 1));
+      }
+
+      if (glac > 0.05) col = mixRgb(col, [198, 230, 238], glac * 0.8);
+      if (cIce > 0.05) col = mixRgb(col, mixRgb([124, 216, 230], [198, 238, 246], smoothstep(0.3, 0.8, ic)), clamp(cIce * 1.1, 0, 1));
+      if (sIce > 0.05) col = mixRgb(col, [158, 232, 242], sIce * 0.92);
+      if (fr > 0.05) col = mixRgb(col, [224, 238, 244], fr * 0.52);
+      if (pIce > 0.05) col = mixRgb(col, [232, 242, 248], pIce * 0.96);
+
+      const sFactor = iceLid > 0.6 ? lerp(1.0, shade, 0.22) : shade;
+      surface[p] = clamp(Math.round(col[0] * sFactor), 0, 255);
+      surface[p + 1] = clamp(Math.round(col[1] * sFactor), 0, 255);
+      surface[p + 2] = clamp(Math.round(col[2] * sFactor), 0, 255);
+      surface[p + 3] = 255;
+
+      const tc = topoColor(e, iceLid > 0.45, cIce > 0.45);
+      const tShade = clamp(1.0 + (-gx * 0.65 - gy * 0.65) * 0.2, 0.58, 1.38);
+      topo[p] = clamp(Math.round(tc[0] * tShade), 0, 255);
+      topo[p + 1] = clamp(Math.round(tc[1] * tShade), 0, 255);
+      topo[p + 2] = clamp(Math.round(tc[2] * tShade), 0, 255);
+      topo[p + 3] = 255;
+
+      const gray = col[0] * 0.32 + col[1] * 0.46 + col[2] * 0.22;
+      let gCol = [gray * 0.72 + 42, gray * 0.62 + 34, gray * 0.55 + 30];
+      if (reg === 4) gCol = mixRgb(gCol, [24, 168, 186], 0.68);
+      else if (reg === 1 || reg === 2 || reg === 3 || reg === 5) gCol = mixRgb(gCol, [86, 178, 206], 0.58);
+      else if (reg === 6) gCol = mixRgb(gCol, [118, 224, 240], 0.75);
+      else if (reg === 7 || reg === 8) gCol = mixRgb(gCol, [196, 52, 42], 0.68);
+      else if (reg === 9 || reg === 10) gCol = mixRgb(gCol, [232, 242, 248], 0.72);
+      else if (gl > 0.22) gCol = mixRgb(gCol, [148, 86, 168], clamp(gl * 0.85, 0, 0.75));
+      else if (rid > 0.22) gCol = mixRgb(gCol, [218, 154, 52], clamp(rid * 0.8, 0, 0.72));
+
+      geology[p] = clamp(Math.round(gCol[0] * lerp(1.0, shade, 0.55)), 0, 255);
+      geology[p + 1] = clamp(Math.round(gCol[1] * lerp(1.0, shade, 0.55)), 0, 255);
+      geology[p + 2] = clamp(Math.round(gCol[2] * lerp(1.0, shade, 0.55)), 0, 255);
+      geology[p + 3] = 255;
+    }
+  }
+  return { surface, topo, geology, region, elev, TW, TH };
+}
+
+
+const TW = 1024, TH = 512;
+const world = buildWorldAt(TW, TH);
+const params = new URLSearchParams(location.search);
+const state = {
+  proj: params.get("proj") === "globe" ? "globe" : "equirect",
+  layer: ["surface", "topo", "geology"].includes(params.get("layer")) ? params.get("layer") : "surface",
+  grid: params.get("grid") !== "0",
+  places: params.get("places") !== "0",
+  terminator: params.get("terminator") === "1",
+  centerLon: params.has("lon") ? Number(params.get("lon")) : -10,
+  yaw: params.has("yaw") ? Number(params.get("yaw")) : -95,
+  pitch: params.has("pitch") ? Number(params.get("pitch")) : -4,
+  selected: null,
+  hover: null,
+  picked: null,
+  w: 960,
+  h: 480
+};
+
+const canvas = document.getElementById("map");
+const ctx = canvas.getContext("2d");
+const wrap = document.getElementById("wrap");
+let flatCache = null;
+
+function layerBuf() {
+  if (state.layer === "topo") return world.topo;
+  if (state.layer === "geology") return world.geology;
+  return world.surface;
+}
+
+function formatCoords(lon, lat) {
+  return Math.abs(lat).toFixed(1) + "°" + (lat >= 0 ? "N" : "S") + ", " + Math.abs(lon).toFixed(1) + "°" + (lon >= 0 ? "E" : "W");
+}
+
+function infoFromPoint(lon, lat) {
+  const x = clamp(Math.floor(((wrapLon(lon) + 180) / 360) * TW), 0, TW - 1);
+  const y = clamp(Math.floor(((90 - lat) / 180) * TH), 0, TH - 1);
+  const idx = y * TW + x;
+  const reg = world.region[idx];
+  const e = world.elev[idx];
+  const eStr = (e >= 0 ? "+" : "") + e.toFixed(1) + " km";
+  const coords = formatCoords(lon, lat);
+  const map = {
+    1: ["Northern outflow sea (Acidalia–Chryse)", "Ice-lidded lowland sea", "Fractured water-ice lid over dark water, dusted with seasonal CO2 frost.", "Flooded northern lowland basin fed by outflow from the Valles Marineris system."],
+    2: ["Southern outflow sea (Argyre–Erythraeum)", "Ice-lidded lowland sea", "Thick ice-lidded basin sea at the eastern outlet of Valles Marineris.", "Broad flooded basin southeast of the canyon troughs, preserving delta deposits from Mars's wet early era."],
+    3: ["Central inland sea", "Ice-lidded inland sea", "Ice-lidded equatorial sea with shoreline leads and pressure ridges.", "Large mid-disc sea in the eastern hemisphere (draft name not set in canon)."],
+    4: ["Flooded Hellas Basin", "Brine basin (deepest on Mars)", "Ice-lidded rim transitioning to the likeliest spot on Mars for liquid brine at the deep floor.", "Deepest impact basin on Mars; higher basal pressure and residual heat favor persistent liquid brine."],
+    5: ["Northern lowland lakes", "Ice-lidded lake belt", "Scattered interconnected ice-lidded lakes across the northern plains.", "Shallow frozen basins bordering the northern cap, with CO2 frost over water snow."],
+    6: ["Valles Marineris (doubled)", "Glaciated tectonic canyon", "Frozen canyon floor with glaciers streaming down the terraced walls.", "Roughly 2× real Mars width (~400 km typical, wider at central basins), ~4,000 km long, up to ~7 km deep."],
+    7: ["Tharsis volcanic cluster", "Volcanic province", "Dark basaltic shields, caldera vents, and high-elevation CO2 frost over water snow.", "Remained volcanically active long after capture due to tidal heating; outgassing rebuilt Mars's thicker-than-real atmosphere."],
+    8: ["Olympus Mons", "Giant shield volcano", "Massive basalt shield with basal scarp and bright summit glacier / CO2-frost cap.", "Stayed volcanically active long after the 3.9 Gya encounter, fed by tidal heating."],
+    9: ["North polar ice cap", "Polar ice sheet", "Layered water-ice cap topped with seasonal CO2 frost.", "Permanent polar cap with spiral wind-carved troughs."],
+    10: ["South polar frost cap", "Polar frost", "High-latitude water snow and CO2 frost.", "Smaller southern polar frost cap over the cratered highlands."],
+    11: ["Phobos impact-melt glassing field", "Debris impact terrain", "Dense crater swarm with dark, vitreous impact-melt glassing.", "Phobos (~22 km) was shredded during the 3.9 Gya near miss and rained down as hundreds of impacts across Mars."],
+    12: ["Tidal compression ridge belt", "Tectonic thrust ridges", "East–west crumpled basaltic ridges with frost-dusted crests.", "Tidal compression ridges matching Enyo's, formed during the ~3.9 Gya near-miss pass."]
+  };
+  const m = map[reg] || ["Martian highlands", "Cratered rusty crust", "Rusty ochre dust, dark basalt outcrops, ancient dry river valleys, and deep-mining crust.", "Cooler interior than Earth (~0.2× Earth's magnetic field) permits much deeper mining. Traces of pre-3.9 Gya rivers and deltas remain."];
+  return { title: m[0], kind: m[1], coords, surfaceState: m[2], elevation: eStr, notes: m[3] };
+}
+
+function projectGlobe(lon, lat, W, H) {
+  const R = Math.min(W, H) * 0.44, cx = W * 0.5, cy = H * 0.5;
+  const lam = lon * DEG, phi = lat * DEG, lam0 = state.yaw * DEG, phi0 = state.pitch * DEG;
+  const cosPhi = Math.cos(phi), sinPhi = Math.sin(phi), cosPhi0 = Math.cos(phi0), sinPhi0 = Math.sin(phi0);
+  const dLam = lam - lam0;
+  const cosC = sinPhi0 * sinPhi + cosPhi0 * cosPhi * Math.cos(dLam);
+  return { x: cx + R * cosPhi * Math.sin(dLam), y: cy - R * (cosPhi0 * sinPhi - sinPhi0 * cosPhi * Math.cos(dLam)), visible: cosC >= 0 };
+}
+
+function locate(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  const sx = clientX - rect.left, sy = clientY - rect.top;
+  const W = state.w, H = state.h;
+  if (state.proj === "equirect") {
+    const lon = wrapLon((sx / W) * 360 - 180 + state.centerLon);
+    const lat = 90 - (sy / H) * 180;
+    return lat >= -90 && lat <= 90 ? { lon, lat } : null;
+  }
+  const R = Math.min(W, H) * 0.44;
+  const dx = (sx - W * 0.5) / R, dy = -(sy - H * 0.5) / R;
+  const r2 = dx * dx + dy * dy;
+  if (r2 > 1) return null;
+  const dz = Math.sqrt(Math.max(0, 1 - r2));
+  const phi0 = state.pitch * DEG, lam0 = state.yaw * DEG;
+  const cosPhi0 = Math.cos(phi0), sinPhi0 = Math.sin(phi0);
+  const phi = Math.asin(clamp(dz * sinPhi0 + dy * cosPhi0, -1, 1));
+  const lam = lam0 + Math.atan2(dx, dz * cosPhi0 - dy * sinPhi0);
+  return { lon: wrapLon(lam / DEG), lat: phi / DEG };
+}
+
+function hitPlace(clientX, clientY) {
+  if (!state.places) return null;
+  const rect = canvas.getBoundingClientRect();
+  const sx = clientX - rect.left, sy = clientY - rect.top;
+  let best = null, bestD = 14;
+  for (const p of PLACES) {
+    let mx, my;
+    if (state.proj === "equirect") {
+      mx = ((wrapLon(p.lon - state.centerLon) + 180) / 360) * state.w;
+      my = ((90 - p.lat) / 180) * state.h;
+    } else {
+      const pt = projectGlobe(p.lon, p.lat, state.w, state.h);
+      if (!pt.visible) continue;
+      mx = pt.x; my = pt.y;
+    }
+    const d = Math.hypot(sx - mx, sy - my);
+    if (d < bestD) { bestD = d; best = p; }
+  }
+  return best;
+}
+
+function renderLegend() {
+  const items = state.layer === "topo" ? [
+    ["#0c2a44", "Deep flooded basin (-8 to -4 km)"], ["#348a9e", "Shallow flooded shelf (-4 to -1 km)"],
+    ["#6ec6d6", "Ice-filled Valles Marineris (-7 km)"], ["#b28250", "Martian highlands (+1 to +4 km)"],
+    ["#883e2c", "Volcanic rises & compression ridges (+5 to +14 km)"], ["#f2eee8", "Olympus & Tharsis summits (+15 to +21 km)"]
+  ] : state.layer === "geology" ? [
+    ["#56b2ce", "Ice-lidded seas & northern lakes"], ["#18a8ba", "Flooded Hellas brine basin"],
+    ["#76e0f0", "Doubled Valles Marineris glacial troughs"], ["#c4342a", "Tharsis / Olympus volcanic province"],
+    ["#9456a8", "Phobos impact-melt glassing fields"], ["#da9a34", "Tidal compression ridge belts"], ["#e8f2f8", "Polar ice caps"]
+  ] : [
+    ["#b85c32", "Rusty ochre & basaltic highlands"], ["#7c221a", "Tharsis / Olympus volcanic shields"],
+    ["#a6d6e0", "Ice-lidded seas & northern lakes"], ["#147688", "Flooded Hellas liquid brine floor"],
+    ["#7ed8e6", "Frozen Valles Marineris floor & wall glaciers"], ["#e8f2f8", "Polar ice caps & CO2 frost over water snow"],
+    ["#3e3034", "Phobos impact-melt glassing"]
+  ];
+  document.getElementById("legend").innerHTML = items.map(([c, l]) =>
+    '<span class="legend-item"><span class="swatch" style="background:' + c + '"></span>' + l + '</span>'
+  ).join("");
+  document.getElementById("hint").textContent = "Drag to " + (state.proj === "globe" ? "rotate the globe" : "shift the central meridian") + ". Click any marker, sea, canyon, or highland to inspect it.";
+}
+
+function renderInspector() {
+  const sp = PLACES.find(p => p.id === state.selected);
+  const info = sp ? { title: sp.name, kind: "Draft marker (" + sp.kind + ")", coords: sp.coords, elevation: sp.elevation, surfaceState: sp.surfaceState, notes: sp.notes }
+    : state.picked || {
+      title: "Mars (Twin of Enyo)", kind: "Planet overview",
+      coords: "Click any feature, sea, canyon, or marker to inspect", elevation: "-8 km to +21 km",
+      surfaceState: "Rusty highlands, ice-lidded lowland seas, glaciated doubled Valles Marineris, CO2 frost over water snow, and potential liquid brine in Hellas.",
+      notes: "Captured with Enyo about 3.9 billion years ago. Thicker atmosphere than real Mars (exact pressure provisional), ~0.2× Earth magnetic field, and no moons left in orbit."
+    };
+  document.getElementById("inspector").innerHTML =
+    '<div class="title">' + info.title + '</div>' +
+    '<div class="kind">' + info.kind + '</div>' +
+    '<div class="line">Location: ' + info.coords + ' (' + info.elevation + ')</div>' +
+    '<div class="line">Surface: ' + info.surfaceState + '</div>' +
+    '<div class="notes">' + info.notes + '</div>';
+}
+
+function draw() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = state.w, H = state.h;
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const buf = layerBuf();
+  ctx.clearRect(0, 0, W, H);
+  const font = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const labels = [
+    { text: "Tharsis cluster", lon: -105, lat: -25, size: 13, strong: true },
+    { text: "Olympus Mons", lon: -134, lat: 27, size: 12, strong: true },
+    { text: "Valles Marineris", lon: -70, lat: -10, size: 13, strong: true },
+    { text: "Central inland sea", lon: 82, lat: 4, size: 13, strong: true },
+    { text: "Hellas Basin", lon: 72, lat: -43, size: 13, strong: true },
+    { text: "Acidalia–Chryse", lon: -24, lat: 46, size: 11, strong: false },
+    { text: "Argyre–Erythraeum", lon: -32, lat: -35, size: 11, strong: false },
+    { text: "Northern lakes", lon: 88, lat: 50, size: 11, strong: false }
+  ];
+  const drawMarker = (x, y, p) => {
+    const isSel = state.selected === p.id, isHov = state.hover === p.id;
+    ctx.beginPath(); ctx.arc(x, y, isSel ? 6.5 : isHov ? 5.5 : 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = p.kind === "volcano" ? "#e04838" : (p.kind === "canyon" || p.kind === "brine" || p.kind === "sea") ? "#5ee0f5" : p.kind === "polar" ? "#eef6fc" : p.kind === "glass" ? "#c98be8" : p.kind === "ridge" ? "#f0b44c" : "#d8cbb8";
+    ctx.fill(); ctx.lineWidth = isSel ? 2.4 : 1.4; ctx.strokeStyle = isSel ? "#fff" : "rgba(12,14,18,0.85)"; ctx.stroke();
+  };
+  const drawLabel = (x, y, l) => {
+    ctx.font = (l.strong ? "600 " : "500 ") + l.size + "px " + font;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(12,10,10,0.72)"; ctx.strokeText(l.text, x, y);
+    ctx.fillStyle = l.strong ? "rgba(248,244,238,0.94)" : "rgba(232,236,240,0.86)"; ctx.fillText(l.text, x, y);
+  };
+
+  if (state.proj === "equirect") {
+    if (!flatCache || flatCache.layer !== state.layer) {
+      const off = document.createElement("canvas"); off.width = TW; off.height = TH;
+      const octx = off.getContext("2d"); const id = octx.createImageData(TW, TH); id.data.set(buf); octx.putImageData(id, 0, 0);
+      flatCache = { layer: state.layer, canvas: off };
+    }
+    const offset = ((((state.centerLon / 360) % 1) + 1) % 1) * W;
+    ctx.drawImage(flatCache.canvas, -offset, 0, W, H);
+    ctx.drawImage(flatCache.canvas, W - offset, 0, W, H);
+    const xOf = lon => ((wrapLon(lon - state.centerLon) + 180) / 360) * W;
+    const yOf = lat => ((90 - lat) / 180) * H;
+    if (state.grid) {
+      ctx.lineWidth = 1; ctx.strokeStyle = "rgba(240,236,230,0.22)"; ctx.beginPath();
+      for (let lat = -60; lat <= 60; lat += 30) { ctx.moveTo(0, yOf(lat)); ctx.lineTo(W, yOf(lat)); }
+      for (let lon = -150; lon <= 180; lon += 30) { ctx.moveTo(xOf(lon), 0); ctx.lineTo(xOf(lon), H); }
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(244,226,200,0.42)"; ctx.beginPath(); ctx.moveTo(0, yOf(0)); ctx.lineTo(W, yOf(0)); ctx.stroke();
+    }
+    if (state.places) {
+      for (const l of labels) { const x = xOf(l.lon); if (x > 40 && x < W - 40) drawLabel(x, yOf(l.lat), l); }
+      for (const p of PLACES) drawMarker(xOf(p.lon), yOf(p.lat), p);
+    }
+    return;
+  }
+
+  ctx.fillStyle = "#08090e"; ctx.fillRect(0, 0, W, H);
+  const R = Math.min(W, H) * 0.44, cx = W * 0.5, cy = H * 0.5;
+  const halo = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.11);
+  halo.addColorStop(0, "rgba(218,138,96,0.34)"); halo.addColorStop(0.5, "rgba(176,108,86,0.12)"); halo.addColorStop(1, "rgba(8,9,14,0)");
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.11, 0, Math.PI * 2); ctx.fill();
+
+  const gW = Math.max(1, Math.round(R * 2)), gH = gW;
+  const img = ctx.createImageData(gW, gH), out = img.data;
+  const phi0 = state.pitch * DEG, lam0 = state.yaw * DEG, cosPhi0 = Math.cos(phi0), sinPhi0 = Math.sin(phi0);
+  for (let py = 0; py < gH; py++) {
+    const dy = -(py + 0.5 - gH * 0.5) / (gH * 0.5);
+    for (let px = 0; px < gW; px++) {
+      const dx = (px + 0.5 - gW * 0.5) / (gW * 0.5);
+      const r2 = dx * dx + dy * dy;
+      if (r2 > 1) continue;
+      const dz = Math.sqrt(1 - r2);
+      const phi = Math.asin(clamp(dz * sinPhi0 + dy * cosPhi0, -1, 1));
+      const lam = lam0 + Math.atan2(dx, dz * cosPhi0 - dy * sinPhi0);
+      const tx = clamp(Math.floor(((wrapLon(lam / DEG) + 180) / 360) * TW), 0, TW - 1);
+      const ty = clamp(Math.floor(((90 - phi / DEG) / 180) * TH), 0, TH - 1);
+      const sIdx = (ty * TW + tx) * 4, dIdx = (py * gW + px) * 4;
+      const light = state.terminator ? 0.14 + 0.92 * smoothstep(-0.14, 0.28, dx * 0.68 + dy * 0.24 + dz * 0.69) : 0.68 + 0.34 * Math.pow(dz, 0.45);
+      const limb = Math.pow(1 - dz, 3.2) * (state.terminator ? Math.max(0.15, light) : 0.42);
+      out[dIdx] = clamp(Math.round(buf[sIdx] * light + 195 * limb * 0.45), 0, 255);
+      out[dIdx + 1] = clamp(Math.round(buf[sIdx + 1] * light + 132 * limb * 0.4), 0, 255);
+      out[dIdx + 2] = clamp(Math.round(buf[sIdx + 2] * light + 105 * limb * 0.45), 0, 255);
+      out[dIdx + 3] = 255;
+    }
+  }
+  const tmp = document.createElement("canvas"); tmp.width = gW; tmp.height = gH;
+  tmp.getContext("2d").putImageData(img, 0, 0);
+  ctx.drawImage(tmp, cx - R, cy - R, R * 2, R * 2);
+
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(226,166,128,0.35)"; ctx.stroke();
+  if (state.places) {
+    for (const l of labels) { const pt = projectGlobe(l.lon, l.lat, W, H); if (pt.visible) drawLabel(pt.x, pt.y, l); }
+    for (const p of PLACES) { const pt = projectGlobe(p.lon, p.lat, W, H); if (pt.visible) drawMarker(pt.x, pt.y, p); }
+  }
+}
+
+function syncControls() {
+  document.querySelectorAll("[data-proj]").forEach(b => b.classList.toggle("on", b.dataset.proj === state.proj));
+  document.querySelectorAll("[data-layer]").forEach(b => b.classList.toggle("on", b.dataset.layer === state.layer));
+  document.getElementById("grid").checked = state.grid;
+  document.getElementById("places").checked = state.places;
+  document.getElementById("terminator").checked = state.terminator;
+  document.getElementById("termWrap").style.display = state.proj === "globe" ? "inline-flex" : "none";
+  renderLegend();
+  renderInspector();
+}
+
+function resize() {
+  const w = Math.max(280, Math.floor(wrap.getBoundingClientRect().width));
+  state.w = w;
+  state.h = state.proj === "globe" ? Math.max(280, Math.min(640, Math.round(w * 0.62))) : Math.round(w / 2);
+  canvas.style.height = state.h + "px";
+  draw();
+}
+
+document.querySelectorAll("[data-proj]").forEach(b => b.addEventListener("click", () => { state.proj = b.dataset.proj; syncControls(); resize(); }));
+document.querySelectorAll("[data-layer]").forEach(b => b.addEventListener("click", () => { state.layer = b.dataset.layer; syncControls(); draw(); }));
+document.getElementById("grid").addEventListener("change", e => { state.grid = e.target.checked; draw(); });
+document.getElementById("places").addEventListener("change", e => { state.places = e.target.checked; draw(); });
+document.getElementById("terminator").addEventListener("change", e => { state.terminator = e.target.checked; draw(); });
+document.getElementById("btnTharsis").addEventListener("click", () => { if (state.proj === "globe") { state.yaw = -95; state.pitch = -4; } else { state.centerLon = -95; } draw(); });
+document.getElementById("btnHellas").addEventListener("click", () => { if (state.proj === "globe") { state.yaw = 80; state.pitch = -6; } else { state.centerLon = 80; } draw(); });
+document.getElementById("reset").addEventListener("click", () => { state.centerLon = -10; state.yaw = -95; state.pitch = -4; state.selected = null; state.picked = null; syncControls(); draw(); });
+
+const drag = { active: false, moved: false, x: 0, y: 0, lon: 0, yaw: 0, pitch: 0 };
+canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); Object.assign(drag, { active: true, moved: false, x: e.clientX, y: e.clientY, lon: state.centerLon, yaw: state.yaw, pitch: state.pitch }); });
+canvas.addEventListener("pointermove", e => {
+  if (drag.active) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 4) drag.moved = true;
+    if (state.proj === "equirect") state.centerLon = wrapLon(drag.lon - (dx / state.w) * 360);
+    else { state.yaw = wrapLon(drag.yaw - dx * 0.42); state.pitch = clamp(drag.pitch + dy * 0.38, -80, 80); }
+    draw(); return;
+  }
+  const pl = hitPlace(e.clientX, e.clientY);
+  const id = pl ? pl.id : null;
+  if (id !== state.hover) { state.hover = id; draw(); }
+});
+canvas.addEventListener("pointerup", e => {
+  drag.active = false;
+  if (drag.moved) return;
+  const pl = hitPlace(e.clientX, e.clientY);
+  if (pl) { state.selected = pl.id; state.picked = null; renderInspector(); draw(); return; }
+  const loc = locate(e.clientX, e.clientY);
+  if (!loc) return;
+  state.selected = null; state.picked = infoFromPoint(loc.lon, loc.lat);
+  renderInspector(); draw();
+});
+canvas.addEventListener("pointerleave", () => { if (state.hover) { state.hover = null; draw(); } });
+window.addEventListener("resize", resize);
+syncControls();
+resize();
+})();
+</script>
+</body>
+</html>
