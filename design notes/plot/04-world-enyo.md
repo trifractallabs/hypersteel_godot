@@ -98,5 +98,7 @@ All temperatures are **approximate day–night ranges over the ~6.6-day cycle**.
 
 **Origin of life:** Enyo's native life, the lichen-like not-quite-algae, is thought to have originated in hot springs on the slopes of the thermal-belt valleys. The pools there repeatedly wetted and dried out, and were fed by hydrothermal activity during the period of strong tidal heating.
 
+**Human habitability:** Enyo's air (~28% O2, 0.9% CO2, at ~1.5 atm) is survivable for unmodified humans. During their first weeks they get headaches, as if the air were stuffy, and feel sleepy, until their bodies adapt. Settlers commonly carry hereditary blood and lung alterations that improve CO2 buffering and strengthen antioxidant defenses, which makes living in this air trivial for them. To cope with the ~6.6-day day/night cycle, people use lamps everywhere and blackout shutters and keep to artificial 24-hour schedules. They don't need any changes to their body clocks.
+
 ## Death tech
 Nanobots, cortex snapshot, fusion dump. Once sacred (Valkarie headshot UI). On Enyo: trays, prefab bodies, public printer queues, resource accounting. Death gets cheap; the bill does not.
