@@ -18,7 +18,7 @@ At the same time, Mars's gravitational pull slowed Enyo's rotation. As the spin 
 - **Mid-latitudes:** sideways shear and **strike-slip faulting**.
 - **Poles:** crustal **rifting and extension** pulling the polar crust apart.
 
-**Prime meridian (0° longitude):** defined as the longitude that faced Mars when Enyo's tidal bulge locked in. The equatorial ridge arcs curve and converge toward 0°, fanning wider toward 180°.
+**Prime meridian (0° longitude):** defined as the longitude that faced Mars when Enyo's tidal bulge locked in. The equatorial ridge arcs curve and converge toward 0°, fanning wider toward 180°. The band runs all the way around the planet: across the oceans the ridges continue submerged, and only the highest points of each crest break the surface as thin dotted island arcs. They are compression ridges, not mid-ocean spreading ridges, so they have no central rift valley.
 
 **Moons and impacts:**
 - **Deimos** impacted Enyo at roughly **45°N near 0° longitude**, inside the northern ice cap. The crater lies buried under the northern ice sheet, and deep crustal fractures from the impact (alongside polar rifting) feed the active **polar volcanic islands** that melt local above-freezing open-water halos in the ice.
@@ -26,7 +26,7 @@ At the same time, Mars's gravitational pull slowed Enyo's rotation. As the spin 
 - **Phobos** suffered tidal breakup before it could hit Mars — which is why Mars has no moons and accounts for the debris at the Lagrange points.
 
 ### Climate, geography & settlement
-Climate & geography: **wet planet — no deserts.** Polar ice caps extend to roughly **30°N and 30°S** in both hemispheres, with active polar volcanic islands melting local above-freezing open-water halos inside the ice sheets. Major continents cross the equator, crossed by the east–west despinning mountain bands and coastal ridges, plus scattered unclaimed islands. Reduced seasons; equator ≈ wet Italy, margins ≈ cold taiga/glacial shelf; daily weather jumpy (binary with Mars). Oceans stain from not-quite-algae.
+Climate & geography: **wet planet — no deserts.** Polar ice caps extend to roughly **30°N and 30°S** in both hemispheres, with active polar volcanic islands melting local above-freezing open-water halos inside the ice sheets. Major continents cross the equator, crossed by the east–west despinning mountain bands and coastal ridges, plus the dotted island arcs along the submerged equatorial ridges and a few unclaimed rock clusters near the ice edge. Reduced seasons; equator ≈ wet Italy, margins ≈ cold taiga/glacial shelf; daily weather jumpy (binary with Mars). Oceans stain from not-quite-algae.
 
 Mars is a close companion: still a suit world (~1.8% Earth pressure if using their 3×-Mars-atmo note). Ice, caves, tidal heat. No Phobos or Deimos (Phobos tidally broken up; Deimos lost to Enyo); junk at the Lagrange points. Ceres doubled for flavor.
 

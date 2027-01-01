@@ -60,6 +60,7 @@
     <tr><td>Field and sky</td><td>Strong magnetic field. Subtle helium shimmer in the upper atmosphere, leftover from capture.</td></tr>
     <tr><td>Companion</td><td>Binary with Mars; Enyo and Mars are called the Twins. Jumpy daily weather and tidal effects. Mars has no moons: Phobos suffered tidal breakup before hitting Mars (feeding the junk at the Lagrange points), and Deimos impacted Enyo near 45°N, 0°.</td></tr>
     <tr><td>Prime meridian</td><td>0° longitude is the meridian that faced Mars when Enyo's tidal bulge locked in. Equatorial compression ridge arcs curve and converge toward 0° and fan wider toward 180°.</td></tr>
+    <tr><td>Equatorial ridge band</td><td>A planet-encircling band of despinning compression ridges runs east–west around the whole equator. On the continents it forms the snow-capped mountain ranges. Across the oceans it continues as submerged ridges, faintly visible under the water, and only the highest points of each crest break the surface as thin dotted island arcs, like the Aleutians. These are compression ridges, not spreading ridges, so they have no central rift valley.</td></tr>
     <tr><td>Atmosphere</td><td>Breathable, about 31% oxygen, 58% nitrogen, and a remainder that includes some carbon dioxide for the carbon cycle. High oxygen makes fires mean.</td></tr>
     <tr><td>Chemistry</td><td>Phosphorus is scarce, so feedstock bills matter. Soil is rust or grey, with sulfides and light metals.</td></tr>
     <tr><td>Climate</td><td>Wet planet with no deserts. Equatorial interiors and rain-shadow uplands stay damp and vegetated, with different pigments and canopy density.</td></tr>
@@ -71,7 +72,7 @@
   </table>
 
   <h2>How to read the views</h2>
-  <p>Equirectangular shows the whole planet as a flat map and drags sideways. The 3D globe is an orthographic sphere you can rotate, with optional terminator lighting and a pale helium shimmer on the limb. Biome and Ice shows stained oceans, dark burgundy lowland forests, yellow and ochre upland canopy, cold taiga and mossy tundra near the ice line, rust and grey alpine rock, snow-capped equatorial compression ridges converging toward 0°, the buried Deimos impact ring under the northern ice (45°N, 0°), the jumbled antipodal chaos terrain (45°S, 180°), and the polar volcanic open-water halos. There are no deserts. Political Claims tints faction zones over that surface. Topography shows elevation and bathymetry, including the east–west despinning ridge bands, coastal cordilleras, Deimos basin scar, antipodal chaos, and mid-ocean ridges. Enyo is drawn more mountainous than Earth.</p>
+  <p>Equirectangular shows the whole planet as a flat map and drags sideways. The 3D globe is an orthographic sphere you can rotate, with optional terminator lighting and a pale helium shimmer on the limb. Biome and Ice shows stained oceans, dark burgundy lowland forests, yellow and ochre upland canopy, cold taiga and mossy tundra near the ice line, rust and grey alpine rock, snow-capped equatorial compression ridges converging toward 0°, which continue across the oceans as faint submerged ridges topped by dotted island arcs, the buried Deimos impact ring under the northern ice (45°N, 0°), the jumbled antipodal chaos terrain (45°S, 180°), and the polar volcanic open-water halos. There are no deserts. Political Claims tints faction zones over that surface. Topography shows elevation and bathymetry, including the planet-encircling east–west despinning compression ridge band (submerged where it crosses ocean, with no rift valley), coastal cordilleras, Deimos basin scar, antipodal chaos, and mid-ocean ridges. Enyo is drawn more mountainous than Earth.</p>
 </main>
 <script>
 "use strict";
@@ -293,12 +294,12 @@ const REGION_INFO = {
     notes: "The ice caps extend to 30\xB0N and 30\xB0S, leaving a habitable belt between them."
   },
   9: {
-    title: "Unclaimed scattered islands",
-    kind: "Scattered island or island chain",
-    band: "Equatorial and subtropical ocean basins, with a few rock clusters near the \xB130\xB0 ice edge.",
-    climate: "Warm-belt islands carry wet burgundy and ochre cover. Rock clusters near the ice edge are cold, icy, and windswept.",
+    title: "Unclaimed ice-edge islands",
+    kind: "Small rock clusters near the ice edge",
+    band: "Near the \xB130\xB0 ice line, well off the equatorial ridge band.",
+    climate: "Cold, icy, and windswept.",
     claimants: "Unclaimed. No faction wash is drawn on these islands.",
-    notes: "Draft scattered islands for iteration. They are separate from the equatorial archipelago."
+    notes: "The round islands that used to sit along the equatorial band were replaced by the dotted ridge-crest island arcs."
   },
   10: {
     title: "Polar volcanic island",
@@ -315,6 +316,14 @@ const REGION_INFO = {
     climate: "Shattered dark basaltic scarps and buckled ice blocks, rougher than the surrounding ice sheet.",
     claimants: "Unclaimed, neutral draft cartography.",
     notes: "Directly opposite the Deimos impact at 45\xB0N, 0\xB0. Focused seismic shockwaves left jumbled, broken terrain here."
+  },
+  13: {
+    title: "Ridge-crest island arc",
+    kind: "Dotted chain of small islands along a submerged compression ridge",
+    band: "Equatorial ocean basins, along the east–west despinning ridge band.",
+    climate: "Warm belt, stained shelf water, wet burgundy and ochre cover.",
+    claimants: "Unclaimed. No faction wash is drawn on these islands.",
+    notes: "Where the equatorial compression ridge band crosses ocean, the ridge stays submerged and only its highest points rise above the water as small, discrete islands strung along the crest. The ridge has no central rift valley."
   },
   12: {
     title: "Deimos impact basin (buried)",
@@ -446,33 +455,25 @@ function put(buf, i, c) {
   buf[i + 3] = 255;
 }
 const ISLANDS = [
-  [-156, 7, 3, 2.2],
-  [-163, -7, 2.2, 1.7],
-  [-147, -15, 2.6, 2],
-  [-140, 17, 2, 1.6],
-  [-24, 9, 3, 2.2],
-  [-14, -9, 2.4, 1.9],
-  [1, 5, 2.1, 1.7],
-  [12, -15, 2.7, 2.1],
-  [-32, -15, 2, 1.6],
-  [22, 17, 2.2, 1.7],
-  [-6, 19, 1.8, 1.5],
-  [170, -13, 2.4, 1.9],
-  [176, 12, 2, 1.6],
-  [-172, -16, 2.2, 1.7],
-  [134, 20, 2, 1.6],
+  // Rock clusters near the ice edge. The round equatorial blobs were replaced by ridge-crest island arcs.
   [-20, 33, 3, 2],
   [34, 31, 2.8, 1.9],
   [-146, -32, 3, 2],
   [128, -33, 2.6, 1.8]
 ];
+// Equatorial despinning compression ridges. Each ridge runs all the way around the planet:
+// the arcs converge toward 0 (the Mars-lock meridian) and fan widest near 180, crossing the oceans
+// as submerged welts topped by dotted island arcs. Compression ridges, so no central rift valley.
 const SUTURES = [
-  [[-118, 22], [-96, 17], [-74, 11], [-52, 7], [-30, 4], [-14, 2], [0, 1]],
-  [[-114, -2], [-92, 1], [-72, -1], [-52, 1], [-32, 0], [-14, 0], [0, 0]],
-  [[-116, -24], [-94, -18], [-72, -12], [-50, -7], [-28, -4], [-12, -2], [0, -1]],
-  [[0, 1], [16, 3], [36, 6], [58, 10], [80, 14], [102, 18], [124, 22], [148, 24]],
-  [[0, 0], [18, -1], [40, 1], [62, 0], [84, 2], [106, -1], [128, 1], [154, 2]],
-  [[0, -1], [16, -3], [36, -6], [58, -10], [80, -14], [102, -19], [124, -23], [148, -25]]
+  [[-118, 22], [-96, 17], [-74, 11], [-52, 7], [-30, 4], [-14, 2], [0, 1], [16, 3], [36, 6], [58, 10], [80, 14], [102, 18], [124, 22], [148, 24], [164, 25.6], [180, 26.2], [-164, 25.6], [-140, 24], [-118, 22]],
+  [[-114, -2], [-92, 1], [-72, -1], [-52, 1], [-32, 0], [-14, 0], [0, 0], [18, -1], [40, 1], [62, 0], [84, 2], [106, -1], [128, 1], [154, 2], [168, 1.4], [180, 0.6], [-166, -0.4], [-140, -1.6], [-114, -2]],
+  [[-116, -24], [-94, -18], [-72, -12], [-50, -7], [-28, -4], [-12, -2], [0, -1], [16, -3], [36, -6], [58, -10], [80, -14], [102, -19], [124, -23], [148, -25], [164, -26.6], [180, -27.2], [-164, -26.6], [-140, -25.4], [-116, -24]]
+];
+// Dotted island arcs on the submerged ridge crests: [period in degrees of longitude, phase, half-length, half-width]
+const ARC_BEADS = [
+  [5.4, 0.10, 1.55, 0.66],
+  [5.9, 0.47, 1.45, 0.62],
+  [5.2, 0.73, 1.55, 0.66]
 ];
 const DEIMOS = [0, 45, 10.5];
 const ANTIPODE = [180, -45, 13.5];
@@ -591,6 +592,33 @@ function buildWorld() {
         land = true;
         reg = 10;
       }
+      // Dotted island arcs: only the highest points of each submerged compression ridge break the surface,
+      // as small discrete islands strung along the crest.
+      const rlon = lon + (fbm(u * 1.9, v * 1.9, 37, 3) - 0.5) * 5;
+      const rlat = lat + (fbm(u * 1.9 + 4.3, v * 1.9 - 1.7, 43, 3) - 0.5) * 4.5;
+      let arcD = 1e9;
+      let arcK = 0;
+      for (let k = 0; k < SUTURES.length; k++) {
+        const d = lineDist(rlon, rlat, SUTURES[k]);
+        if (d < arcD) { arcD = d; arcK = k; }
+      }
+      let arcIsl = 0;
+      if (!land && arcD < 1.6 && Math.abs(lat) < 29) {
+        const bd = ARC_BEADS[arcK];
+        let t = rlon / bd[0] + bd[1];
+        t -= Math.floor(t);
+        const along = (t - 0.5) * bd[0];
+        const beadN = fbm(Math.floor(rlon / bd[0] + bd[1]) * 0.37 + arcK * 5.3, arcK * 2.1, 179, 2);
+        const len = bd[2] * (0.7 + 0.6 * beadN);
+        const wid = bd[3] * (0.8 + 0.4 * beadN);
+        const q = (along * along) / (len * len) + (arcD * arcD) / (wid * wid);
+        const gap = fbm(rlon / 7 + arcK * 3, arcK * 4.7, 181, 2);
+        if (q < 1 && gap > 0.36 && beadN > 0.28) arcIsl = 1 - q;
+      }
+      if (arcIsl > 0) {
+        land = true;
+        reg = 13;
+      }
       region[i] = reg;
       const ridge = ridged(u * 2.6 + 2, v * 2.6, 23, 5);
       const fine = ridged(u * 6.5, v * 6.5, 29, 4);
@@ -613,6 +641,7 @@ function buildWorld() {
         const interior = Math.pow(ridge, 1.6) * 0.12;
         h = 0.5 + (landField - 0.52) * 0.16 + interior + suture;
         if (reg === 9) h = 0.54 + isl * 0.16 + ridge * 0.12;
+        if (reg === 13) h = 0.55 + arcIsl * 0.1 + ridge * 0.08;
         if (reg === 10) h = 0.62 + volc * 0.42;
       } else {
         const shelfDist = clamp01((0.52 - landField) / 0.4);
@@ -629,7 +658,9 @@ function buildWorld() {
         let eqArc = 0;
         for (let k = 0; k < SUTURES.length; k++) {
           const d = lineDist(oslon, oslat, SUTURES[k]);
-          eqArc = Math.max(eqArc, Math.exp(-(d * d) / (2 * 2.1 * 2.1)) * 0.055);
+          const welt = Math.exp(-(d * d) / (2 * 1.9 * 1.9));
+          const crestW = Math.exp(-(d * d) / (2 * 0.75 * 0.75));
+          eqArc = Math.max(eqArc, welt * 0.075 + crestW * 0.045);
         }
         h += mor + eqArc;
       }
@@ -685,7 +716,7 @@ function buildWorld() {
           else if (la > -8) c = 3;
           else if (la > -16) c = 6;
           else c = 4;
-        } else if (reg === 9 || reg === 10 || reg === 11) c = 0;
+        } else if (reg === 9 || reg === 10 || reg === 11 || reg === 13) c = 0;
         else c = 8;
       }
       claim[i] = c;
@@ -777,12 +808,16 @@ function buildWorld() {
           rift = Math.max(rift, Math.exp(-(d * d) / (2 * 0.7 * 0.7)));
         }
         let eqArcB = 0;
+        let eqArcD = 1e9;
         for (let k = 0; k < SUTURES.length; k++) {
           const d = lineDist(lon, lat, SUTURES[k]);
+          eqArcD = Math.min(eqArcD, d);
           eqArcB = Math.max(eqArcB, Math.exp(-(d * d) / (2 * 2.2 * 2.2)));
         }
         if (mor > 0.05) base = mix(base, [52, 104, 112], mor * 0.45);
-        if (eqArcB > 0.08) base = mix(base, [56, 98, 108], eqArcB * 0.36);
+        if (eqArcB > 0.08) base = mix(base, [70, 118, 124], eqArcB * 0.55);
+        const eqCrestB = Math.exp(-(eqArcD * eqArcD) / (2 * 0.7 * 0.7));
+        if (eqCrestB > 0.12) base = mix(base, [104, 150, 146], eqCrestB * 0.42);
         if (rift > 0.2) base = mix(base, [10, 30, 38], rift * 0.5);
         if (ice > 0.15) {
           let seaIce = mix(shelfIce, iceBlue, fbm(lon / 8, lat / 8, 71, 3));
@@ -887,6 +922,12 @@ function buildWorld() {
           mor = Math.max(mor, Math.exp(-(dd * dd) / (2 * 3.2 * 3.2)));
         }
         if (mor > 0.05) topoC = mix(topoC, [70, 130, 140], mor * 0.5);
+        let eqT = 0;
+        for (let k = 0; k < SUTURES.length; k++) {
+          const dd = lineDist(lon, lat, SUTURES[k]);
+          eqT = Math.max(eqT, Math.exp(-(dd * dd) / (2 * 1.3 * 1.3)));
+        }
+        if (eqT > 0.1) topoC = mix(topoC, [78, 142, 146], eqT * 0.55);
       } else if (region[i] === 11) {
         topoC = mix([118, 92, 78], [210, 206, 202], clamp01((elev[i] - 0.52) / 0.45));
       } else if (ice >= 0.5) {
@@ -910,7 +951,7 @@ function buildWorld() {
       put(topo, p, topoC);
       let pol = [lit[0], lit[1], lit[2]];
       const c = claim[i];
-      if (region[i] === 9 || region[i] === 10 || region[i] === 11) {
+      if (region[i] === 9 || region[i] === 10 || region[i] === 11 || region[i] === 13) {
         const edge = region[y * TW + (x === 0 ? TW - 1 : x - 1)] === 0 || region[y * TW + (x === TW - 1 ? 0 : x + 1)] === 0 || region[(y === 0 ? 0 : y - 1) * TW + x] === 0 || region[(y === TH - 1 ? TH - 1 : y + 1) * TW + x] === 0;
         pol = edge ? [232, 226, 210] : [lit[0], lit[1], lit[2]];
       } else if (c !== 0) {
@@ -1255,7 +1296,7 @@ function formatCoord(lon, lat) {
     const at = " Clicked at " + formatCoord(lon, lat) + ".";
     if (geoDist(lon, lat, DEIMOS[0], DEIMOS[1]) < DEIMOS[2] * 1.05 && REGION_INFO[12]) return Object.assign({}, REGION_INFO[12], { notes: REGION_INFO[12].notes + at });
     if ((reg === 11 || geoDist(lon, lat, ANTIPODE[0], ANTIPODE[1]) < ANTIPODE[2] * 0.85) && REGION_INFO[11]) return Object.assign({}, REGION_INFO[11], { notes: REGION_INFO[11].notes + at });
-    if ((reg === 10 || reg === 9) && REGION_INFO[reg]) return Object.assign({}, REGION_INFO[reg], { notes: REGION_INFO[reg].notes + at });
+    if ((reg === 10 || reg === 9 || reg === 13) && REGION_INFO[reg]) return Object.assign({}, REGION_INFO[reg], { notes: REGION_INFO[reg].notes + at });
     if (state.layer === "political" && c !== 0 && CLAIM_INFO[c]) return Object.assign({}, CLAIM_INFO[c], { notes: CLAIM_INFO[c].notes + at });
     if (reg !== 0 && REGION_INFO[reg]) return Object.assign({}, REGION_INFO[reg], { notes: REGION_INFO[reg].notes + at });
     if (Math.abs(lat) >= ICE_LAT - 1 && REGION_INFO[7]) return Object.assign({}, REGION_INFO[7], { notes: REGION_INFO[7].notes + at });
@@ -1280,7 +1321,7 @@ function formatCoord(lon, lat) {
   }
 
   const legends = {
-    political: [["#7a62c4", "Euro-Med treaty bloc"], ["#b03a3e", "North China"], ["#3470a8", "America"], ["#ce842a", "South China"], ["#96706e", "Contested overlap (hatched)"], ["#787c76", "Unassigned draft land"], ["#e8e2d2", "Unclaimed scattered islands (outlined)"]],
+    political: [["#7a62c4", "Euro-Med treaty bloc"], ["#b03a3e", "North China"], ["#3470a8", "America"], ["#ce842a", "South China"], ["#96706e", "Contested overlap (hatched)"], ["#787c76", "Unassigned draft land"], ["#e8e2d2", "Unclaimed islands and ridge-crest island arcs (outlined)"]],
     topo: [["#0e2a42", "Deep ocean"], ["#2e6e80", "Shallow shelf"], ["#8a9a4a", "Low land"], ["#84563a", "High land"], ["#e4e0d8", "Ridges and ice"]],
     biome: [["#1c4a52", "Stained not-quite-algae ocean"], ["#3a1430", "Dark burgundy lowland and basin mushroom-tree forest"], ["#d69a28", "Yellow, orange, and ochre sunlit upland canopy"], ["#b88a28", "Cold ochre taiga (about 21° to 25°)"], ["#5c7640", "Wet mossy tundra (about 25° to the ice line)"], ["#7a5648", "Rust and grey alpine rock on despinning and coastal ridges"], ["#e8eef2", "Polar ice sheets, buried Deimos crater, and snow peaks"], ["#2e2a2a", "Polar volcanic islands with open-water halos"], ["#6e5e5a", "Antipodal chaos terrain (45°S, 180°)"]],
   };
