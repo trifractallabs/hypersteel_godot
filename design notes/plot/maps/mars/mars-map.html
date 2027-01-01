@@ -37,7 +37,7 @@
 <body>
 <main>
   <h1>Mars — Planetary Cartography Draft</h1>
-  <p>Draft map of Mars, captured in binary orbit with Enyo about 3.9 billion years ago, showing its ice-lidded lowland seas, doubled glacial Valles Marineris, long-active Tharsis and Olympus volcanoes, and flooded Hellas brine basin.</p>
+  <p>Draft map of Mars, captured in binary orbit with Enyo about 3.9 billion years ago, showing its ice-lidded lowland seas, doubled glacial Valles Marineris, long-active Tharsis and Olympus volcanoes, and flooded Hellas brine basin. Its rebuilt atmosphere is about 0.1 atm (about 15× real Mars), so people still live under domes.</p>
   <div class="row">
     <span class="label">Projection</span>
     <span class="seg"><button data-proj="equirect">Equirectangular</button><button data-proj="globe">3D Globe</button></span>
@@ -61,9 +61,9 @@
   <table>
     <tr><td>Twin &amp; capture timing</td><td>Captured into binary orbit with Enyo as the Twins about 3.9 billion years ago, as part of the giant-planet upheaval behind the Late Heavy Bombardment. Before the near miss, Mars had a wet, possibly habitable early era with rivers, lakes, and deltas; the hyperbolic near-miss pass ended it by stripping Mars's atmosphere and ripping up both surfaces.</td></tr>
     <tr><td>Core &amp; magnetic field</td><td>Cool, but not dead cold: mostly solidified with a little liquid left, giving Mars a weak magnetic field of about 0.2× Earth's. The interior is still cool enough for much deeper mining than on Earth.</td></tr>
-    <tr><td>Atmosphere</td><td>Thicker than real Mars, though still a suit world. Stripped during the 3.9 Gya near miss, then rebuilt by long-lived Tharsis and Olympus Mons outgassing and held better by the ~0.2× magnetic field. Surface frost forms as CO2 frost on top of water snow. Exact surface pressure is provisional and not yet locked.</td></tr>
+    <tr><td>Atmosphere</td><td>Surface pressure ~0.1 atm, about 15× real present-day Mars. Still a thin atmosphere that people cannot breathe. Stripped during the 3.9 Gya near miss, then rebuilt by long-lived Tharsis and Olympus Mons outgassing and held better by the weak magnetic field (~0.2× Earth's). People still live under domes. Surface frost forms as CO2 frost on top of water snow.</td></tr>
     <tr><td>Valles Marineris</td><td>About twice as wide as the real canyon (~400 km typical, much wider at its central basins), still ~4,000 km long and up to ~7 km deep. The near-miss tides helped rip it wider. Splits into three parallel ESE troughs east of Tharsis and drains into the eastern lowland seas. Filled with ice: a frozen canyon floor with glaciers running down the walls.</td></tr>
-    <tr><td>Seas &amp; water</td><td>Mostly ice-lidded seas across the northern outflow lowlands (Acidalia–Chryse), southern outflow basin (Argyre–Erythraeum), northern lowland lakes (Utopia), and a large new central inland sea. The flooded Hellas basin is the likeliest spot on Mars for liquid brine beneath and along its ice lid.</td></tr>
+    <tr><td>Seas &amp; water</td><td>Mostly ice-lidded seas across the northern outflow lowlands (Acidalia–Chryse), southern outflow basin (Argyre–Erythraeum), northern lowland lakes (Utopia), and a large new central inland sea. In summer the edges of these seas melt into seasonal fringes of open water, while their interiors stay ice-capped. The flooded Hellas basin holds liquid brine, the likeliest persistent liquid on Mars.</td></tr>
     <tr><td>Volcanism</td><td>Tharsis volcanic cluster and Olympus Mons stayed volcanically active for a long while after the capture, fed by tidal heating, supplying the outgassing that rebuilt the atmosphere.</td></tr>
     <tr><td>Moons &amp; impacts</td><td>No moons remain in orbit. Phobos (~22 km) was shredded during the near-miss pass and rained down on Mars as hundreds of impacts, leaving widespread impact-melt glassing. Deimos was slung into Enyo. Leftover junk at the Lagrange points is encounter debris, mostly Phobos's remains.</td></tr>
     <tr><td>Tectonics</td><td>Carries its own east–west tidal compression ridges matching Enyo's, formed when the close pass stressed both crusts and altered Mars's spin.</td></tr>
@@ -84,7 +84,7 @@ const PLACES = [
     coords: "15°S, 105°W",
     surfaceState: "Dark basaltic shields, caldera vents, radial lava aprons, and high-altitude CO2 frost over water snow.",
     elevation: "+10 to +16 km above datum",
-    notes: "Stayed volcanically active for a long while after the ~3.9 Gya capture, fed by tidal heating. Long-lived outgassing here and at Olympus Mons helped rebuild Mars's thicker-than-real atmosphere."
+    notes: "Stayed volcanically active for a long while after the ~3.9 Gya capture, fed by tidal heating. Long-lived outgassing here and at Olympus Mons helped rebuild Mars's atmosphere to its present ~0.1 atm."
   },
   {
     id: "olympus-mons",
@@ -95,7 +95,7 @@ const PLACES = [
     coords: "18°N, 134°W",
     surfaceState: "Broad shield volcano with basal scarp and bright summit glacier / CO2-frost cap.",
     elevation: "+21 km summit",
-    notes: "Remained active long after the near miss with Enyo, fed by tidal heating. Together with Tharsis, its outgassing replenished the atmosphere after the encounter stripped it."
+    notes: "Remained active long after the near miss with Enyo, fed by tidal heating. Together with Tharsis, its outgassing replenished the atmosphere to ~0.1 atm after the encounter stripped it."
   },
   {
     id: "valles-marineris",
@@ -115,9 +115,9 @@ const PLACES = [
     lon: 72,
     lat: -43,
     coords: "43°S, 72°E",
-    surfaceState: "Ice-rimmed deep oval basin; likeliest spot on Mars for open or sub-ice liquid brine.",
+    surfaceState: "Ice-rimmed deep oval basin holding liquid brine, the likeliest persistent liquid on Mars.",
     elevation: "Down to -8 km floor",
-    notes: "Deepest impact basin on Mars. Higher basal pressure and geothermal warmth at the floor make Hellas the primary candidate for persistent liquid brine beneath and along its ice lid."
+    notes: "Deepest impact basin on Mars, and it holds liquid brine. Higher basal pressure and geothermal warmth at the floor make Hellas the likeliest place for liquid to persist."
   },
   {
     id: "mid-sea",
@@ -128,7 +128,7 @@ const PLACES = [
     coords: "22°S to 26°N, 62°E to 102°E",
     surfaceState: "Mostly ice-lidded inland sea with fractured pressure ridges and darker shoreline leads.",
     elevation: "-3.5 km basin floor",
-    notes: "Large equatorial-to-subtropical sea across the eastern hemisphere (draft name not set in canon). Fed by ancient wet-era valley networks before the 3.9 Gya encounter."
+    notes: "Large equatorial-to-subtropical sea across the eastern hemisphere (draft name not set in canon). Fed by ancient wet-era valley networks before the 3.9 Gya encounter. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."
   },
   {
     id: "ne-sea",
@@ -139,7 +139,7 @@ const PLACES = [
     coords: "18°N to 64°N, 55°W to 22°E",
     surfaceState: "Broad ice-lidded lowland sea with fractured sea-ice plates and seasonal CO2 frost over water ice.",
     elevation: "-4.5 km lowland plain",
-    notes: "Receives the northern outflow from the Valles Marineris system and connects across the prime meridian into the northern lowlands."
+    notes: "Receives the northern outflow from the Valles Marineris system and connects across the prime meridian into the northern lowlands. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."
   },
   {
     id: "se-sea",
@@ -150,7 +150,7 @@ const PLACES = [
     coords: "8°S to 55°S, 65°W to 25°E",
     surfaceState: "Ice-lidded basin sea where the main Valles Marineris glacial troughs empty.",
     elevation: "-4.2 km basin floor",
-    notes: "Broad flooded lowlands southeast of Valles Marineris, retaining thick layered ice and ancient delta deposits from Mars's wet early era."
+    notes: "Broad flooded lowlands southeast of Valles Marineris, retaining thick layered ice and ancient delta deposits from Mars's wet early era. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."
   },
   {
     id: "utopia-lakes",
@@ -161,7 +161,7 @@ const PLACES = [
     coords: "34°N to 64°N, 55°E to 125°E",
     surfaceState: "Scattered interconnected ice-lidded lakes and frozen marsh plains.",
     elevation: "-4.0 km lowland floor",
-    notes: "Shallow ice-capped basins across the northern plains, bordered by CO2 frost over water snow toward the polar cap."
+    notes: "Shallow ice-capped basins across the northern plains, bordered by CO2 frost over water snow toward the polar cap. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."
   },
   {
     id: "north-cap",
@@ -205,7 +205,7 @@ const PLACES = [
     coords: "18°S, 32°E (representative highland access)",
     surfaceState: "Cold, stable fractured highland crust with deep geothermal access.",
     elevation: "+2.5 km highland plateau",
-    notes: "Mars's core is cool but not dead cold — mostly solidified with a little liquid left (~0.2× Earth's magnetic field). The cooler interior allows much deeper mining shafts than on Earth."
+    notes: "Mars's core is cool but not dead cold — mostly solidified with a little liquid left (~0.2× Earth's magnetic field). The cooler interior allows much deeper mining shafts than on Earth. Inhabitants still live under domes because the ~0.1 atm atmosphere cannot be breathed directly."
   }
 ];
 
@@ -717,13 +717,13 @@ function infoFromPoint(lon, lat) {
   const eStr = (e >= 0 ? "+" : "") + e.toFixed(1) + " km";
   const coords = formatCoords(lon, lat);
   const map = {
-    1: ["Northern outflow sea (Acidalia–Chryse)", "Ice-lidded lowland sea", "Fractured water-ice lid over dark water, dusted with seasonal CO2 frost.", "Flooded northern lowland basin fed by outflow from the Valles Marineris system."],
-    2: ["Southern outflow sea (Argyre–Erythraeum)", "Ice-lidded lowland sea", "Thick ice-lidded basin sea at the eastern outlet of Valles Marineris.", "Broad flooded basin southeast of the canyon troughs, preserving delta deposits from Mars's wet early era."],
-    3: ["Central inland sea", "Ice-lidded inland sea", "Ice-lidded equatorial sea with shoreline leads and pressure ridges.", "Large mid-disc sea in the eastern hemisphere (draft name not set in canon)."],
-    4: ["Flooded Hellas Basin", "Brine basin (deepest on Mars)", "Ice-lidded rim transitioning to the likeliest spot on Mars for liquid brine at the deep floor.", "Deepest impact basin on Mars; higher basal pressure and residual heat favor persistent liquid brine."],
-    5: ["Northern lowland lakes", "Ice-lidded lake belt", "Scattered interconnected ice-lidded lakes across the northern plains.", "Shallow frozen basins bordering the northern cap, with CO2 frost over water snow."],
+    1: ["Northern outflow sea (Acidalia–Chryse)", "Ice-lidded lowland sea", "Fractured water-ice lid over dark water, dusted with seasonal CO2 frost.", "Flooded northern lowland basin fed by outflow from the Valles Marineris system. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."],
+    2: ["Southern outflow sea (Argyre–Erythraeum)", "Ice-lidded lowland sea", "Thick ice-lidded basin sea at the eastern outlet of Valles Marineris.", "Broad flooded basin southeast of the canyon troughs, preserving delta deposits from Mars's wet early era. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."],
+    3: ["Central inland sea", "Ice-lidded inland sea", "Ice-lidded equatorial sea with shoreline leads and pressure ridges.", "Large mid-disc sea in the eastern hemisphere (draft name not set in canon). In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."],
+    4: ["Flooded Hellas Basin", "Brine basin (deepest on Mars)", "Ice-lidded rim surrounding liquid brine at the deep floor.", "Deepest impact basin on Mars. Hellas holds liquid brine; higher basal pressure and residual heat make it the likeliest place for liquid to persist."],
+    5: ["Northern lowland lakes", "Ice-lidded lake belt", "Scattered interconnected ice-lidded lakes across the northern plains.", "Shallow frozen basins bordering the northern cap, with CO2 frost over water snow. In summer the edges melt, leaving seasonal fringes of open water, while the interior stays ice-capped."],
     6: ["Valles Marineris (doubled)", "Glaciated tectonic canyon", "Frozen canyon floor with glaciers streaming down the terraced walls.", "Roughly 2× real Mars width (~400 km typical, wider at central basins), ~4,000 km long, up to ~7 km deep."],
-    7: ["Tharsis volcanic cluster", "Volcanic province", "Dark basaltic shields, caldera vents, and high-elevation CO2 frost over water snow.", "Remained volcanically active long after capture due to tidal heating; outgassing rebuilt Mars's thicker-than-real atmosphere."],
+    7: ["Tharsis volcanic cluster", "Volcanic province", "Dark basaltic shields, caldera vents, and high-elevation CO2 frost over water snow.", "Remained volcanically active long after capture due to tidal heating; outgassing rebuilt Mars's atmosphere to ~0.1 atm."],
     8: ["Olympus Mons", "Giant shield volcano", "Massive basalt shield with basal scarp and bright summit glacier / CO2-frost cap.", "Stayed volcanically active long after the 3.9 Gya encounter, fed by tidal heating."],
     9: ["North polar ice cap", "Polar ice sheet", "Layered water-ice cap topped with seasonal CO2 frost.", "Permanent polar cap with spiral wind-carved troughs."],
     10: ["South polar frost cap", "Polar frost", "High-latitude water snow and CO2 frost.", "Smaller southern polar frost cap over the cratered highlands."],
@@ -791,12 +791,12 @@ function renderLegend() {
     ["#6ec6d6", "Ice-filled Valles Marineris (-7 km)"], ["#b28250", "Martian highlands (+1 to +4 km)"],
     ["#883e2c", "Volcanic rises & compression ridges (+5 to +14 km)"], ["#f2eee8", "Olympus & Tharsis summits (+15 to +21 km)"]
   ] : state.layer === "geology" ? [
-    ["#56b2ce", "Ice-lidded seas & northern lakes"], ["#18a8ba", "Flooded Hellas brine basin"],
+    ["#56b2ce", "Ice-lidded seas & northern lakes (open edges in summer)"], ["#18a8ba", "Flooded Hellas Basin with liquid brine"],
     ["#76e0f0", "Doubled Valles Marineris glacial troughs"], ["#c4342a", "Tharsis / Olympus volcanic province"],
     ["#9456a8", "Phobos impact-melt glassing fields"], ["#da9a34", "Tidal compression ridge belts"], ["#e8f2f8", "Polar ice caps"]
   ] : [
     ["#b85c32", "Rusty ochre & basaltic highlands"], ["#7c221a", "Tharsis / Olympus volcanic shields"],
-    ["#a6d6e0", "Ice-lidded seas & northern lakes"], ["#147688", "Flooded Hellas liquid brine floor"],
+    ["#a6d6e0", "Ice-lidded seas & northern lakes (open edges in summer)"], ["#147688", "Flooded Hellas liquid brine floor"],
     ["#7ed8e6", "Frozen Valles Marineris floor & wall glaciers"], ["#e8f2f8", "Polar ice caps & CO2 frost over water snow"],
     ["#3e3034", "Phobos impact-melt glassing"]
   ];
@@ -812,8 +812,8 @@ function renderInspector() {
     : state.picked || {
       title: "Mars (Twin of Enyo)", kind: "Planet overview",
       coords: "Click any feature, sea, canyon, or marker to inspect", elevation: "-8 km to +21 km",
-      surfaceState: "Rusty highlands, ice-lidded lowland seas, glaciated doubled Valles Marineris, CO2 frost over water snow, and potential liquid brine in Hellas.",
-      notes: "Captured with Enyo about 3.9 billion years ago. Thicker atmosphere than real Mars (exact pressure provisional), ~0.2× Earth magnetic field, and no moons left in orbit."
+      surfaceState: "Rusty highlands, ice-lidded lowland seas with seasonal open water along their edges in summer, glaciated doubled Valles Marineris, CO2 frost over water snow, and liquid brine in Hellas.",
+      notes: "Captured with Enyo about 3.9 billion years ago. Thin atmosphere at ~0.1 atm (about 15× real Mars), rebuilt by Tharsis and Olympus outgassing and retained by the weak ~0.2× Earth magnetic field. The air is not breathable, and people live under domes. Mars has no moons left in orbit."
     };
   document.getElementById("inspector").innerHTML =
     '<div class="title">' + info.title + '</div>' +

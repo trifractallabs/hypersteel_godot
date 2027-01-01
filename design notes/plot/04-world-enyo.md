@@ -40,6 +40,10 @@ Olympus Mons stayed volcanically active for a long while afterward, fed by the t
 
 Mars's core is cool but not dead cold. It is mostly solidified, with a little liquid left, which gives Mars a weak magnetic field of about 0.2× Earth's. The interior is still cool enough for much deeper mining than on Earth.
 
+Present-day Mars has a surface pressure of about **0.1 atm**, roughly 15× that of real present-day Mars. It is still a thin atmosphere, rebuilt by Tharsis and Olympus Mons outgassing after the 3.9 Gya encounter and held better than before by the weak magnetic field (~0.2× Earth's). People cannot breathe it directly. Even at ~0.1 atm, people still live under domes.
+
+Mars's seas are covered by ice. In summer the edges melt into seasonal fringes of open water, while the interiors stay ice-capped. Hellas holds liquid brine, the likeliest persistent liquid on the planet.
+
 Mars's big valley, the Valles Marineris equivalent, is about twice as wide as the real one: roughly 400 km across a typical stretch and much wider at its central basins, still about 4,000 km long and up to about 7 km deep. The near-miss tides helped rip it wider. It is filled with ice — a frozen canyon floor with glaciers running down the walls — since it did not all boil off when the atmosphere was stripped. Map files: `design notes/plot/maps/mars/` holds 2048×1024 equirectangular PNGs of the Surface & Ice, Topography, and Geology layers (`mars-surface.png`, `mars-topography.png`, `mars-geology.png`), plus a standalone interactive map, `mars-map.html`, with the flat and 3D globe views.
 
 ### Climate, geography & settlement
