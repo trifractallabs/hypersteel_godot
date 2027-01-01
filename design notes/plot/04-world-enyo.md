@@ -20,7 +20,7 @@ At the same time, Mars's gravitational pull slowed Enyo's rotation. As the spin 
 - **Mid-latitudes:** sideways shear and **strike-slip faulting**.
 - **Poles:** crustal **rifting and extension** pulling the polar crust apart.
 
-**Prime meridian (0° longitude):** defined as the longitude that faced Mars when Enyo's tidal bulge locked in. The equatorial ridge arcs curve and converge toward 0°, fanning wider toward 180°. The band runs all the way around the planet: across the oceans the ridges continue submerged, and only the highest points of each crest break the surface as thin dotted island arcs. They are compression ridges, not mid-ocean spreading ridges, so they have no central rift valley.
+**Prime meridian (0° longitude):** defined as the longitude that faced Mars at closest approach during the capture about 3.9 billion years ago. It is a historical and survey marker, not a live sub-Mars point, because Enyo is not tidally locked to Mars and spins freely. The equatorial ridge arcs curve and converge toward 0°, which is the capture fingerprint, and fan wider toward 180°. The band runs all the way around the planet: across the oceans the ridges continue submerged, and only the highest points of each crest break the surface as thin dotted island arcs. They are compression ridges, not mid-ocean spreading ridges, so they have no central rift valley.
 
 The original ridges formed about 3.9 billion years ago, when the capture slowed Enyo's spin. Enyo's ongoing plate tectonics has kept rebuilding the equatorial ridge belt ever since, as the older ridges erode. The belt seen today is therefore continually renewed rather than a fossil of the capture, which fits the segmented island arcs along the ocean stretches of the band.
 
@@ -38,6 +38,8 @@ Phobos, the bigger moon at about 22 km, was shredded on that pass and rained dow
 
 Olympus Mons stayed volcanically active for a long while afterward, fed by the tidal heating.
 
+**Rotation and tidal lock** *(locked revision)*: The Twins are a tight binary. Mars is tidally locked to Enyo, not the other way around; Enyo is not locked and spins freely. Mars always shows the same face to Enyo, so Mars's day equals the Twins' orbital period, and Enyo hangs fixed in Mars's sky. The point on Mars directly under Enyo, the sub-Enyo point, is the natural prime meridian for Mars. Mars's tidal flexing from the lock, together with slight orbital eccentricity, helps keep Tharsis and Olympus Mons volcanism going, which supports the outgassing that rebuilt Mars's atmosphere. The separation between the Twins, Mars's day length, and Enyo's day length are still to be decided.
+
 Mars's core is cool but not dead cold. It is mostly solidified, with a little liquid left, which gives Mars a weak magnetic field of about 0.2× Earth's. The interior is still cool enough for much deeper mining than on Earth.
 
 Present-day Mars has a surface pressure of about **0.1 atm**, roughly 15× that of real present-day Mars. It is still a thin atmosphere, rebuilt by Tharsis and Olympus Mons outgassing after the 3.9 Gya encounter and held better than before by the weak magnetic field (~0.2× Earth's). People cannot breathe it directly. Even at ~0.1 atm, people still live under domes.
@@ -49,7 +51,7 @@ Mars's big valley, the Valles Marineris equivalent, is about twice as wide as th
 ### Climate, geography & settlement
 Climate & geography: **wet planet — no deserts.** Polar ice caps extend to roughly **30°N and 30°S** in both hemispheres, with active polar volcanic islands melting local above-freezing open-water halos inside the ice sheets. Major continents cross the equator, crossed by the east–west despinning mountain bands and coastal ridges, plus the dotted island arcs along the submerged equatorial ridges and a few unclaimed rock clusters near the ice edge. Reduced seasons; equator ≈ wet Italy, margins ≈ cold taiga/glacial shelf; daily weather jumpy (binary with Mars). Oceans stain from not-quite-algae.
 
-Mars is a close companion: still a suit world (~0.1 atm, about 15× real Mars). Ice, caves, tidal heat. No Phobos or Deimos remain in orbit (Phobos was shredded and fell onto Mars; Deimos was slung into Enyo); junk at the Lagrange points is leftover debris from the encounter, mostly Phobos's remains. Ceres is doubled because it is Enyo's left-behind moon, stripped away by the Jupiter pass, and it is icier than Enyo.
+Mars is a close companion, tidally locked to Enyo so that Enyo hangs fixed in its sky: still a suit world (~0.1 atm, about 15× real Mars). Ice, caves, tidal heat. No Phobos or Deimos remain in orbit (Phobos was shredded and fell onto Mars; Deimos was slung into Enyo); junk at the Lagrange points is leftover debris from the encounter, mostly Phobos's remains. Ceres is doubled because it is Enyo's left-behind moon, stripped away by the Jupiter pass, and it is icier than Enyo.
 
 Pop ~0.5B in interlocking cities. People have kept a tiny foothold on Enyo since the **2010s (201x)**: small early outposts and survey and seeding crews, from when getting off-world was still rare and expensive. Mass settlement into the interlocking cities took off once the **space elevator** was built and getting off-world became commonplace. Titan is the posting everyone hates. Enyo is the posting people extend.
 

@@ -60,11 +60,12 @@
   <h2>Planetary parameters</h2>
   <table>
     <tr><td>Twin &amp; capture timing</td><td>Captured into binary orbit with Enyo as the Twins about 3.9 billion years ago, as part of the giant-planet upheaval behind the Late Heavy Bombardment. Before the near miss, Mars had a wet, possibly habitable early era with rivers, lakes, and deltas; the hyperbolic near-miss pass ended it by stripping Mars's atmosphere and ripping up both surfaces.</td></tr>
+    <tr><td>Rotation &amp; tidal lock</td><td>Mars is tidally locked to Enyo in the tight binary of the Twins; Enyo is not locked and spins freely. Mars always shows the same face to Enyo, so Mars's day equals the Twins' orbital period, which is still to be decided, and Enyo hangs fixed in Mars's sky. The sub-Enyo point, the spot on Mars directly under Enyo, is the natural prime meridian for Mars. The separation between the Twins is also still to be decided.</td></tr>
     <tr><td>Core &amp; magnetic field</td><td>Cool, but not dead cold: mostly solidified with a little liquid left, giving Mars a weak magnetic field of about 0.2× Earth's. The interior is still cool enough for much deeper mining than on Earth.</td></tr>
     <tr><td>Atmosphere</td><td>Surface pressure ~0.1 atm, about 15× real present-day Mars. Still a thin atmosphere that people cannot breathe. Stripped during the 3.9 Gya near miss, then rebuilt by long-lived Tharsis and Olympus Mons outgassing and held better by the weak magnetic field (~0.2× Earth's). People still live under domes. Surface frost forms as CO2 frost on top of water snow.</td></tr>
     <tr><td>Valles Marineris</td><td>About twice as wide as the real canyon (~400 km typical, much wider at its central basins), still ~4,000 km long and up to ~7 km deep. The near-miss tides helped rip it wider. Splits into three parallel ESE troughs east of Tharsis and joins the ice sheets in the eastern lowland basins. Filled with ice: a frozen canyon floor with glaciers running down the walls.</td></tr>
     <tr><td>Ice &amp; basins</td><td>Ice-filled basins and ice sheets across the northern outflow lowlands (Acidalia–Chryse), southern outflow basin (Argyre–Erythraeum), northern lowlands (Utopia), and a large central basin. The ice remains frozen year-round. Hellas is also an ice-filled basin. At most, small puddles of slushy ice can occur.</td></tr>
-    <tr><td>Volcanism</td><td>Tharsis volcanic cluster and Olympus Mons stayed volcanically active for a long while after the capture, fed by tidal heating, supplying the outgassing that rebuilt the atmosphere.</td></tr>
+    <tr><td>Volcanism</td><td>Tharsis volcanic cluster and Olympus Mons stayed volcanically active for a long while after the capture, fed by tidal heating, supplying the outgassing that rebuilt the atmosphere. Mars's tidal flexing from its lock to Enyo, together with slight orbital eccentricity, helps keep Tharsis and Olympus Mons volcanism going today.</td></tr>
     <tr><td>Moons &amp; impacts</td><td>No moons remain in orbit. Phobos (~22 km) was shredded during the near-miss pass and rained down on Mars as hundreds of impacts, leaving widespread impact-melt glassing. Deimos was slung into Enyo. Leftover junk at the Lagrange points is encounter debris, mostly Phobos's remains.</td></tr>
     <tr><td>Tectonics</td><td>Carries its own east–west tidal compression ridges matching Enyo's, formed when the close pass stressed both crusts and altered Mars's spin.</td></tr>
   </table>
@@ -84,7 +85,7 @@ const PLACES = [
     coords: "15°S, 105°W",
     surfaceState: "Dark basaltic shields, caldera vents, radial lava aprons, and high-altitude CO2 frost over water snow.",
     elevation: "+10 to +16 km above datum",
-    notes: "Stayed volcanically active for a long while after the ~3.9 Gya capture, fed by tidal heating. Long-lived outgassing here and at Olympus Mons helped rebuild Mars's atmosphere to its present ~0.1 atm."
+    notes: "Stayed volcanically active for a long while after the ~3.9 Gya capture, fed by tidal heating. Long-lived outgassing here and at Olympus Mons helped rebuild Mars's atmosphere to its present ~0.1 atm. Tidal flexing from Mars's lock to Enyo, plus slight orbital eccentricity, helps keep it active."
   },
   {
     id: "olympus-mons",
@@ -95,7 +96,7 @@ const PLACES = [
     coords: "18°N, 134°W",
     surfaceState: "Broad shield volcano with basal scarp and bright summit glacier / CO2-frost cap.",
     elevation: "+21 km summit",
-    notes: "Remained active long after the near miss with Enyo, fed by tidal heating. Together with Tharsis, its outgassing replenished the atmosphere to ~0.1 atm after the encounter stripped it."
+    notes: "Remained active long after the near miss with Enyo, fed by tidal heating. Together with Tharsis, its outgassing replenished the atmosphere to ~0.1 atm after the encounter stripped it. Tidal flexing from Mars's lock to Enyo, plus slight orbital eccentricity, helps keep it active."
   },
   {
     id: "valles-marineris",
@@ -719,8 +720,8 @@ function infoFromPoint(lon, lat) {
     4: ["Hellas Basin", "Ice-filled basin (deepest on Mars)", "Water-ice sheet covering the whole basin, with at most slushy ice puddles.", "Deepest impact basin on Mars. Hellas is filled with ice year-round, with at most slushy ice puddles."],
     5: ["Frozen northern lowland lakes", "Frozen lake belt", "Scattered interconnected ice-filled lakes across the northern plains.", "Shallow frozen basins bordering the northern cap, with CO2 frost over water snow. The ice stays frozen through the year, with at most slushy ice puddles."],
     6: ["Valles Marineris (doubled)", "Glaciated tectonic canyon", "Frozen canyon floor with glaciers streaming down the terraced walls.", "Roughly 2× real Mars width (~400 km typical, wider at central basins), ~4,000 km long, up to ~7 km deep."],
-    7: ["Tharsis volcanic cluster", "Volcanic province", "Dark basaltic shields, caldera vents, and high-elevation CO2 frost over water snow.", "Remained volcanically active long after capture due to tidal heating; outgassing rebuilt Mars's atmosphere to ~0.1 atm."],
-    8: ["Olympus Mons", "Giant shield volcano", "Massive basalt shield with basal scarp and bright summit glacier / CO2-frost cap.", "Stayed volcanically active long after the 3.9 Gya encounter, fed by tidal heating."],
+    7: ["Tharsis volcanic cluster", "Volcanic province", "Dark basaltic shields, caldera vents, and high-elevation CO2 frost over water snow.", "Remained volcanically active long after capture due to tidal heating; outgassing rebuilt Mars's atmosphere to ~0.1 atm. Tidal flexing from Mars's lock to Enyo, plus slight orbital eccentricity, helps keep it active."],
+    8: ["Olympus Mons", "Giant shield volcano", "Massive basalt shield with basal scarp and bright summit glacier / CO2-frost cap.", "Stayed volcanically active long after the 3.9 Gya encounter, fed by tidal heating. Tidal flexing from Mars's lock to Enyo, plus slight orbital eccentricity, helps keep it active."],
     9: ["North polar ice cap", "Polar ice sheet", "Layered water-ice cap topped with seasonal CO2 frost.", "Permanent polar cap with spiral wind-carved troughs."],
     10: ["South polar frost cap", "Polar frost", "High-latitude water snow and CO2 frost.", "Smaller southern polar frost cap over the cratered highlands."],
     11: ["Phobos impact-melt glassing field", "Debris impact terrain", "Dense crater swarm with dark, vitreous impact-melt glassing.", "Phobos (~22 km) was shredded during the 3.9 Gya near miss and rained down as hundreds of impacts across Mars."],
